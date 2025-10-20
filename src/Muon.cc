@@ -10,13 +10,16 @@ Bool_t MuonHolder::DoTightObjSel() {
     // Tight obj sel components : 
     // 1. muon highPt ID (global)
     // 2. muon isolation (trk rel Iso)
-    // 3. muon TuneP pT
-    // 4. muon eta
+    // 3. muon high-purity flag
+    // 4. muon TuneP pT
+    // 5. muon eta
     // If RoccoSF is not set, use the original muon fourvector
-    TLorentzVector vec = (dMuonRoccoSF == -1) ? MuonOrgVec : MuonOrgVec * dMuonRoccoSF;
+    // TLorentzVector vec = (dMuonRoccoSF == -1) ? MuonOrgVec : MuonOrgVec * dMuonRoccoSF;
+    TLorentzVector vec = MuonSmearedVec;
     if (   (vec.Pt() > 53.0)
         && (std::abs(vec.Eta()) < 2.4)
         && (bGlbHighPtId)
+        && (bIsHighPurity)
         && (fTkRelIso < 0.1) ) {
         return true;
     }
@@ -31,8 +34,9 @@ Bool_t MuonHolder::DoLooseObjSel() {
     // 2. muon eta
     // 3. muon ID (loose)
     // If RoccoSF is not set, use the original muon fourvector
-    TLorentzVector vec = (dMuonRoccoSF == -1) ? MuonOrgVec : MuonOrgVec * dMuonRoccoSF;
-    if (   (vec.Pt() > 25.0)
+    // TLorentzVector vec = (dMuonRoccoSF == -1) ? MuonOrgVec : MuonOrgVec * dMuonRoccoSF;
+    TLorentzVector vec = MuonSmearedVec;
+    if (   (vec.Pt() > 10.0)
         && (std::abs(vec.Eta()) < 2.4)
         && (bLooseId) ) {
         return true;
@@ -76,9 +80,20 @@ void Muons::Init() {
         // Set muon nStations and tracker layers
         muon.SetNStations(cData->Muon_nStations->At(idx));
         muon.SetTrackerLayers(cData->Muon_nTrackerLayers->At(idx));
+        muon.SetDxy(cData->Muon_dxy->At(idx));
+        muon.SetDz(cData->Muon_dz->At(idx));
+        muon.SetPtErr(cData->Muon_ptErr->At(idx));
+        // Set high-purity flag
+        muon.SetHighPurity(cData->Muon_highPurity->At(idx));
         // RoccoSF and EffSF should be calculated in the event loop
+        if (cData->IsMC()) {
+            muon.SetGenPartFlav(cData->Muon_genPartFlav->At(idx));
+        }
+        
         vMuonVec.push_back(muon);
     }
+
+    
     bIsInit = true;
 }
 
@@ -151,4 +166,114 @@ std::vector<MuonHolder> Muons::GetLooseMuons() {
         }
     }
     return looseMuons;
+}
+
+//////////////////////////////////////////////////////////////
+///////////////// MuonSmearing functions /////////////////////
+//////////////////////////////////////////////////////////////
+
+void MuonSmearing::Init() {
+    // Check if smearing is already initialized
+    if (bIsInit) {
+        return;
+    }
+
+    // Check if era is valid
+    if (sEra == "2016APV" || sEra == "2016" || sEra == "2017" || sEra == "2018") {
+        // Initialize smearing functions
+        if (sEra == "2016APV") {
+            fMuonBarrelSmearingFunction = new TF1("fMuonBarrelSmearingFunction", sBarrel_sigma_2016APV.c_str(), 0, 5000);
+            fMuonEndcapSmearingFunction = new TF1("fMuonEndcapSmearingFunction", sEndcap_sigma_2016APV.c_str(), 0, 5000);
+        }
+        else if (sEra == "2016") {
+            fMuonBarrelSmearingFunction = new TF1("fMuonBarrelSmearingFunction", sBarrel_sigma_2016.c_str(), 0, 5000);
+            fMuonEndcapSmearingFunction = new TF1("fMuonEndcapSmearingFunction", sEndcap_sigma_2016.c_str(), 0, 5000);
+        }
+        else if (sEra == "2017") {
+            fMuonBarrelSmearingFunction = new TF1("fMuonBarrelSmearingFunction", sBarrel_sigma_2017.c_str(), 0, 5000);
+            fMuonEndcapSmearingFunction = new TF1("fMuonEndcapSmearingFunction", sEndcap_sigma_2017.c_str(), 0, 5000);
+        }
+        else if (sEra == "2018") {
+            fMuonBarrelSmearingFunction = new TF1("fMuonBarrelSmearingFunction", sBarrel_sigma_2018.c_str(), 0, 5000);
+            fMuonEndcapSmearingFunction = new TF1("fMuonEndcapSmearingFunction", sEndcap_sigma_2018.c_str(), 0, 5000);
+        }
+    }
+    PrintInitInfo();
+    bIsInit = true;
+}
+
+void MuonSmearing::PrintInitInfo() {
+    std::cout << "-----------------------------------------------------------" << std::endl;
+    std::cout << "[Info] MuonSmearing::PrintInitInfo() - Muon smearing is initialized" << std::endl;
+    std::cout << "[Info] MuonSmearing::PrintInitInfo() - Era: " << sEra << std::endl;
+    
+    // Print sigma values for current era
+    if (sEra == "2016APV") {
+        std::cout << "[Info] Barrel sigma: " << sBarrel_sigma_2016APV << std::endl;
+        std::cout << "[Info] Endcap sigma: " << sEndcap_sigma_2016APV << std::endl;
+    }
+    else if (sEra == "2016") {
+        std::cout << "[Info] Barrel sigma: " << sBarrel_sigma_2016 << std::endl;
+        std::cout << "[Info] Endcap sigma: " << sEndcap_sigma_2016 << std::endl;
+    }
+    else if (sEra == "2017") {
+        std::cout << "[Info] Barrel sigma: " << sBarrel_sigma_2017 << std::endl;
+        std::cout << "[Info] Endcap sigma: " << sEndcap_sigma_2017 << std::endl;
+    }
+    else if (sEra == "2018") {
+        std::cout << "[Info] Barrel sigma: " << sBarrel_sigma_2018 << std::endl;
+        std::cout << "[Info] Endcap sigma: " << sEndcap_sigma_2018 << std::endl;
+    }
+    
+    // Print factor values for current era
+    Double_t barrelFactor = GetBarrelFactor();
+    Double_t endcapFactor = GetEndcapFactor();
+    std::cout << "[Info] Barrel factor: " << barrelFactor << std::endl;
+    std::cout << "[Info] Endcap factor: " << endcapFactor << std::endl;
+    
+    std::cout << "-----------------------------------------------------------" << std::endl;    
+}
+
+Double_t MuonSmearing::GetBarrelFactor() {
+    if (sEra == "2016APV") {
+        return dBarrel_factor_2016APV;
+    }
+    else if (sEra == "2016") {
+        return dBarrel_factor_2016;
+    }
+    else if (sEra == "2017") {
+        return dBarrel_factor_2017;
+    }
+    else if (sEra == "2018") {
+        return dBarrel_factor_2018;
+    }
+    else {
+        return -1.;
+    }
+}
+
+Double_t MuonSmearing::GetEndcapFactor() {
+    if (sEra == "2016APV") {
+        return dEndcap_factor_2016APV;
+    }
+    else if (sEra == "2016") {
+        return dEndcap_factor_2016;
+    }
+    else if (sEra == "2017") {
+        return dEndcap_factor_2017;
+    }
+    else if (sEra == "2018") {
+        return dEndcap_factor_2018;
+    }
+    else {
+        return -1.;
+    }
+}
+
+Double_t MuonSmearing::GetBarrelSigma(Double_t muon_momentum) {
+    return fMuonBarrelSmearingFunction->Eval(muon_momentum);
+}
+
+Double_t MuonSmearing::GetEndcapSigma(Double_t muon_momentum) {
+    return fMuonEndcapSmearingFunction->Eval(muon_momentum);
 }

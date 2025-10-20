@@ -6,6 +6,7 @@
 
 // ROOT classes
 #include "TLorentzVector.h"
+#include "TF1.h"
 
 // C++ classes
 #include <string>
@@ -17,11 +18,16 @@ class MuonHolder {
     private :
         // Basic infos
         TLorentzVector MuonOrgVec; // Muon fourvector without Rocco
+        TLorentzVector MuonSmearedVec; // Muon fourvector with smearing
+        TLorentzVector MuonRoccoVec; // Muon fourvector with Rocco
         Int_t iMuonIdx = -1;
         Int_t iMuonCharge = -1;
         // Variables used for IDs
         Int_t iNStations = -1;
         Int_t iTrackerLayers = -1;
+        Float_t fDxy = -1;
+        Float_t fDz = -1;
+        Float_t fPtErr = -1;
         // Isolation
         Float_t fPfRelIso03_all = -1;
         Float_t fPfRelIso03_chg = -1;
@@ -31,7 +37,10 @@ class MuonHolder {
         Float_t fTunePRelPt = -1; // tunePpT / pt -> multiply with muon pT will return TuneP pT
         // Rochester correction
         Double_t dMuonRoccoSF = -1;
+        // Muon momentum smearing
+        Double_t dMuonSmearingFactor = -1;
         // Efficiency SFs
+        Float_t fMuonRecoSF = -1;
         Float_t fMuonIDSF = -1;
         Float_t fMuonIsoSF = -1;
         Float_t fMuonTrigSF = -1;
@@ -40,6 +49,7 @@ class MuonHolder {
         Bool_t bIsPFcand = false;
         Bool_t bIsStandalone = false;
         Bool_t bIsTracker = false;
+        Bool_t bIsHighPurity = false;
         // Muon IDs
         Bool_t bLooseId = false;
         Bool_t bMediumId = false;
@@ -51,6 +61,9 @@ class MuonHolder {
         // True if passed obj selection
         Bool_t bTightObjSel = false; // Obj sel components : how to configure them?
         Bool_t bLooseObjSel = false; // Obj sel components : how to configure them?
+
+        // Gen part flavor
+        UChar_t iGenPartFlav = 255; // 255 = null for UChar_t
 
     public :
 
@@ -65,17 +78,29 @@ class MuonHolder {
         void SetCharge(Int_t charge) { iMuonCharge = charge; }
         void SetNStations(Int_t nStations) { iNStations = nStations; }
         void SetTrackerLayers(Int_t trackerLayers) { iTrackerLayers = trackerLayers; }
+        void SetDxy(Float_t dxy) { fDxy = dxy; }
+        void SetDz(Float_t dz) { fDz = dz; }
+        void SetPtErr(Float_t ptErr) { fPtErr = ptErr; }
         void SetPfRelIso03_all(Float_t iso) { fPfRelIso03_all = iso; }
         void SetPfRelIso03_chg(Float_t iso) { fPfRelIso03_chg = iso; }
         void SetPfRelIso04_all(Float_t iso) { fPfRelIso04_all = iso; }
         void SetTkRelIso(Float_t iso) { fTkRelIso = iso; }
         void SetTunePRelPt(Float_t pt) { fTunePRelPt = pt; }
         void SetRoccoSF(Double_t sf) { dMuonRoccoSF = sf; }
+        // TODO: implement this later
+        // void SetRoccoVec(const TLorentzVector& vec) { MuonRoccoVec = vec; }
+        // void SetRoccoVec(Double_t px, Double_t py, Double_t pz, Double_t e) { MuonRoccoVec = TLorentzVector(px, py, pz, e); }
+        // TODO: No need to hold both smeared 4vector and smearing factor. Choose one and remove the other.
+        void SetMuonSmearingFactor(Double_t smearingFactor) { dMuonSmearingFactor = smearingFactor; }
+        void SetMuonSmearedVec(const TLorentzVector& vec) { MuonSmearedVec = vec; }
+        void SetMuonSmearedVec(Double_t px, Double_t py, Double_t pz, Double_t e) { MuonSmearedVec = TLorentzVector(px, py, pz, e); }
         void SetEfficiencySF(std::vector<double>& sf) { fMuonIDSF = sf[0]; fMuonIsoSF = sf[1]; fMuonTrigSF = sf[2]; }
+        void SetRecoSF(Double_t sf) { fMuonRecoSF = sf; }
         void SetIDSF(Double_t sf) { fMuonIDSF = sf; }
         void SetIsoSF(Double_t sf) { fMuonIsoSF = sf; }
         void SetTrigSF(Double_t sf) { fMuonTrigSF = sf; }
-
+        // Set high-purity flag
+        void SetHighPurity(Bool_t isHighPurity) { bIsHighPurity = isHighPurity; }
         // Set high-pT cut-based ID, 1 = tracker high pT, 2 = global high pT, which includes tracker high pT, else both are false
         void SetMuonHighPtId(UChar_t id) { 
             bTrkHighPtId = (id == 1);   
@@ -95,26 +120,36 @@ class MuonHolder {
         void SetObjSel(Bool_t tightObjSel, Bool_t looseObjSel) {
             bTightObjSel = tightObjSel; bLooseObjSel = looseObjSel;
         }
+        // FIXME: replace this later
+        void SetGenPartFlav(UChar_t genPartFlav) { iGenPartFlav = genPartFlav; }
+        UChar_t GetGenPartFlav() { return iGenPartFlav; }
+
         // Object selection
         Bool_t DoTightObjSel();
         Bool_t DoLooseObjSel();
 
         // Muon fourvector
         const TLorentzVector& GetMuonOrgVec() { return MuonOrgVec; }
-        TLorentzVector GetMuonRoccoVec() { return dMuonRoccoSF * MuonOrgVec; }
+        TLorentzVector GetSmearedMuonVec() { return MuonSmearedVec; }
+        TLorentzVector GetMuonRoccoVec() { return MuonRoccoVec; }
 
         // Muon index
         Int_t GetIndex() { return iMuonIdx; }
         // Muon kinematics
         Double_t TunePPt() { return fTunePRelPt * MuonOrgVec.Pt(); }
-        Double_t Pt() { return MuonOrgVec.Pt(); }
+        Double_t P() { return MuonOrgVec.P(); } // Get momentum
+        Double_t Pt() { return MuonOrgVec.Pt(); } // Get transverse momentum
         Double_t Eta() { return MuonOrgVec.Eta(); }
         Double_t Phi() { return MuonOrgVec.Phi(); }
         Double_t M() { return MuonOrgVec.M(); }
+        Double_t E() { return MuonOrgVec.E(); }
         Int_t Charge() { return iMuonCharge; }
         // Muon HW infos
         Int_t GetNStations() { return iNStations; }
         Int_t GetTrackerLayers() { return iTrackerLayers; }
+        Float_t GetDxy() { return fDxy; }
+        Float_t GetDz() { return fDz; }
+        Float_t GetPtErr() { return fPtErr; }
         // Isolation
         Float_t GetPfRelIso03_all() { return fPfRelIso03_all; }
         Float_t GetPfRelIso03_chg() { return fPfRelIso03_chg; }
@@ -123,6 +158,7 @@ class MuonHolder {
         // Rochester correction
         Float_t GetRoccoSF() { return dMuonRoccoSF; }
         // Efficiency SFs
+        Float_t GetRecoSF() { return fMuonRecoSF; }
         Float_t GetIDSF() { return fMuonIDSF; }
         Float_t GetIsoSF() { return fMuonIsoSF; }
         Float_t GetTrigSF() { return fMuonTrigSF; }
@@ -131,6 +167,8 @@ class MuonHolder {
         Bool_t IsPFcand() { return bIsPFcand; }
         Bool_t IsStandalone() { return bIsStandalone; }
         Bool_t IsTracker() { return bIsTracker; }
+        // High-purity flag
+        Bool_t IsHighPurity() { return bIsHighPurity; }
         // Muon IDs
         Bool_t IsLooseId() { return bLooseId; }
         Bool_t IsMediumId() { return bMediumId; }
@@ -173,6 +211,79 @@ class Muons {
         std::vector<MuonHolder> GetLooseMuons();
 
         UInt_t GetNMuons() { return **(cData->nMuon); }
+};
+
+// This is for muon momentum smearing
+class MuonSmearing {
+    private :
+        // is init?
+        Bool_t bIsInit = false;
+
+        // Smearing functions
+        TF1* fMuonBarrelSmearingFunction = nullptr;
+        TF1* fMuonEndcapSmearingFunction = nullptr;
+
+        // Sigma values for smearing functions, used in Gaus function
+        std::string sBarrel_sigma_2016APV = "0.0112 + 6.87e-5 * x -3.88e-8 * x^2 + 9.03e-12 * x^3";
+        std::string sEndcap_sigma_2016APV = "0.013  + 6.93e-5 * x -3.46e-8 * x^2 + 7.72e-12 * x^3";
+        std::string sBarrel_sigma_2016    = "0.0102 + 6.77e-5 * x -3.72e-8 * x^2 + 8.53e-12 * x^3";
+        std::string sEndcap_sigma_2016    = "0.0129 + 6.48e-5 * x -3.04e-8 * x^2 + 6.63e-12 * x^3";
+        std::string sBarrel_sigma_2017    = "0.0104 + 6.11e-5 * x -3.31e-8 * x^2 + 6.73e-12 * x^3";
+        std::string sEndcap_sigma_2017    = "0.0121 + 5.92e-5 * x -2.61e-8 * x^2 + 5.11e-12 * x^3";
+        std::string sBarrel_sigma_2018    = "0.0108 + 5.93e-5 * x -3.08e-8 * x^2 + 6.04e-12 * x^3";
+        std::string sEndcap_sigma_2018    = "0.0136 + 5.47e-5 * x -2.3e-8 * x^2 + 4.66e-12 * x^3";
+
+        // Era
+        std::string sEra;
+
+        // smearing factors
+        Double_t dBarrel_factor_2016APV = -1.;
+        Double_t dEndcap_factor_2016APV = -1.;
+        Double_t dBarrel_factor_2016    = -1.;
+        Double_t dEndcap_factor_2016    = -1.;
+        Double_t dBarrel_factor_2017    = -1.;
+        Double_t dEndcap_factor_2017    = 0.3202;
+        Double_t dBarrel_factor_2018    = -1.;
+        Double_t dEndcap_factor_2018    = 0.46;
+
+    public :
+        MuonSmearing(std::string era)
+            : sEra(era)
+        {};
+        ~MuonSmearing() {
+            // Clean up TF1 objects
+            if (fMuonBarrelSmearingFunction) {
+                delete fMuonBarrelSmearingFunction;
+                fMuonBarrelSmearingFunction = nullptr;
+            }
+            if (fMuonEndcapSmearingFunction) {
+                delete fMuonEndcapSmearingFunction;
+                fMuonEndcapSmearingFunction = nullptr;
+            }
+        };
+
+        void Init();
+        void Reset() {
+            // Properly delete existing TF1 objects before setting pointers to nullptr
+            if (fMuonBarrelSmearingFunction) {
+                delete fMuonBarrelSmearingFunction;
+                fMuonBarrelSmearingFunction = nullptr;
+            }
+            if (fMuonEndcapSmearingFunction) {
+                delete fMuonEndcapSmearingFunction;
+                fMuonEndcapSmearingFunction = nullptr;
+            }
+            bIsInit = false;
+        };
+
+        void PrintInitInfo();
+
+        TF1* GetMuonBarrelSmearingFunction() { return fMuonBarrelSmearingFunction; }
+        TF1* GetMuonEndcapSmearingFunction() { return fMuonEndcapSmearingFunction; }
+        Double_t GetBarrelFactor();
+        Double_t GetEndcapFactor();
+        Double_t GetBarrelSigma(Double_t muon_momentum);
+        Double_t GetEndcapSigma(Double_t muon_momentum);
 };
 
 #endif

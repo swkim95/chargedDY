@@ -118,11 +118,15 @@ void Data::LoadBranches() {
     Muon_mass = new TTreeReaderArray<Float_t>(*fReader, "Muon_mass");
     Muon_nTrackerLayers = new TTreeReaderArray<Int_t>(*fReader, "Muon_nTrackerLayers");
     Muon_nStations = new TTreeReaderArray<Int_t>(*fReader, "Muon_nStations");
+    Muon_dxy = new TTreeReaderArray<Float_t>(*fReader, "Muon_dxy");
+    Muon_dz = new TTreeReaderArray<Float_t>(*fReader, "Muon_dz");
+    Muon_ptErr = new TTreeReaderArray<Float_t>(*fReader, "Muon_ptErr");
     Muon_charge = new TTreeReaderArray<Int_t>(*fReader, "Muon_charge");
     Muon_tightId = new TTreeReaderArray<Bool_t>(*fReader, "Muon_tightId");
     Muon_mediumId = new TTreeReaderArray<Bool_t>(*fReader, "Muon_mediumId");
     Muon_looseId = new TTreeReaderArray<Bool_t>(*fReader, "Muon_looseId");
     Muon_highPtId = new TTreeReaderArray<UChar_t>(*fReader, "Muon_highPtId");
+    Muon_highPurity = new TTreeReaderArray<Bool_t>(*fReader, "Muon_highPurity");
     Muon_isGlobal = new TTreeReaderArray<Bool_t>(*fReader, "Muon_isGlobal");
     Muon_isStandalone = new TTreeReaderArray<Bool_t>(*fReader, "Muon_isStandalone");
     Muon_isTracker = new TTreeReaderArray<Bool_t>(*fReader, "Muon_isTracker");
@@ -132,7 +136,7 @@ void Data::LoadBranches() {
     Muon_pfRelIso03_chg = new TTreeReaderArray<Float_t>(*fReader, "Muon_pfRelIso03_chg");
     Muon_pfRelIso04_all = new TTreeReaderArray<Float_t>(*fReader, "Muon_pfRelIso04_all");
     Muon_tunepRelPt = new TTreeReaderArray<Float_t>(*fReader, "Muon_tunepRelPt");
-    
+
     // Electron
     nElectron = new TTreeReaderValue<UInt_t>(*fReader, "nElectron");
     Electron_pt = new TTreeReaderArray<Float_t>(*fReader, "Electron_pt");
@@ -151,6 +155,12 @@ void Data::LoadBranches() {
     PuppiMET_phi = new TTreeReaderValue<Float_t>(*fReader, "PuppiMET_phi");
     PuppiMET_pt = new TTreeReaderValue<Float_t>(*fReader, "PuppiMET_pt");
     PuppiMET_sumEt = new TTreeReaderValue<Float_t>(*fReader, "PuppiMET_sumEt");
+
+    // DeepMET
+    DeepMETResolutionTune_pt = new TTreeReaderValue<Float_t>(*fReader, "DeepMETResolutionTune_pt");
+    DeepMETResolutionTune_phi = new TTreeReaderValue<Float_t>(*fReader, "DeepMETResolutionTune_phi");
+    DeepMETResponseTune_pt = new TTreeReaderValue<Float_t>(*fReader, "DeepMETResponseTune_pt");
+    DeepMETResponseTune_phi = new TTreeReaderValue<Float_t>(*fReader, "DeepMETResponseTune_phi");
 
     // NPV
     NPV = new TTreeReaderValue<Int_t>(*fReader, "PV_npvs");
@@ -171,6 +181,7 @@ void Data::LoadBranches() {
         GenPart_genPartIdxMother = new TTreeReaderArray<Int_t>(*fReader, "GenPart_genPartIdxMother");
         GenMET_phi               = new TTreeReaderArray<Float_t>(*fReader, "GenMET_phi");
         GenMET_pt                = new TTreeReaderArray<Float_t>(*fReader, "GenMET_pt");
+        Muon_genPartFlav         = new TTreeReaderArray<UChar_t>(*fReader, "Muon_genPartFlav");
     }
     // LHE_HT will be loaded only for inclusive W and boosted W
     if (bIsMC && (sProcessName.find("WJetsToLNu") != std::string::npos) ) {
@@ -226,6 +237,9 @@ void Data::Clear() {
     delete Muon_mass;
     delete Muon_nTrackerLayers;
     delete Muon_nStations;
+    delete Muon_dxy;
+    delete Muon_dz;
+    delete Muon_ptErr;
     delete Muon_charge;
     delete Muon_tightId;
     delete Muon_mediumId;
@@ -235,9 +249,14 @@ void Data::Clear() {
     delete Muon_isTracker;
     delete Muon_isPFcand;
     delete Muon_pfRelIso04_all;
+    delete Muon_genPartFlav;
     delete PuppiMET_phi;
     delete PuppiMET_pt;
     delete PuppiMET_sumEt;
+    delete DeepMETResolutionTune_pt;
+    delete DeepMETResolutionTune_phi;
+    delete DeepMETResponseTune_pt;
+    delete DeepMETResponseTune_phi;
 }
 
 Data::~Data() {

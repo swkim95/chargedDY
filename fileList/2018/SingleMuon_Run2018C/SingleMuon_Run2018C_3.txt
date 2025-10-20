@@ -1,10 +1,7 @@
-/pnfs/knu.ac.kr/data/cms/store/user/sungwon/DY_Run2_UL_NanoAOD/2018/SingleMuon_Run2018C/SingleMuon/SingleMuon_Run2018C/241017_140340/0000/tree_10.root
-/pnfs/knu.ac.kr/data/cms/store/user/sungwon/DY_Run2_UL_NanoAOD/2018/SingleMuon_Run2018C/SingleMuon/SingleMuon_Run2018C/241017_140340/0000/tree_11.root
-/pnfs/knu.ac.kr/data/cms/store/user/sungwon/DY_Run2_UL_NanoAOD/2018/SingleMuon_Run2018C/SingleMuon/SingleMuon_Run2018C/241017_140340/0000/tree_12.root
-/pnfs/knu.ac.kr/data/cms/store/user/sungwon/DY_Run2_UL_NanoAOD/2018/SingleMuon_Run2018C/SingleMuon/SingleMuon_Run2018C/241017_140340/0000/tree_13.root
-/pnfs/knu.ac.kr/data/cms/store/user/sungwon/DY_Run2_UL_NanoAOD/2018/SingleMuon_Run2018C/SingleMuon/SingleMuon_Run2018C/241017_140340/0000/tree_14.root
-/pnfs/knu.ac.kr/data/cms/store/user/sungwon/DY_Run2_UL_NanoAOD/2018/SingleMuon_Run2018C/SingleMuon/SingleMuon_Run2018C/241017_140340/0000/tree_1.root
-/pnfs/knu.ac.kr/data/cms/store/user/sungwon/DY_Run2_UL_NanoAOD/2018/SingleMuon_Run2018C/SingleMuon/SingleMuon_Run2018C/241017_140340/0000/tree_60.root
-/pnfs/knu.ac.kr/data/cms/store/user/sungwon/DY_Run2_UL_NanoAOD/2018/SingleMuon_Run2018C/SingleMuon/SingleMuon_Run2018C/241017_140340/0000/tree_15.root
-/pnfs/knu.ac.kr/data/cms/store/user/sungwon/DY_Run2_UL_NanoAOD/2018/SingleMuon_Run2018C/SingleMuon/SingleMuon_Run2018C/241017_140340/0000/tree_2.root
-/pnfs/knu.ac.kr/data/cms/store/user/sungwon/DY_Run2_UL_NanoAOD/2018/SingleMuon_Run2018C/SingleMuon/SingleMuon_Run2018C/241017_140340/0000/tree_61.root
+	dcap://cluster142.knu.ac.kr//pnfs/knu.ac.kr/data/cms/store/user/sungwon/DY_Run2_UL_NanoAOD/2018/SingleMuon_Run2018C/SingleMuon/SingleMuon_Run2018C/241017_140340/0000/tree_23.root
+	dcap://cluster142.knu.ac.kr//pnfs/knu.ac.kr/data/cms/store/user/sungwon/DY_Run2_UL_NanoAOD/2018/SingleMuon_Run2018C/SingleMuon/SingleMuon_Run2018C/241017_140340/0000/tree_24.root
+	dcap://cluster142.knu.ac.kr//pnfs/knu.ac.kr/data/cms/store/user/sungwon/DY_Run2_UL_NanoAOD/2018/SingleMuon_Run2018C/SingleMuon/SingleMuon_Run2018C/241017_140340/0000/tree_25.root
+	dcap://cluster142.knu.ac.kr//pnfs/knu.ac.kr/data/cms/store/user/sungwon/DY_Run2_UL_NanoAOD/2018/SingleMuon_Run2018C/SingleMuon/SingleMuon_Run2018C/241017_140340/0000/tree_26.root
+	dcap://cluster142.knu.ac.kr//pnfs/knu.ac.kr/data/cms/store/user/sungwon/DY_Run2_UL_NanoAOD/2018/SingleMuon_Run2018C/SingleMuon/SingleMuon_Run2018C/241017_140340/0000/tree_27.root
+	dcap://cluster142.knu.ac.kr//pnfs/knu.ac.kr/data/cms/store/user/sungwon/DY_Run2_UL_NanoAOD/2018/SingleMuon_Run2018C/SingleMuon/SingleMuon_Run2018C/241017_140340/0000/tree_28.root
+	dcap://cluster142.knu.ac.kr//pnfs/knu.ac.kr/data/cms/store/user/sungwon/DY_Run2_UL_NanoAOD/2018/SingleMuon_Run2018C/SingleMuon/SingleMuon_Run2018C/241017_140340/0000/tree_29.root

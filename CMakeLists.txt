@@ -3,11 +3,14 @@ project(DYanalysis VERSION 1.0 LANGUAGES CXX)
 
 # Find ROOT and its necessary components.
 find_package(ROOT REQUIRED COMPONENTS Core Tree RIO Hist)
+find_package(correctionlib REQUIRED)
+
 
 # Include directories: ROOT's include paths and your project's headers.
 include_directories(
     ${ROOT_INCLUDE_DIRS}
     ${CMAKE_CURRENT_SOURCE_DIR}/include
+    ${CORRECTINOLIB_INCLUDE_DIR}
 )
 
 # Set the install prefix
@@ -42,11 +45,11 @@ endforeach()
 add_executable(DYanalysis ${MAIN_SRC})
     
 # Link the executable with all libraries and ROOT.
-target_link_libraries(DYanalysis PRIVATE ${LIB_LIST} ${ROOT_LIBRARIES})
+target_link_libraries(DYanalysis PRIVATE ${LIB_LIST} ${ROOT_LIBRARIES} correctionlib)
 
-# Set the C++ standard to C++17.
+# Set the C++ standard to C++20.
 set_target_properties(DYanalysis PROPERTIES
-    CXX_STANDARD 17
+    CXX_STANDARD 20
     CXX_STANDARD_REQUIRED YES
 )
 

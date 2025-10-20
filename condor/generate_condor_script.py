@@ -14,10 +14,11 @@ import argparse
 # ---------- log/
 # ---------- err/
 # ---------- out/
-# List of config_name: Org, PU, L1, Rocco, ID, Iso, All
+# List of config_name: Org, PU, L1, Rocco, ID, Iso, All TODO: This is outdated, remove this part later
+# List of config_name: Org, PU, L1, MCSmearing, Reco, ID, Iso, All(+Trig)
 # List of era: 2016APV, 2016, 2017, 2018
 
-def generate_python_scripts(process_name, base_output_directory, config_name, isMC, era, doPU, doL1, doRocco, doIDSF, doIso, doTrig):
+def generate_python_scripts(process_name, base_output_directory, config_name, isMC, era, doPU, doL1, doSmearing, doRecoSF, doIDSF, doIso, doTrig):
 
         # Determine the full output directory path
         full_output_directory = os.path.join(base_output_directory, process_name)
@@ -34,31 +35,31 @@ def generate_python_scripts(process_name, base_output_directory, config_name, is
         # Define the shell script content without directory creation (pre-created at the Python level)
         exe_script_content = f'''#! /bin/bash
 
-source /cvmfs/sft.cern.ch/lcg/views/LCG_105/x86_64-centos7-gcc12-opt/setup.sh
+source /cvmfs/sft.cern.ch/lcg/views/LCG_107/x86_64-el9-gcc14-opt/setup.sh
 
-cd /u/user/swkim/CMS/chargedDY_NanoAOD/chargedDY/install
+cd /u/user/swkim/CMS/chargedDY_NanoAOD/highPt/chargedDY/install
 
 export INSTALL_DIR_PATH=$PWD
 
 export PATH=$PATH:$INSTALL_DIR_PATH/lib
 export LD_LIBRARY_PATH=$LD_LIBRARY_PATH:$INSTALL_DIR_PATH/lib
 
-./DYanalysis ${1} {era} {process_name} 0 {doPU} {doL1} {doRocco} {doIDSF} {doIso} {doTrig} {full_output_directory}/{process_name}_${{2}}.root
+./DYanalysis ${1} {era} {process_name} 0 {doPU} {doL1} {doSmearing} {doRecoSF} {doIDSF} {doIso} {doTrig} {full_output_directory}/{process_name}_${{2}}.root
 '''
 
         if isMC:
             exe_script_content = f'''#!/bin/bash
+        
+source /cvmfs/sft.cern.ch/lcg/views/LCG_107/x86_64-el9-gcc14-opt/setup.sh
 
-source /cvmfs/sft.cern.ch/lcg/views/LCG_105/x86_64-centos7-gcc12-opt/setup.sh
-
-cd /u/user/swkim/CMS/chargedDY_NanoAOD/chargedDY/install
+cd /u/user/swkim/CMS/chargedDY_NanoAOD/highPt/chargedDY/install    
 
 export INSTALL_DIR_PATH=$PWD
 
 export PATH=$PATH:$INSTALL_DIR_PATH/lib
 export LD_LIBRARY_PATH=$LD_LIBRARY_PATH:$INSTALL_DIR_PATH/lib
 
-./DYanalysis ${1} {era} {process_name} 1 {doPU} {doL1} {doRocco} {doIDSF} {doIso} {doTrig} {full_output_directory}/{process_name}_${{2}}.root
+./DYanalysis ${1} {era} {process_name} 1 {doPU} {doL1} {doSmearing} {doRecoSF} {doIDSF} {doIso} {doTrig} {full_output_directory}/{process_name}_${{2}}.root
 '''
 
         sub_script_content = f'''universe = vanilla
@@ -75,7 +76,7 @@ error  = ./log_condor/err/e_$(Process).err
 log    = ./log_condor/log/l_$(Process).log
 
 JobBatchName = {process_name}_{era}_{config_name}
-queue InputFileList from /u/user/swkim/CMS/chargedDY_NanoAOD/chargedDY/fileList/{era}/{process_name}.txt
+queue InputFileList from /u/user/swkim/CMS/chargedDY_NanoAOD/highPt/chargedDY/fileList/{era}/{process_name}.txt
 
 '''
 
@@ -97,7 +98,7 @@ queue InputFileList from /u/user/swkim/CMS/chargedDY_NanoAOD/chargedDY/fileList/
 # log    = ./log_condor/log/l_$(Process).log
 
 # JobBatchName = {process_name}_{era}_{config_name}
-# queue InputFileList from /u/user/swkim/CMS/chargedDY_NanoAOD/chargedDY/fileList/{era}/{process_name}.txt
+# queue InputFileList from /u/user/swkim/CMS/chargedDY_NanoAOD/highPt/chargedDY/fileList/{era}/{process_name}.txt
 
 # '''
         # Create the full path for the new Python file
@@ -125,17 +126,32 @@ if __name__ == "__main__":
     eras = ["2016APV", "2016", "2017", "2018"]
     
     # Define the directory configurations
+    # doPU, doL1, doRocco, doIDSF, doIso, doTrig # TODO: Update this part later
+    # configurations = {
+    #     # "Org": (0, 0, 0, 0, 0, 0),
+    #     # "PU": (1, 0, 0, 0, 0, 0),
+    #     # "L1": (1, 1, 0, 0, 0, 0),
+    #     # "Rocco": (1, 1, 1, 0, 0, 0),
+    #     # "ID": (1, 1, 1, 1, 0, 0),
+    #     # "Iso": (1, 1, 1, 1, 1, 0),
+    #     # "NoSmearing": (1, 1, 0, 1, 1, 1),
+    #     # "All": (1, 1, 1, 1, 1, 1)
+    # }
+    # doPU, doL1, doSmearing, doRecoSF,doIDSF, doIso, doTrig # NOTE: This is current config
     configurations = {
-        "Org": (0, 0, 0, 0, 0, 0),
-        "PU": (1, 0, 0, 0, 0, 0),
-        "L1": (1, 1, 0, 0, 0, 0),
-        "Rocco": (1, 1, 1, 0, 0, 0),
-        "ID": (1, 1, 1, 1, 0, 0),
-        "Iso": (1, 1, 1, 1, 1, 0),
-        "All": (1, 1, 1, 1, 1, 1)
+        # "Org": (0, 0, 0, 0, 0, 0, 0),
+        # "PU": (1, 0, 0, 0, 0, 0, 0),
+        # "L1": (1, 1, 0, 0, 0, 0, 0),
+        # "Smearing": (1, 1, 1, 0, 0, 0, 0),
+        # "Reco": (1, 1, 1, 1, 0, 0, 0),
+        # "ID": (1, 1, 1, 1, 1, 0, 0),
+        # "Iso": (1, 1, 1, 1, 1, 1, 0),
+        "All": (1, 1, 1, 1, 1, 1, 1),
+        # "NoSmearing": (1, 1, 0, 1, 1, 1, 1),
     }
     
-    for config_name, (doPU, doL1, doRocco, doIDSF, doIso, doTrig) in configurations.items():
+    # for config_name, (doPU, doL1, doRocco, doIDSF, doIso, doTrig) in configurations.items():
+    for config_name, (doPU, doL1, doSmearing, doRecoSF, doIDSF, doIso, doTrig) in configurations.items():
         config_output_directory = os.path.join(args.base_output_directory, config_name)
         os.makedirs(config_output_directory, exist_ok=True)
         
@@ -144,7 +160,7 @@ if __name__ == "__main__":
             os.makedirs(era_output_directory, exist_ok=True)
             
             # Construct list file path for this era.
-            list_file = os.path.join("/u/user/swkim/CMS/chargedDY_NanoAOD/chargedDY/fileList", f"list_{era}.txt")
+            list_file = os.path.join("/u/user/swkim/CMS/chargedDY_NanoAOD/highPt/chargedDY/fileList", f"list_{era}.txt")
             if not os.path.exists(list_file):
                 print(f"List file {list_file} does not exist. Skipping era {era}.")
                 continue
@@ -154,4 +170,5 @@ if __name__ == "__main__":
             for process in processes:
                 # Auto-detect isMC flag if desired.
                 isMC = 0 if "SingleMuon" in process else 1
-                generate_python_scripts(process, era_output_directory, config_name, isMC, era, doPU, doL1, doRocco, doIDSF, doIso, doTrig)
+                # generate_python_scripts(process, era_output_directory, config_name, isMC, era, doPU, doL1, doRocco, doIDSF, doIso, doTrig)
+                generate_python_scripts(process, era_output_directory, config_name, isMC, era, doPU, doL1, doSmearing, doRecoSF, doIDSF, doIso, doTrig)
