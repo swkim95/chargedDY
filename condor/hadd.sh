@@ -27,7 +27,7 @@ for process_dir in "$INPUT_PATH"/*; do
     if [ -d "$process_dir" ]; then
         process_name=$(basename "$process_dir")
         echo "Merging files for: $process_name"
-        hadd "$INPUT_PATH/hist_$process_name.root" "$process_dir"/*.root
+        hadd -f "$INPUT_PATH/hist_$process_name.root" "$process_dir"/*.root
     fi
 done
 
@@ -40,7 +40,7 @@ merge_files() {
     local output="$2"
     if ls "$INPUT_PATH"/hist_"$pattern"_*.root 1> /dev/null 2>&1; then
         echo "Merging $pattern samples..."
-        hadd "$INPUT_PATH/$output" "$INPUT_PATH"/hist_"$pattern"_*.root
+        hadd -f "$INPUT_PATH/$output" "$INPUT_PATH"/hist_"$pattern"_*.root
     else
         echo "Warning: No files found matching pattern $pattern"
     fi

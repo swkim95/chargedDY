@@ -1,0 +1,8 @@
+/u/user/swkim/CMS/chargedDY_NanoAOD/highPt/chargedDY/fileList/2018/QCD_Pt-300To470_MuEnrichedPt5/QCD_Pt-300To470_MuEnrichedPt5_0.txt
+/u/user/swkim/CMS/chargedDY_NanoAOD/highPt/chargedDY/fileList/2018/QCD_Pt-300To470_MuEnrichedPt5/QCD_Pt-300To470_MuEnrichedPt5_1.txt
+/u/user/swkim/CMS/chargedDY_NanoAOD/highPt/chargedDY/fileList/2018/QCD_Pt-300To470_MuEnrichedPt5/QCD_Pt-300To470_MuEnrichedPt5_2.txt
+/u/user/swkim/CMS/chargedDY_NanoAOD/highPt/chargedDY/fileList/2018/QCD_Pt-300To470_MuEnrichedPt5/QCD_Pt-300To470_MuEnrichedPt5_3.txt
+/u/user/swkim/CMS/chargedDY_NanoAOD/highPt/chargedDY/fileList/2018/QCD_Pt-300To470_MuEnrichedPt5/QCD_Pt-300To470_MuEnrichedPt5_4.txt
+/u/user/swkim/CMS/chargedDY_NanoAOD/highPt/chargedDY/fileList/2018/QCD_Pt-300To470_MuEnrichedPt5/QCD_Pt-300To470_MuEnrichedPt5_5.txt
+/u/user/swkim/CMS/chargedDY_NanoAOD/highPt/chargedDY/fileList/2018/QCD_Pt-300To470_MuEnrichedPt5/QCD_Pt-300To470_MuEnrichedPt5_6.txt
+/u/user/swkim/CMS/chargedDY_NanoAOD/highPt/chargedDY/fileList/2018/QCD_Pt-300To470_MuEnrichedPt5/QCD_Pt-300To470_MuEnrichedPt5_7.txt

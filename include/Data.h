@@ -41,8 +41,6 @@ class Data {
         void LoadBranches();
         void PrintInitInfo();
 
-        Bool_t NoTkMu50() { return bNoTkMu50; }
-
         // Should be called after Init()
         Long64_t GetTotalEvents() { return nTotalEvents; }
         Bool_t ReadNextEntry() {
@@ -57,6 +55,12 @@ class Data {
         TChain*      GetChain()  { return fChain; }
         TTreeReader* GetReader() { return fReader; }
 
+        Bool_t NoTkMu50() { return bNoTkMu50; }
+        std::string GetProcessName() { return sProcessName; }
+        std::string GetEra() { return sEra; }
+        std::string GetInputFileList() { return sInputFileList; }
+        Bool_t IsMC() { return bIsMC; }
+        
         // Branches to load from Ntuple
         // Content Declaration
         // Generator level weight
@@ -121,11 +125,15 @@ class Data {
         TTreeReaderArray<Float_t>* Muon_mass = nullptr;
         TTreeReaderArray<Int_t>*   Muon_nTrackerLayers = nullptr;
         TTreeReaderArray<Int_t>*   Muon_nStations = nullptr;
+        TTreeReaderArray<Float_t>* Muon_dxy = nullptr;
+        TTreeReaderArray<Float_t>* Muon_dz = nullptr;
+        TTreeReaderArray<Float_t>* Muon_ptErr = nullptr;
         TTreeReaderArray<Int_t>*   Muon_charge = nullptr;
         TTreeReaderArray<Bool_t>*  Muon_tightId = nullptr;
         TTreeReaderArray<Bool_t>*  Muon_mediumId = nullptr;
         TTreeReaderArray<Bool_t>*  Muon_looseId = nullptr;
         TTreeReaderArray<UChar_t>* Muon_highPtId = nullptr;
+        TTreeReaderArray<Bool_t>*  Muon_highPurity = nullptr;
         TTreeReaderArray<Bool_t>*  Muon_isGlobal = nullptr;
         TTreeReaderArray<Bool_t>*  Muon_isStandalone = nullptr;
         TTreeReaderArray<Bool_t>*  Muon_isTracker = nullptr;
@@ -135,6 +143,7 @@ class Data {
         TTreeReaderArray<Float_t>* Muon_pfRelIso03_chg = nullptr;
         TTreeReaderArray<Float_t>* Muon_pfRelIso04_all = nullptr;
         TTreeReaderArray<Float_t>* Muon_tunepRelPt = nullptr;
+        TTreeReaderArray<UChar_t>* Muon_genPartFlav = nullptr;
 
         // Electron info
         TTreeReaderValue<UInt_t>*  nElectron = nullptr;
@@ -155,6 +164,20 @@ class Data {
         TTreeReaderValue<Float_t>* PuppiMET_phi = nullptr;
         TTreeReaderValue<Float_t>* PuppiMET_pt = nullptr;
         TTreeReaderValue<Float_t>* PuppiMET_sumEt = nullptr;
+
+        // DeepMET info
+        TTreeReaderValue<Float_t>* DeepMETResolutionTune_pt = nullptr;
+        TTreeReaderValue<Float_t>* DeepMETResolutionTune_phi = nullptr;
+        TTreeReaderValue<Float_t>* DeepMETResponseTune_pt = nullptr;
+        TTreeReaderValue<Float_t>* DeepMETResponseTune_phi = nullptr;
+
+        // Jet info
+        TTreeReaderValue<UInt_t>*  nJet = nullptr;
+        TTreeReaderArray<Float_t>* Jet_pt = nullptr;
+        TTreeReaderArray<Float_t>* Jet_eta = nullptr;
+        TTreeReaderArray<Float_t>* Jet_phi = nullptr;
+        TTreeReaderArray<Float_t>* Jet_mass = nullptr;
+        TTreeReaderArray<Float_t>* Jet_btagDeepFlavB = nullptr;
 };
 
 #endif

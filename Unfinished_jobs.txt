@@ -1,0 +1,233 @@
+
+
+-- Schedd: cms.knu.ac.kr : <155.230.20.251:9618?... @ 07/24/25 22:55:53
+OWNER BATCH_NAME                                             SUBMITTED   DONE   RUN    IDLE   HOLD  TOTAL JOB_IDS
+swkim DYJetsToMuMu_M-50_2016_Reco                           7/24 08:21      5      _      _      1      6 1215231.5
+swkim DYJetsToTauTau_M-50_AtLeastOneEorMuDecay_2016_Reco    7/24 08:21      8      _      _      1      9 1215232.7
+swkim SingleMuon_Run2016H_2016_Reco                         7/24 08:21      7      _      _      2      9 1215256.3-6
+swkim TTTo2L2Nu_2016_Reco                                   7/24 08:21      3      _      _      2      5 1215268.1-3
+swkim TTToSemiLeptonic_2016_Reco                            7/24 08:21     11      _      _      3     14 1215270.1-4
+swkim WJetsToLNu_HT-100To200_v1_2016_Reco                   7/24 08:21      1      _      _      1      2 1215278.0
+swkim WJetsToLNu_HT-200To400_ext1-v3_2016_Reco              7/24 08:21     19      _      _      1     20 1215285.14
+swkim WJetsToLNu_HT-200To400_v1_2016_Reco                   7/24 08:21      5      _      _      1      6 1215286.2
+swkim WJetsToLNu_HT600To800_v1_2016_Reco                    7/24 08:21      1      _      _      1      2 1215299.0
+swkim WWTo4Q_4f_2016_Reco                                   7/24 08:22      3      _      _      1      4 1215331.3
+swkim DYJetsToMuMu_M-10to50_ext1-v1_2016APV_Reco            7/24 08:22      _      _      _      1      1 1215341.0
+swkim SingleMuon_Run2016B_APV_ver2_2016APV_Reco             7/24 08:23      6      _      _      1      7 1215374.0
+swkim SingleMuon_Run2016D_APV_2016APV_Reco                  7/24 08:23      3      _      _      1      4 1215379.2
+swkim ST_t-channel_anitop_4f_InclusiveDecays_2016APV_Reco   7/24 08:23      4      _      _      1      5 1215387.1
+swkim ST_t-channel_top_4f_InclusiveDecays_2016APV_Reco      7/24 08:23      3      _      _      2      5 1215389.0-3
+swkim TTTo2L2Nu_2016APV_Reco                                7/24 08:23      3      _      _      1      4 1215395.0
+swkim WJetsToLNu_2016APV_Reco                               7/24 08:23      5      _      _      1      6 1215401.1
+swkim WJetsToLNu_HT-100To200_ext1-v3_2016APV_Reco           7/24 08:23     21      _      _      2     23 1215403.19-20
+swkim WJetsToLNu_HT-200To400_ext1-v3_2016APV_Reco           7/24 08:23     23      _      _      1     24 1215413.21
+swkim WJetsToLNu_HT2500ToInf_ext1-v2_2016APV_Reco           7/24 08:23      4      _      _      1      5 1215417.2
+swkim WJetsToLNu_HT600To800_ext2-v3_2016APV_Reco            7/24 08:23     13      _      _      1     14 1215432.9
+swkim WJetsToLNu_HT600To800_v1_2016APV_Reco                 7/24 08:24      _      _      _      1      1 1215434.0
+swkim WZTo1L1Nu2Q_4f_2016APV_Reco                           7/24 08:24      1      _      _      1      2 1215466.0
+swkim DYJetsToMuMu_M-10to50_v1_2017_Reco                    7/24 08:24      _      _      _      1      1 1215478.0
+swkim DYJetsToMuMu_M-50_2017_Reco                           7/24 08:24     16      _      _      1     17 1215480.5
+swkim DYJetsToTauTau_M-50_AtLeastOneEorMuDecay_2017_Reco    7/24 08:24      5      _      _      1      6 1215482.4
+swkim SingleMuon_Run2017C_2017_Reco                         7/24 08:25      9      _      _      1     10 1215510.3
+swkim SingleMuon_Run2017D_2017_Reco                         7/24 08:25      2      _      _      2      4 1215513.0-1
+swkim SingleMuon_Run2017E_2017_Reco                         7/24 08:25      6      _      _      3      9 1215515.0-7
+swkim SingleMuon_Run2017F_2017_Reco                         7/24 08:25     13      _      _      1     14 1215517.1
+swkim ST_t-channel_anitop_4f_InclusiveDecays_2017_Reco      7/24 08:25      5      _      _      1      6 1215521.5
+swkim ST_t-channel_top_4f_InclusiveDecays_2017_Reco         7/24 08:25     15      _      _      5     20 1215523.2-18
+swkim TTTo2L2Nu_2017_Reco                                   7/24 08:25      8      _      _      2     10 1215530.7-8
+swkim TTToSemiLeptonic_2017_Reco                            7/24 08:25     27      _      _      3     30 1215532.3-26
+swkim WJetsToLNu_HT-100To200_v1_2017_Reco                   7/24 08:26      3      _      _      1      4 1215540.1
+swkim WJetsToLNu_HT1200To2500_ext2-v3_2017_Reco             7/24 08:26     26      _      _      2     28 1215543.0-4
+swkim WJetsToLNu_HT-200To400_ext1-v3_2017_Reco              7/24 08:26     39      _      _      1     40 1215545.2
+swkim WJetsToLNu_HT800To1200_ext2-v3_2017_Reco              7/24 08:26     17      _      _      2     19 1215557.5-14
+swkim WWTo4Q_4f_2017_Reco                                   7/24 08:26      4      _      _      1      5 1215583.2
+swkim WZTo3LNu_2017_Reco                                    7/24 08:26      3      _      _      1      4 1215593.2
+swkim DYJetsToMuMu_M-10to50_ext1-v1_2018_Reco               7/24 08:26      3      _      _      1      4 1215597.0
+swkim DYJetsToMuMu_M-50_2018_Reco                           7/24 08:26     21      _      _      8     29 1215601.4-27
+swkim SingleMuon_Run2018A_2018_Reco                         7/24 08:26      9      _      _      1     10 1215628.4
+swkim SingleMuon_Run2018B_2018_Reco                         7/24 08:26      5      _      _      1      6 1215630.1
+swkim SingleMuon_Run2018D_2018_Reco                         7/24 08:26     17      _      _      4     21 1215634.1-18
+swkim ST_s-channel_4f_leptonDecays_2018_Reco                7/24 08:26      1      _      _      1      2 1215636.1
+swkim ST_t-channel_anitop_4f_InclusiveDecays_2018_Reco      7/24 08:26      9      _      _      4     13 1215638.1-9
+swkim ST_t-channel_top_4f_InclusiveDecays_2018_Reco         7/24 08:26     12      _      _      3     15 1215640.1-12
+swkim ST_tW_antitop_5f_inclusiveDecays_2018_Reco            7/24 08:26      2      _      _      1      3 1215643.1
+swkim TTTo2L2Nu_2018_Reco                                   7/24 08:26     15      _      _      1     16 1215647.12
+swkim TTToSemiLeptonic_2018_Reco                            7/24 08:26     33      _      _      7     40 1215649.3-39
+swkim WJetsToLNu_HT-100To200_ext1-v3_2018_Reco              7/24 08:26     49      _      _      4     53 1215655.15-45
+swkim WJetsToLNu_HT-100To200_v1_2018_Reco                   7/24 08:26      3      _      _      3      6 1215657.2-5
+swkim WJetsToLNu_HT-200To400_ext1-v3_2018_Reco              7/24 08:26     76      _      _      2     78 1215662.18-50
+swkim WJetsToLNu_HT-200To400_v1_2018_Reco                   7/24 08:26     10      _      _      1     11 1215663.9
+swkim WJetsToLNu_HT2500ToInf_ext1-v2_2018_Reco              7/24 08:26      3      _      _      2      5 1215664.1-3
+swkim WJetsToLNu_HT2500ToInf_ext2-v3_2018_Reco              7/24 08:26     24      _      _      1     25 1215665.3
+swkim WJetsToLNu_HT-400To600_ext2-v3_2018_Reco              7/24 08:26     17      _      _      1     18 1215668.0
+swkim WJetsToLNu_HT600To800_ext2-v3_2018_Reco               7/24 08:27     25      _      _      1     26 1215671.15
+swkim WJetsToLNu_HT600To800_v1_2018_Reco                    7/24 08:27      2      _      _      2      4 1215672.0-1
+swkim WWTo4Q_4f_2018_Reco                                   7/24 08:27      4      _      _      1      5 1215706.1
+
+Total for query: 108 jobs; 0 completed, 0 removed, 0 idle, 0 running, 108 held, 0 suspended
+Total for swkim: 108 jobs; 0 completed, 0 removed, 0 idle, 0 running, 108 held, 0 suspended
+Total for all users: 37532 jobs; 5 completed, 0 removed, 36820 idle, 599 running, 108 held, 0 suspended
+
+-- Schedd: cms01.knu.ac.kr : <155.230.23.71:9618?... @ 07/24/25 23:25:49
+OWNER BATCH_NAME                                            SUBMITTED   DONE   RUN    IDLE   HOLD  TOTAL JOB_IDS
+swkim DYJetsToTauTau_M-50_AtLeastOneEorMuDecay_2016_All    7/24 08:19      8      _      _      1      9 1174444.7
+swkim SingleMuon_Run2016H_2016_All                         7/24 08:19      8      1      _      _      9 1174459.7
+swkim TTToSemiLeptonic_2016_All                            7/24 08:19     12      _      _      2     14 1174466.1-2
+swkim WJetsToLNu_HT-100To200_v1_2016_All                   7/24 08:19      1      _      _      1      2 1174470.0
+swkim WJetsToLNu_HT-200To400_v1_2016_All                   7/24 08:19      5      _      _      1      6 1174474.1
+swkim DYJetsToMuMu_M-10to50_ext1-v1_2016APV_All            7/24 08:19      _      1      _      _      1 1174503.0
+swkim SingleMuon_Run2016B_APV_ver2_2016APV_All             7/24 08:19      6      1      _      _      7 1174519.0
+swkim ST_t-channel_anitop_4f_InclusiveDecays_2016APV_All   7/24 08:19      4      _      _      1      5 1174525.1
+swkim ST_t-channel_top_4f_InclusiveDecays_2016APV_All      7/24 08:19      4      _      _      1      5 1174526.4
+swkim TTTo2L2Nu_2016APV_All                                7/24 08:19      3      _      _      1      4 1174529.0
+swkim WJetsToLNu_HT2500ToInf_ext1-v2_2016APV_All           7/24 08:19      4      _      _      1      5 1174540.3
+swkim WJetsToLNu_HT600To800_v1_2016APV_All                 7/24 08:19      _      1      _      _      1 1174548.0
+swkim WToTauNu_M-100_2016APV_All                           7/24 08:19      _      1      _      _      1 1174558.0
+swkim DYJetsToMuMu_M-50_2017_All                           7/24 08:19     16      _      _      1     17 1174574.1
+swkim DYJetsToTauTau_M-50_AtLeastOneEorMuDecay_2017_All    7/24 08:19      5      _      _      1      6 1174575.4
+swkim SingleMuon_Run2017C_2017_All                         7/24 08:19      7      3      _      _     10 1174589.1-7
+swkim SingleMuon_Run2017D_2017_All                         7/24 08:19      3      1      _      _      4 1174590.0
+swkim SingleMuon_Run2017E_2017_All                         7/24 08:19      7      2      _      _      9 1174591.5-7
+swkim SingleMuon_Run2017F_2017_All                         7/24 08:19     13      1      _      _     14 1174592.8
+swkim ST_t-channel_anitop_4f_InclusiveDecays_2017_All      7/24 08:19      5      _      _      1      6 1174594.5
+swkim ST_t-channel_top_4f_InclusiveDecays_2017_All         7/24 08:19     15      _      _      5     20 1174595.2-18
+swkim TTTo2L2Nu_2017_All                                   7/24 08:19      8      _      _      2     10 1174598.7-8
+swkim TTToSemiLeptonic_2017_All                            7/24 08:19     25      _      _      5     30 1174599.0-26
+swkim WJetsToLNu_HT-100To200_v1_2017_All                   7/24 08:19      3      _      _      1      4 1174603.1
+swkim WJetsToLNu_HT1200To2500_ext2-v3_2017_All             7/24 08:19     27      _      _      1     28 1174605.3
+swkim WZTo3LNu_2017_All                                    7/24 08:19      3      _      _      1      4 1174638.2
+swkim DYJetsToMuMu_M-50_2018_All                           7/24 08:19     23      _      _      6     29 1174642.3-27
+swkim SingleMuon_Run2018A_2018_All                         7/24 08:19      8      2      _      _     10 1174656.2-4
+swkim SingleMuon_Run2018D_2018_All                         7/24 08:19     16      5      _      _     21 1174659.1-18
+swkim ST_s-channel_4f_leptonDecays_2018_All                7/24 08:19      1      _      _      1      2 1174660.1
+swkim ST_t-channel_anitop_4f_InclusiveDecays_2018_All      7/24 08:19     10      _      _      3     13 1174661.2-9
+swkim ST_t-channel_top_4f_InclusiveDecays_2018_All         7/24 08:19      9      _      _      6     15 1174662.1-8
+swkim TTTo2L2Nu_2018_All                                   7/24 08:19     15      _      _      1     16 1174665.12
+swkim TTToSemiLeptonic_2018_All                            7/24 08:19     31      _      _      9     40 1174666.3-39
+swkim WJetsToLNu_HT-100To200_v1_2018_All                   7/24 08:19      2      _      _      4      6 1174670.1-5
+swkim WJetsToLNu_HT1200To2500_ext2-v3_2018_All             7/24 08:19     17      _      _      1     18 1174672.13
+swkim WJetsToLNu_HT-200To400_v1_2018_All                   7/24 08:19     10      _      _      1     11 1174675.9
+swkim WJetsToLNu_HT2500ToInf_ext1-v2_2018_All              7/24 08:19      4      _      _      1      5 1174676.0
+swkim WJetsToLNu_HT600To800_v1_2018_All                    7/24 08:19      3      _      _      1      4 1174684.1
+swkim WJetsToLNu_HT800To1200_ext2-v3_2018_All              7/24 08:19     18      _      _      2     20 1174686.7-16
+swkim WWTo4Q_4f_2018_All                                   7/24 08:19      4      _      _      1      5 1174700.3
+
+Total for query: 83 jobs; 0 completed, 0 removed, 0 idle, 19 running, 64 held, 0 suspended
+Total for swkim: 83 jobs; 0 completed, 0 removed, 0 idle, 19 running, 64 held, 0 suspended
+Total for all users: 9654 jobs; 0 completed, 0 removed, 8290 idle, 1300 running, 64 held, 0 suspended
+
+
+
+-- Schedd: cms02.knu.ac.kr : <155.230.23.72:9618?... @ 07/24/25 22:56:02
+OWNER BATCH_NAME                                          SUBMITTED   DONE   RUN    IDLE   HOLD  TOTAL JOB_IDS
+swkim DYJetsToMuMu_M-50_2016_ID                          7/24 08:19      5      _      _      1      6 683343.4
+swkim DYJetsToTauTau_M-50_AtLeastOneEorMuDecay_2016_ID   7/24 08:19      8      _      _      1      9 683344.7
+swkim SingleMuon_Run2016G_2016_ID                        7/24 08:19      6      _      _      1      7 683358.2
+swkim SingleMuon_Run2016H_2016_ID                        7/24 08:19      7      _      _      2      9 683359.3-7
+swkim TTTo2L2Nu_2016_ID                                  7/24 08:19      4      _      _      1      5 683365.1
+swkim TTToSemiLeptonic_2016_ID                           7/24 08:19     11      _      _      3     14 683366.1-4
+swkim WJetsToLNu_HT-100To200_v1_2016_ID                  7/24 08:19      1      _      _      1      2 683370.0
+swkim WJetsToLNu_HT-200To400_v1_2016_ID                  7/24 08:19      5      _      _      1      6 683374.1
+swkim WJetsToLNu_HT-400To600_ext2-v3_2016_ID             7/24 08:19      8      _      _      1      9 683377.8
+swkim WJetsToLNu_HT600To800_v1_2016_ID                   7/24 08:19      1      _      _      1      2 683380.0
+swkim DYJetsToMuMu_M-10to50_ext1-v1_2016APV_ID           7/24 08:19      _      _      _      1      1 683403.0
+swkim SingleMuon_Run2016B_APV_ver2_2016APV_ID            7/24 08:20      6      _      _      1      7 683419.0
+swkim TTTo2L2Nu_2016APV_ID                               7/24 08:20      3      _      _      1      4 683429.0
+swkim WJetsToLNu_2016APV_ID                              7/24 08:20      5      _      _      1      6 683432.1
+swkim WJetsToLNu_HT2500ToInf_ext1-v2_2016APV_ID          7/24 08:20      4      _      _      1      5 683440.3
+swkim WZTo1L1Nu2Q_4f_2016APV_ID                          7/24 08:20      1      _      _      1      2 683467.0
+swkim DYJetsToMuMu_M-50_2017_ID                          7/24 08:20     14      _      _      3     17 683474.1-7
+swkim DYJetsToTauTau_M-50_AtLeastOneEorMuDecay_2017_ID   7/24 08:20      5      _      _      1      6 683475.4
+swkim SingleMuon_Run2017B_2017_ID                        7/24 08:20      5      _      _      1      6 683488.0
+swkim SingleMuon_Run2017C_2017_ID                        7/24 08:20      9      _      _      1     10 683489.3
+swkim SingleMuon_Run2017D_2017_ID                        7/24 08:20      2      _      _      2      4 683490.0-1
+swkim SingleMuon_Run2017E_2017_ID                        7/24 08:20      5      _      _      4      9 683491.0-7
+swkim SingleMuon_Run2017F_2017_ID                        7/24 08:20     13      _      _      1     14 683492.8
+swkim ST_t-channel_anitop_4f_InclusiveDecays_2017_ID     7/24 08:20      5      _      _      1      6 683494.5
+swkim ST_t-channel_top_4f_InclusiveDecays_2017_ID        7/24 08:20     14      _      _      6     20 683495.2-18
+swkim TTTo2L2Nu_2017_ID                                  7/24 08:20      8      _      _      2     10 683498.7-8
+swkim TTToSemiLeptonic_2017_ID                           7/24 08:20     26      _      _      4     30 683499.3-26
+swkim WJetsToLNu_HT-100To200_v1_2017_ID                  7/24 08:20      3      _      _      1      4 683503.1
+swkim WJetsToLNu_HT-200To400_ext1-v3_2017_ID             7/24 08:20     39      _      _      1     40 683507.1
+swkim WJetsToLNu_HT-400To600_v1_2017_ID                  7/24 08:20      4      _      _      1      5 683514.1
+swkim WZTo3LNu_2017_ID                                   7/24 08:20      3      _      _      1      4 683538.2
+swkim DYJetsToMuMu_M-10to50_ext1-v1_2018_ID              7/24 08:20      3      _      _      1      4 683540.0
+swkim DYJetsToMuMu_M-50_2018_ID                          7/24 08:20     22      _      _      7     29 683542.3-27
+swkim SingleMuon_Run2018A_2018_ID                        7/24 08:20      8      _      _      2     10 683556.2-4
+swkim SingleMuon_Run2018D_2018_ID                        7/24 08:20     17      _      _      4     21 683559.13-18
+swkim ST_t-channel_anitop_4f_InclusiveDecays_2018_ID     7/24 08:20     11      _      _      2     13 683561.7-9
+swkim ST_t-channel_top_4f_InclusiveDecays_2018_ID        7/24 08:20      9      _      _      6     15 683562.2-12
+swkim TTTo2L2Nu_2018_ID                                  7/24 08:20     15      _      _      1     16 683565.12
+swkim TTToSemiLeptonic_2018_ID                           7/24 08:20     31      _      _      9     40 683566.3-39
+swkim WJetsToLNu_2018_ID                                 7/24 08:20      5      _      _      1      6 683568.2
+swkim WJetsToLNu_HT-100To200_ext1-v3_2018_ID             7/24 08:20     50      _      _      3     53 683569.6-20
+swkim WJetsToLNu_HT-100To200_v1_2018_ID                  7/24 08:20      3      _      _      3      6 683570.2-5
+swkim WJetsToLNu_HT1200To2500_ext1-v2_2018_ID            7/24 08:20      5      _      _      1      6 683571.3
+swkim WJetsToLNu_HT1200To2500_ext2-v3_2018_ID            7/24 08:20     17      _      _      1     18 683572.4
+swkim WJetsToLNu_HT-200To400_ext1-v3_2018_ID             7/24 08:20     74      _      _      4     78 683574.31-51
+swkim WJetsToLNu_HT-200To400_v1_2018_ID                  7/24 08:20     10      _      _      1     11 683575.9
+swkim WJetsToLNu_HT2500ToInf_ext1-v2_2018_ID             7/24 08:20      4      _      _      1      5 683576.1
+swkim WJetsToLNu_HT600To800_v1_2018_ID                   7/24 08:20      3      _      _      1      4 683584.1
+swkim WJetsToLNu_HT800To1200_ext2-v3_2018_ID             7/24 08:20     19      _      _      1     20 683586.16
+swkim WWTo4Q_4f_2018_ID                                  7/24 08:20      4      _      _      1      5 683600.3
+
+Total for query: 99 jobs; 0 completed, 0 removed, 0 idle, 0 running, 99 held, 0 suspended
+Total for swkim: 99 jobs; 0 completed, 0 removed, 0 idle, 0 running, 99 held, 0 suspended
+Total for all users: 113 jobs; 0 completed, 0 removed, 0 idle, 14 running, 99 held, 0 suspended
+
+
+-- Schedd: cms03.knu.ac.kr : <155.230.23.73:9618?... @ 07/24/25 22:56:07
+OWNER BATCH_NAME                                            SUBMITTED   DONE   RUN    IDLE   HOLD  TOTAL JOB_IDS
+swkim DYJetsToMuMu_M-50_2016_Iso                           7/24 08:20      4      _      _      2      6 148967.4-5
+swkim DYJetsToTauTau_M-50_AtLeastOneEorMuDecay_2016_Iso    7/24 08:20      8      _      _      1      9 148968.7
+swkim SingleMuon_Run2016H_2016_Iso                         7/24 08:20      6      _      _      3      9 148983.3-6
+swkim TTTo2L2Nu_2016_Iso                                   7/24 08:20      3      _      _      2      5 148989.1-3
+swkim TTToSemiLeptonic_2016_Iso                            7/24 08:20     11      _      _      3     14 148990.1-4
+swkim WJetsToLNu_HT-100To200_v1_2016_Iso                   7/24 08:20      1      _      _      1      2 148994.0
+swkim WJetsToLNu_HT-200To400_ext1-v3_2016_Iso              7/24 08:20     19      _      _      1     20 148997.17
+swkim WJetsToLNu_HT-400To600_ext2-v3_2016_Iso              7/24 08:20      8      _      _      1      9 149001.8
+swkim WWTo4Q_4f_2016_Iso                                   7/24 08:20      3      _      _      1      4 149020.3
+swkim SingleMuon_Run2016B_APV_ver2_2016APV_Iso             7/24 08:20      6      _      _      1      7 149043.0
+swkim ST_t-channel_anitop_4f_InclusiveDecays_2016APV_Iso   7/24 08:20      4      _      _      1      5 149049.1
+swkim TTTo2L2Nu_2016APV_Iso                                7/24 08:20      3      _      _      1      4 149053.0
+swkim WJetsToLNu_2016APV_Iso                               7/24 08:20      5      _      _      1      6 149056.1
+swkim WJetsToLNu_HT-200To400_ext1-v3_2016APV_Iso           7/24 08:20     23      _      _      1     24 149062.21
+swkim WJetsToLNu_HT600To800_v1_2016APV_Iso                 7/24 08:20      _      _      _      1      1 149072.0
+swkim DYJetsToMuMu_M-10to50_v1_2017_Iso                    7/24 08:20      _      _      _      1      1 149097.0
+swkim DYJetsToMuMu_M-50_2017_Iso                           7/24 08:20     13      _      _      4     17 149098.1-7
+swkim DYJetsToTauTau_M-50_AtLeastOneEorMuDecay_2017_Iso    7/24 08:20      5      _      _      1      6 149099.4
+swkim SingleMuon_Run2017B_2017_Iso                         7/24 08:20      5      _      _      1      6 149112.0
+swkim SingleMuon_Run2017C_2017_Iso                         7/24 08:20      7      _      _      3     10 149113.0-3
+swkim SingleMuon_Run2017E_2017_Iso                         7/24 08:20      8      _      _      1      9 149115.0
+swkim SingleMuon_Run2017F_2017_Iso                         7/24 08:20     13      _      _      1     14 149116.1
+swkim ST_t-channel_anitop_4f_InclusiveDecays_2017_Iso      7/24 08:20      5      _      _      1      6 149118.5
+swkim ST_t-channel_top_4f_InclusiveDecays_2017_Iso         7/24 08:20     15      _      _      5     20 149119.2-18
+swkim TTTo2L2Nu_2017_Iso                                   7/24 08:20      8      _      _      2     10 149122.7-8
+swkim TTToSemiLeptonic_2017_Iso                            7/24 08:20     25      _      _      5     30 149123.0-26
+swkim WJetsToLNu_HT-100To200_v1_2017_Iso                   7/24 08:20      3      _      _      1      4 149127.1
+swkim WJetsToLNu_HT1200To2500_ext1-v2_2017_Iso             7/24 08:20      3      _      _      1      4 149128.1
+swkim WJetsToLNu_HT1200To2500_ext2-v3_2017_Iso             7/24 08:20     27      _      _      1     28 149129.4
+swkim WJetsToLNu_HT-400To600_v1_2017_Iso                   7/24 08:20      4      _      _      1      5 149138.1
+swkim WJetsToLNu_HT800To1200_ext2-v3_2017_Iso              7/24 08:20     18      _      _      1     19 149143.15
+swkim WWTo4Q_4f_2017_Iso                                   7/24 08:20      4      _      _      1      5 149157.2
+swkim WZTo3LNu_2017_Iso                                    7/24 08:20      3      _      _      1      4 149162.2
+swkim DYJetsToMuMu_M-10to50_ext1-v1_2018_Iso               7/24 08:20      3      _      _      1      4 149164.0
+swkim DYJetsToMuMu_M-50_2018_Iso                           7/24 08:20     26      _      _      3     29 149166.13-27
+swkim SingleMuon_Run2018A_2018_Iso                         7/24 08:20      9      _      _      1     10 149180.4
+swkim SingleMuon_Run2018B_2018_Iso                         7/24 08:20      5      _      _      1      6 149181.1
+swkim SingleMuon_Run2018D_2018_Iso                         7/24 08:20     17      _      _      4     21 149183.13-18
+swkim ST_t-channel_anitop_4f_InclusiveDecays_2018_Iso      7/24 08:20      9      _      _      4     13 149185.1-9
+swkim ST_t-channel_top_4f_InclusiveDecays_2018_Iso         7/24 08:20     11      _      _      4     15 149186.2-7
+swkim TTTo2L2Nu_2018_Iso                                   7/24 08:20     15      _      _      1     16 149189.12
+swkim TTToSemiLeptonic_2018_Iso                            7/24 08:20     32      _      _      8     40 149190.3-39
+swkim WJetsToLNu_HT-100To200_ext1-v3_2018_Iso              7/24 08:20     50      _      _      3     53 149193.1-28
+swkim WJetsToLNu_HT-100To200_v1_2018_Iso                   7/24 08:20      3      _      _      3      6 149194.1-5
+swkim WJetsToLNu_HT1200To2500_ext2-v3_2018_Iso             7/24 08:20     17      _      _      1     18 149196.13
+swkim WJetsToLNu_HT-200To400_ext1-v3_2018_Iso              7/24 08:20     77      _      _      1     78 149198.32
+swkim WJetsToLNu_HT2500ToInf_ext1-v2_2018_Iso              7/24 08:20      4      _      _      1      5 149200.0
+swkim WJetsToLNu_HT600To800_ext2-v3_2018_Iso               7/24 08:20     25      _      _      1     26 149207.20
+swkim WWTo4Q_4f_2018_Iso                                   7/24 08:20      3      _      _      2      5 149224.1-3
+
+Total for query: 92 jobs; 0 completed, 0 removed, 0 idle, 0 running, 92 held, 0 suspended
+Total for swkim: 92 jobs; 0 completed, 0 removed, 0 idle, 0 running, 92 held, 0 suspended
+Total for all users: 92 jobs; 0 completed, 0 removed, 0 idle, 0 running, 92 held, 0 suspended

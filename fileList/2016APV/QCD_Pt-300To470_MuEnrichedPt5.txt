@@ -1,0 +1,3 @@
+/u/user/swkim/CMS/chargedDY_NanoAOD/highPt/chargedDY/fileList/2016APV/QCD_Pt-300To470_MuEnrichedPt5/QCD_Pt-300To470_MuEnrichedPt5_0.txt
+/u/user/swkim/CMS/chargedDY_NanoAOD/highPt/chargedDY/fileList/2016APV/QCD_Pt-300To470_MuEnrichedPt5/QCD_Pt-300To470_MuEnrichedPt5_1.txt
+/u/user/swkim/CMS/chargedDY_NanoAOD/highPt/chargedDY/fileList/2016APV/QCD_Pt-300To470_MuEnrichedPt5/QCD_Pt-300To470_MuEnrichedPt5_2.txt

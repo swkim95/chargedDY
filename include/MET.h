@@ -22,6 +22,12 @@ class MET {
         Float_t fPuppiMET_phi = -999;
         Float_t fPuppiMET_sumEt = -999;
 
+        Float_t fResoDeepMET_pt = -999;
+        Float_t fResoDeepMET_phi = -999;
+
+        Float_t fRespDeepMET_pt = -999;
+        Float_t fRespDeepMET_phi = -999;
+
     public :
         MET(Data* data) 
             : cData(data)
@@ -37,6 +43,10 @@ class MET {
             fPuppiMET_pt = -999;
             fPuppiMET_phi = -999;
             fPuppiMET_sumEt = -999;
+            fResoDeepMET_pt = -999;
+            fResoDeepMET_phi = -999;
+            fRespDeepMET_pt = -999;
+            fRespDeepMET_phi = -999;
         };
         
         Float_t GetMET_pt() { return fMET_pt; }
@@ -47,7 +57,15 @@ class MET {
         Float_t GetPuppiMET_phi() { return fPuppiMET_phi; }
         Float_t GetPuppiMET_sumEt() { return fPuppiMET_sumEt; }
 
+        Float_t GetResoDeepMET_pt() { return fResoDeepMET_pt; }
+        Float_t GetResoDeepMET_phi() { return fResoDeepMET_phi; }
+
+        Float_t GetRespDeepMET_pt() { return fRespDeepMET_pt; }
+        Float_t GetRespDeepMET_phi() { return fRespDeepMET_phi; }
+
         std::pair<Double_t, Double_t> GetPFMETXYCorr(std::string processName, std::string era, Bool_t isMC, Int_t NPV);
+        std::pair<Double_t, Double_t> GetDeepMETResoXYCorr(std::string processName, std::string era, Bool_t isMC, Int_t NPV);
+        std::pair<Double_t, Double_t> GetDeepMETRespXYCorr(std::string processName, std::string era, Bool_t isMC, Int_t NPV);
 };
 
 #endif

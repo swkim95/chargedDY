@@ -1,0 +1,10 @@
+	dcap://cluster142.knu.ac.kr//pnfs/knu.ac.kr/data/cms/store/user/sungwon/DY_Run2_UL_NanoAOD/2017/WWTo2L2Nu/WWTo2L2Nu_TuneCP5_13TeV-powheg-pythia8/WWTo2L2Nu/241017_165319/0000/tree_13.root
+	dcap://cluster142.knu.ac.kr//pnfs/knu.ac.kr/data/cms/store/user/sungwon/DY_Run2_UL_NanoAOD/2017/WWTo2L2Nu/WWTo2L2Nu_TuneCP5_13TeV-powheg-pythia8/WWTo2L2Nu/241017_165319/0000/tree_14.root
+	dcap://cluster142.knu.ac.kr//pnfs/knu.ac.kr/data/cms/store/user/sungwon/DY_Run2_UL_NanoAOD/2017/WWTo2L2Nu/WWTo2L2Nu_TuneCP5_13TeV-powheg-pythia8/WWTo2L2Nu/241017_165319/0000/tree_1.root
+	dcap://cluster142.knu.ac.kr//pnfs/knu.ac.kr/data/cms/store/user/sungwon/DY_Run2_UL_NanoAOD/2017/WWTo2L2Nu/WWTo2L2Nu_TuneCP5_13TeV-powheg-pythia8/WWTo2L2Nu/241017_165319/0000/tree_15.root
+	dcap://cluster142.knu.ac.kr//pnfs/knu.ac.kr/data/cms/store/user/sungwon/DY_Run2_UL_NanoAOD/2017/WWTo2L2Nu/WWTo2L2Nu_TuneCP5_13TeV-powheg-pythia8/WWTo2L2Nu/241017_165319/0000/tree_2.root
+	dcap://cluster142.knu.ac.kr//pnfs/knu.ac.kr/data/cms/store/user/sungwon/DY_Run2_UL_NanoAOD/2017/WWTo2L2Nu/WWTo2L2Nu_TuneCP5_13TeV-powheg-pythia8/WWTo2L2Nu/241017_165319/0000/tree_16.root
+	dcap://cluster142.knu.ac.kr//pnfs/knu.ac.kr/data/cms/store/user/sungwon/DY_Run2_UL_NanoAOD/2017/WWTo2L2Nu/WWTo2L2Nu_TuneCP5_13TeV-powheg-pythia8/WWTo2L2Nu/241017_165319/0000/tree_3.root
+	dcap://cluster142.knu.ac.kr//pnfs/knu.ac.kr/data/cms/store/user/sungwon/DY_Run2_UL_NanoAOD/2017/WWTo2L2Nu/WWTo2L2Nu_TuneCP5_13TeV-powheg-pythia8/WWTo2L2Nu/241017_165319/0000/tree_17.root
+	dcap://cluster142.knu.ac.kr//pnfs/knu.ac.kr/data/cms/store/user/sungwon/DY_Run2_UL_NanoAOD/2017/WWTo2L2Nu/WWTo2L2Nu_TuneCP5_13TeV-powheg-pythia8/WWTo2L2Nu/241017_165319/0000/tree_4.root
+	dcap://cluster142.knu.ac.kr//pnfs/knu.ac.kr/data/cms/store/user/sungwon/DY_Run2_UL_NanoAOD/2017/WWTo2L2Nu/WWTo2L2Nu_TuneCP5_13TeV-powheg-pythia8/WWTo2L2Nu/241017_165319/0000/tree_18.root
