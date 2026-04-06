@@ -71,6 +71,12 @@ class Data {
         TTreeReaderValue<Int_t>* NPV = nullptr;
         // LHE info
         TTreeReaderValue<Float_t>* LHE_HT = nullptr;
+        TTreeReaderValue<UInt_t>*  nLHEPart = nullptr;
+        TTreeReaderArray<Float_t>* LHEPart_eta = nullptr;
+        TTreeReaderArray<Float_t>* LHEPart_mass = nullptr;
+        TTreeReaderArray<Int_t>*   LHEPart_pdgId = nullptr;
+        TTreeReaderArray<Float_t>* LHEPart_phi = nullptr;
+        TTreeReaderArray<Float_t>* LHEPart_pt = nullptr;
         // GenPart info
         TTreeReaderValue<UInt_t>*  nGenPart = nullptr;
         TTreeReaderArray<Float_t>* GenPart_eta = nullptr;
@@ -144,6 +150,9 @@ class Data {
         TTreeReaderArray<Float_t>* Muon_pfRelIso04_all = nullptr;
         TTreeReaderArray<Float_t>* Muon_tunepRelPt = nullptr;
         TTreeReaderArray<UChar_t>* Muon_genPartFlav = nullptr;
+        TTreeReaderArray<Int_t>*   Muon_genPartIdx = nullptr;
+        TTreeReaderArray<Float_t>* Muon_ip3d = nullptr; // 3D impact parameter wrt first PV, in cm
+        TTreeReaderArray<Float_t>* Muon_sip3d = nullptr; // 3D impact parameter significance wrt first PV
 
         // Electron info
         TTreeReaderValue<UInt_t>*  nElectron = nullptr;
@@ -159,6 +168,7 @@ class Data {
         TTreeReaderValue<Float_t>* MET_phi = nullptr;
         TTreeReaderValue<Float_t>* MET_pt = nullptr;
         TTreeReaderValue<Float_t>* MET_sumEt = nullptr;
+        TTreeReaderValue<Float_t>* MET_significance = nullptr;
         
         // PUPPI MET info
         TTreeReaderValue<Float_t>* PuppiMET_phi = nullptr;
@@ -177,7 +187,12 @@ class Data {
         TTreeReaderArray<Float_t>* Jet_eta = nullptr;
         TTreeReaderArray<Float_t>* Jet_phi = nullptr;
         TTreeReaderArray<Float_t>* Jet_mass = nullptr;
-        TTreeReaderArray<Float_t>* Jet_btagDeepFlavB = nullptr;
+        TTreeReaderArray<Float_t>* Jet_btagDeepFlavB = nullptr; // DeepJet b+bb+lepb tag discriminator
+        TTreeReaderArray<Int_t>*   Jet_puId = nullptr;
+        TTreeReaderArray<Int_t>*   Jet_jetId = nullptr;
+        TTreeReaderArray<Int_t>*   Jet_genJetIdx = nullptr; // Only in MC
+        TTreeReaderArray<Int_t>*   Jet_hadronFlavour = nullptr; // Only in MC
+        TTreeReaderArray<Int_t>*   Jet_partonFlavour = nullptr; // Only in MC
 };
 
 #endif

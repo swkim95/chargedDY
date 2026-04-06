@@ -8,6 +8,10 @@
 #include "TLorentzVector.h"
 #include "TF1.h"
 
+// Config
+#include "Config.h"
+namespace YAML { class Node; }
+
 // C++ classes
 #include <string>
 #include <vector>
@@ -17,7 +21,7 @@
 class MuonHolder {
     private :
         // Basic infos
-        TLorentzVector MuonOrgVec; // Muon fourvector without Rocco
+        TLorentzVector MuonOrgVec; // Muon fourvector without corrections
         TLorentzVector MuonSmearedVec; // Muon fourvector with smearing
         TLorentzVector MuonRoccoVec; // Muon fourvector with Rocco
         Int_t iMuonIdx = -1;
@@ -28,6 +32,8 @@ class MuonHolder {
         Float_t fDxy = -1;
         Float_t fDz = -1;
         Float_t fPtErr = -1;
+        Float_t fIp3d = -1;
+        Float_t fSip3d = -1;
         // Isolation
         Float_t fPfRelIso03_all = -1;
         Float_t fPfRelIso03_chg = -1;
@@ -69,6 +75,7 @@ class MuonHolder {
 
         // Gen part flavor
         UChar_t iGenPartFlav = 255; // 255 = null for UChar_t
+        Int_t iGenPartIdx = -1;
 
     public :
 
@@ -84,6 +91,8 @@ class MuonHolder {
         void SetNStations(Int_t nStations) { iNStations = nStations; }
         void SetTrackerLayers(Int_t trackerLayers) { iTrackerLayers = trackerLayers; }
         void SetDxy(Float_t dxy) { fDxy = dxy; }
+        void SetIp3d(Float_t ip3d) { fIp3d = ip3d; }
+        void SetSip3d(Float_t sip3d) { fSip3d = sip3d; }
         void SetDz(Float_t dz) { fDz = dz; }
         void SetPtErr(Float_t ptErr) { fPtErr = ptErr; }
         void SetPfRelIso03_all(Float_t iso) { fPfRelIso03_all = iso; }
@@ -132,20 +141,24 @@ class MuonHolder {
         // FIXME: replace this later
         void SetGenPartFlav(UChar_t genPartFlav) { iGenPartFlav = genPartFlav; }
         UChar_t GetGenPartFlav() { return iGenPartFlav; }
-
+        void SetGenPartIdx(Int_t idx) { iGenPartIdx = idx; }
+        Int_t GetGenPartIdx() { return iGenPartIdx; }
         // Object selection
-        Bool_t DoTightObjSel();
-        Bool_t DoLooseObjSel();
+        Bool_t DoTightObjSel(const YAML::Node& selNode);
+        Bool_t DoLooseObjSel(const YAML::Node& selNode);
 
         // Muon fourvector
         const TLorentzVector& GetMuonOrgVec() { return MuonOrgVec; }
+        const TLorentzVector& GetMuonOrgVec() const { return MuonOrgVec; }
         TLorentzVector GetSmearedMuonVec() { return MuonSmearedVec; }
+        TLorentzVector GetSmearedMuonVec() const { return MuonSmearedVec; }
         TLorentzVector GetMuonRoccoVec() { return MuonRoccoVec; }
+        TLorentzVector GetMuonRoccoVec() const { return MuonRoccoVec; }
 
         // Muon index
         Int_t GetIndex() { return iMuonIdx; }
         // Muon kinematics
-        Double_t TunePPt() { return fTunePRelPt * MuonOrgVec.Pt(); }
+        Double_t TunePPt() { return fTunePRelPt * MuonOrgVec.Pt(); } // This should not be used -> for high pT, org vec is already using TuneP pT, so calling this will cause double multiplication of tuneP factor
         Double_t P() { return MuonOrgVec.P(); } // Get momentum
         Double_t Pt() { return MuonOrgVec.Pt(); } // Get transverse momentum
         Double_t Eta() { return MuonOrgVec.Eta(); }
@@ -157,6 +170,8 @@ class MuonHolder {
         Int_t GetNStations() { return iNStations; }
         Int_t GetTrackerLayers() { return iTrackerLayers; }
         Float_t GetDxy() { return fDxy; }
+        Float_t GetIp3d() { return fIp3d; }
+        Float_t GetSip3d() { return fSip3d; }
         Float_t GetDz() { return fDz; }
         Float_t GetPtErr() { return fPtErr; }
         // Isolation
@@ -205,10 +220,15 @@ class Muons {
         // Flags for the class
         Bool_t bIsInit = false;
         Bool_t bDidObjSel = false;
+        // Config: held at Muons level (applied during Init/DoObjSel)
+        const Config* cCfg = nullptr;
+        Bool_t bDidConfigInit = false;
+        YAML::Node nTightSel;
+        YAML::Node nLooseSel;
 
     public :
-        Muons(Data* data) 
-            : cData(data)
+        Muons(Data* data, const Config* cfg = nullptr)
+            : cData(data), cCfg(cfg)
         {};
         ~Muons() {};
 

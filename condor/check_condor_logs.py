@@ -6,6 +6,36 @@ SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))
 DEFAULT_FILELIST_ROOT = os.path.abspath(os.path.join(SCRIPT_DIR, '..', 'fileList'))
 DEFAULT_EXPECTED_JSON = os.path.join(SCRIPT_DIR, 'expected_jobs.json')
 
+class TeeWriter:
+    """Write to both stdout and a file simultaneously."""
+    def __init__(self, filepath):
+        self._stdout = sys.stdout
+        self._file = open(filepath, 'w')
+
+    def write(self, data):
+        self._stdout.write(data)
+        self._file.write(data)
+
+    def flush(self):
+        self._stdout.flush()
+        self._file.flush()
+
+    def close(self):
+        self._file.close()
+
+def derive_log_path(base_dir: str) -> str:
+    """Derive the output log file path from base_dir.
+
+    For base_dir = '.../20260314_ABCD_impactParameters/region_CD_sip3d/'
+    returns       '.../20260314_ABCD_impactParameters/region_CD_sip3d_log.txt'
+    """
+    abs_base = os.path.abspath(base_dir)
+    # Strip trailing slashes so basename works correctly
+    abs_base = abs_base.rstrip(os.sep)
+    dirname = os.path.basename(abs_base)
+    parent = os.path.dirname(abs_base)
+    return os.path.join(parent, f'{dirname}_log.txt')
+
 EXIT_CODE_RE = re.compile(r'(?i)exit-code\s+(\d+)')
 RETURN_VAL_RE = re.compile(r'(?i)Normal termination\s*\(return value\s+(\d+)\)')
 ABNORMAL_RE = re.compile(r'(?i)Abnormal termination(?:\s*\(signal\s+(\d+)\))?')
@@ -124,7 +154,17 @@ def main():
     ap.add_argument('--filelist-root', default=DEFAULT_FILELIST_ROOT, help=f'Root directory of filelists (default: {DEFAULT_FILELIST_ROOT})')
     ap.add_argument('--expected-json', default=DEFAULT_EXPECTED_JSON, help=f'Path to cached expected counts JSON (default: {DEFAULT_EXPECTED_JSON})')
     ap.add_argument('--refresh-expected', action='store_true', help='Rescan filelists and refresh the cached expected counts JSON')
+    ap.add_argument('--no-log', action='store_true', help='Do not save output to a log file (print to stdout only)')
+    ap.add_argument('--log-path', default=None, help='Explicit output log file path (default: auto-derived from base_dir)')
     args = ap.parse_args()
+
+    # Set up tee writer to save output to a log file alongside printing to stdout
+    tee = None
+    if not args.no_log:
+        log_path = args.log_path if args.log_path else derive_log_path(args.base_dir)
+        os.makedirs(os.path.dirname(log_path), exist_ok=True)
+        tee = TeeWriter(log_path)
+        sys.stdout = tee
 
     # Load or compute expected job counts per era/subprocess
     expected_counts = None
@@ -242,6 +282,13 @@ def main():
         print(f'\n{"="*60}')
         print(f'TOTAL: {total_failed} failed / {total_expected_jobs} expected jobs')
         print('='*60)
+
+    # Close tee and print where the log was saved
+    if tee is not None:
+        sys.stdout = tee._stdout
+        tee.close()
+        saved_path = args.log_path if args.log_path else derive_log_path(args.base_dir)
+        print(f'\n[Info] Log saved to: {saved_path}')
 
     sys.exit(1 if any(s['failed'] + s['unknown'] > 0 for s in era_stats.values()) else 0)
 

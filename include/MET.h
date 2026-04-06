@@ -17,6 +17,7 @@ class MET {
         Float_t fMET_pt = -999;
         Float_t fMET_phi = -999;
         Float_t fMET_sumEt = -999;
+        Float_t fMET_significance = -999;
 
         Float_t fPuppiMET_pt = -999;
         Float_t fPuppiMET_phi = -999;
@@ -40,6 +41,7 @@ class MET {
             fMET_pt = -999;
             fMET_phi = -999;
             fMET_sumEt = -999;
+            fMET_significance = -999;
             fPuppiMET_pt = -999;
             fPuppiMET_phi = -999;
             fPuppiMET_sumEt = -999;
@@ -52,6 +54,7 @@ class MET {
         Float_t GetMET_pt() { return fMET_pt; }
         Float_t GetMET_phi() { return fMET_phi; }
         Float_t GetMET_sumEt() { return fMET_sumEt; }
+        Float_t GetMET_significance() { return fMET_significance; }
 
         Float_t GetPuppiMET_pt() { return fPuppiMET_pt; }
         Float_t GetPuppiMET_phi() { return fPuppiMET_phi; }

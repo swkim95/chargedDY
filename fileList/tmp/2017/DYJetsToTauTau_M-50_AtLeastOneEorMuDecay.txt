@@ -1,6 +1,0 @@
-/u/user/swkim/CMS/chargedDY_NanoAOD/highPt/chargedDY/fileList/2017/DYJetsToTauTau_M-50_AtLeastOneEorMuDecay/DYJetsToTauTau_M-50_AtLeastOneEorMuDecay_0.txt
-/u/user/swkim/CMS/chargedDY_NanoAOD/highPt/chargedDY/fileList/2017/DYJetsToTauTau_M-50_AtLeastOneEorMuDecay/DYJetsToTauTau_M-50_AtLeastOneEorMuDecay_1.txt
-/u/user/swkim/CMS/chargedDY_NanoAOD/highPt/chargedDY/fileList/2017/DYJetsToTauTau_M-50_AtLeastOneEorMuDecay/DYJetsToTauTau_M-50_AtLeastOneEorMuDecay_2.txt
-/u/user/swkim/CMS/chargedDY_NanoAOD/highPt/chargedDY/fileList/2017/DYJetsToTauTau_M-50_AtLeastOneEorMuDecay/DYJetsToTauTau_M-50_AtLeastOneEorMuDecay_3.txt
-/u/user/swkim/CMS/chargedDY_NanoAOD/highPt/chargedDY/fileList/2017/DYJetsToTauTau_M-50_AtLeastOneEorMuDecay/DYJetsToTauTau_M-50_AtLeastOneEorMuDecay_4.txt
-/u/user/swkim/CMS/chargedDY_NanoAOD/highPt/chargedDY/fileList/2017/DYJetsToTauTau_M-50_AtLeastOneEorMuDecay/DYJetsToTauTau_M-50_AtLeastOneEorMuDecay_5.txt

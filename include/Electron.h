@@ -7,6 +7,9 @@
 // ROOT classes
 #include "TLorentzVector.h"
 
+// Config
+#include "Config.h"
+
 // C++ classes
 #include <string>
 #include <vector>
@@ -45,7 +48,7 @@ class ElectronHolder {
         }
         void SetObjSel(Bool_t passLooseObjSel) { bPassLooseObjSel = passLooseObjSel; }
 
-        Bool_t DoLooseObjSel();
+        Bool_t DoLooseObjSel(const YAML::Node& selNode);
         
         // Getters
         const TLorentzVector& GetElectronOrgVec() { return ElectronOrgVec; }
@@ -69,10 +72,14 @@ class Electrons {
         // Flags for the class
         Bool_t bIsInit = false;
         Bool_t bDidObjSel = false;
+        // Config: held at Electrons level (applied during Init/DoObjSel)
+        const Config* cCfg = nullptr;
+        Bool_t bDidConfigInit = false;
+        YAML::Node nLooseSel;
 
     public :
-        Electrons(Data* data) 
-            : cData(data)
+        Electrons(Data* data, const Config* cfg = nullptr)
+            : cData(data), cCfg(cfg)
         {};
         ~Electrons() {};
 

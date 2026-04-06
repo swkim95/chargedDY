@@ -43,21 +43,22 @@ class GenPtcHolder {
         void SetGenPtcMotherStatus(Int_t motherStatus) { iGenPtcMotherStatus = motherStatus; }
 
         // Getters
-        Double_t Pt() { return GenPtcVec.Pt(); }
-        Double_t Eta() { return GenPtcVec.Eta(); }
-        Double_t Phi() { return GenPtcVec.Phi(); }
-        Double_t M() { return GenPtcVec.M(); }
-        Int_t Charge() { return iGenPtcCharge; }
+        Double_t Pt() const { return GenPtcVec.Pt(); }
+        Double_t Eta() const { return GenPtcVec.Eta(); }
+        Double_t Phi() const { return GenPtcVec.Phi(); }
+        Double_t M() const { return GenPtcVec.M(); }
+        Int_t Charge() const { return iGenPtcCharge; }
+        Double_t Mt() const { return GenPtcVec.Mt(); }
 
         // Getters for GenPtcHolder
         const TLorentzVector& GetGenPtcVec() const { return GenPtcVec; }
-        Int_t GetGenPtcIdx() { return iGenPtcIdx; }
-        Int_t GetGenPtcPDGID() { return iGenPtcPDGID; }
-        Int_t GetGenPtcStatus() { return iGenPtcStatus; }
-        Int_t GetGenPtcStatusFlags() { return iGenPtcStatusFlags; }
-        Int_t GetGenPtcMotherIdx() { return iGenPtcMotherIdx; }
-        Int_t GetGenPtcMotherPDGID() { return iGenPtcMotherPDGID; }
-        Int_t GetGenPtcMotherStatus() { return iGenPtcMotherStatus; }
+        Int_t GetGenPtcIdx() const { return iGenPtcIdx; }
+        Int_t GetGenPtcPDGID() const { return iGenPtcPDGID; }
+        Int_t GetGenPtcStatus() const { return iGenPtcStatus; }
+        Int_t GetGenPtcStatusFlags() const { return iGenPtcStatusFlags; }
+        Int_t GetGenPtcMotherIdx() const { return iGenPtcMotherIdx; }
+        Int_t GetGenPtcMotherPDGID() const { return iGenPtcMotherPDGID; }
+        Int_t GetGenPtcMotherStatus() const { return iGenPtcMotherStatus; }
 
         void PrintGenPtcInfo();
         void PrintGenPtcStatusFlags();
@@ -79,14 +80,14 @@ class GenPtcHolder {
         // Tau : 15
         // Tau Neutrino : 16
         // Neutrino is also a lepton, but not included in the checkers below
-        Bool_t IsLepton() { return ( std::abs(iGenPtcPDGID) == 11 || std::abs(iGenPtcPDGID) == 13 || std::abs(iGenPtcPDGID) == 15 ); }
-        Bool_t IsNeutrino() { return ( std::abs(iGenPtcPDGID) == 12 || std::abs(iGenPtcPDGID) == 14 || std::abs(iGenPtcPDGID) == 16 ); }
-        Bool_t IsElectron() { return ( std::abs(iGenPtcPDGID) == 11 ); }
-        Bool_t IsMuon() { return ( std::abs(iGenPtcPDGID) == 13 ); }
-        Bool_t IsTau() { return ( std::abs(iGenPtcPDGID) == 15 ); }
-        Bool_t IsElectronNeutrino() { return ( std::abs(iGenPtcPDGID) == 12 ); }
-        Bool_t IsMuonNeutrino() { return ( std::abs(iGenPtcPDGID) == 14 ); }
-        Bool_t IsTauNeutrino() { return ( std::abs(iGenPtcPDGID) == 16 ); }
+        Bool_t IsLepton() const { return ( std::abs(iGenPtcPDGID) == 11 || std::abs(iGenPtcPDGID) == 13 || std::abs(iGenPtcPDGID) == 15 ); }
+        Bool_t IsNeutrino() const { return ( std::abs(iGenPtcPDGID) == 12 || std::abs(iGenPtcPDGID) == 14 || std::abs(iGenPtcPDGID) == 16 ); }
+        Bool_t IsElectron() const { return ( std::abs(iGenPtcPDGID) == 11 ); }
+        Bool_t IsMuon() const { return ( std::abs(iGenPtcPDGID) == 13 ); }
+        Bool_t IsTau() const { return ( std::abs(iGenPtcPDGID) == 15 ); }
+        Bool_t IsElectronNeutrino() const { return ( std::abs(iGenPtcPDGID) == 12 ); }
+        Bool_t IsMuonNeutrino() const { return ( std::abs(iGenPtcPDGID) == 14 ); }
+        Bool_t IsTauNeutrino() const { return ( std::abs(iGenPtcPDGID) == 16 ); }
 };
 
 // Class of all gen particles in an event
@@ -154,9 +155,12 @@ class GenPtcs {
         // Getters for GenPtcHolder
         std::vector<GenPtcHolder>& GetGenPtcs();
         std::vector<GenPtcHolder> GetGenMuons();
+        std::vector<GenPtcHolder> GetGenFinalStateMuons();
+        std::vector<GenPtcHolder> GetGenHardProcessMuons();
         std::vector<GenPtcHolder> GetGenElectrons();
         std::vector<GenPtcHolder> GetGenTaus();
         std::vector<GenPtcHolder> GetGenNeutrinos();
+        std::vector<GenPtcHolder> GetGenFinalStateNeutrinos();
 
         // Getters
         UInt_t GetNGenPtcs() { return **(cData->nGenPart); }

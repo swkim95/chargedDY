@@ -41,7 +41,7 @@
                         "nodetype": "binning",
                         "input": "p",
                         "edges": [
-                            15.0,
+                            50.0,
                             100.0,
                             150.0,
                             200.0,
@@ -66,7 +66,7 @@
                                     },
                                     {
                                         "key": "syst",
-                                        "value": 9.766571654947468e-05
+                                        "value": 0.0
                                     },
                                     {
                                         "key": "tagIso",
@@ -78,11 +78,11 @@
                                     },
                                     {
                                         "key": "systup",
-                                        "value": 0.9960185764743364
+                                        "value": 0.9960098219927825
                                     },
                                     {
                                         "key": "systdown",
-                                        "value": 0.9949202552228559
+                                        "value": 0.9949290097044098
                                     }
                                 ]
                             },
@@ -100,7 +100,7 @@
                                     },
                                     {
                                         "key": "syst",
-                                        "value": 7.654521662375665e-05
+                                        "value": 0.0
                                     },
                                     {
                                         "key": "tagIso",
@@ -112,11 +112,11 @@
                                     },
                                     {
                                         "key": "systup",
-                                        "value": 0.9980450760959432
+                                        "value": 0.9980396711164847
                                     },
                                     {
                                         "key": "systdown",
-                                        "value": 0.9969556392097965
+                                        "value": 0.9969610441892549
                                     }
                                 ]
                             },
@@ -134,7 +134,7 @@
                                     },
                                     {
                                         "key": "syst",
-                                        "value": 6.73487279918561e-05
+                                        "value": 0.0
                                     },
                                     {
                                         "key": "tagIso",
@@ -146,11 +146,11 @@
                                     },
                                     {
                                         "key": "systup",
-                                        "value": 0.9993621637394963
+                                        "value": 0.999358883897923
                                     },
                                     {
                                         "key": "systdown",
-                                        "value": 0.9979759356484939
+                                        "value": 0.9979792154900671
                                     }
                                 ]
                             },
@@ -168,7 +168,7 @@
                                     },
                                     {
                                         "key": "syst",
-                                        "value": 4.53715113225936e-05
+                                        "value": 0.0
                                     },
                                     {
                                         "key": "tagIso",
@@ -180,11 +180,11 @@
                                     },
                                     {
                                         "key": "systup",
-                                        "value": 0.9986443075093399
+                                        "value": 0.9986425710279196
                                     },
                                     {
                                         "key": "systdown",
-                                        "value": 0.9974570852428604
+                                        "value": 0.9974588217242806
                                     }
                                 ]
                             },
@@ -202,7 +202,7 @@
                                     },
                                     {
                                         "key": "syst",
-                                        "value": 0.00028666347318018296
+                                        "value": 0.0
                                     },
                                     {
                                         "key": "tagIso",
@@ -214,11 +214,11 @@
                                     },
                                     {
                                         "key": "systup",
-                                        "value": 0.9990211860548934
+                                        "value": 0.9989816899415828
                                     },
                                     {
                                         "key": "systdown",
-                                        "value": 0.9969010814976738
+                                        "value": 0.9969405776109844
                                     }
                                 ]
                             },
@@ -236,7 +236,7 @@
                                     },
                                     {
                                         "key": "syst",
-                                        "value": 0.00013953237873602599
+                                        "value": 0.0
                                     },
                                     {
                                         "key": "tagIso",
@@ -248,11 +248,11 @@
                                     },
                                     {
                                         "key": "systup",
-                                        "value": 1.0010239170101964
+                                        "value": 1.001016942278523
                                     },
                                     {
                                         "key": "systdown",
-                                        "value": 0.99822553959427
+                                        "value": 0.9982325143259436
                                     }
                                 ]
                             },
@@ -270,7 +270,7 @@
                                     },
                                     {
                                         "key": "syst",
-                                        "value": 0.00024238816681085916
+                                        "value": 0.0
                                     },
                                     {
                                         "key": "tagIso",
@@ -282,11 +282,11 @@
                                     },
                                     {
                                         "key": "systup",
-                                        "value": 0.9965751142706425
+                                        "value": 0.996567374930115
                                     },
                                     {
                                         "key": "systdown",
-                                        "value": 0.9889760274242743
+                                        "value": 0.9889837667648017
                                     }
                                 ]
                             },
@@ -304,7 +304,7 @@
                                     },
                                     {
                                         "key": "syst",
-                                        "value": 0.010491847599779947
+                                        "value": 0.0
                                     },
                                     {
                                         "key": "tagIso",
@@ -316,11 +316,11 @@
                                     },
                                     {
                                         "key": "systup",
-                                        "value": 1.0357738580360492
+                                        "value": 1.0354116655098766
                                     },
                                     {
                                         "key": "systdown",
-                                        "value": 0.7314880389782692
+                                        "value": 0.7318502315044417
                                     }
                                 ]
                             }
@@ -331,7 +331,7 @@
                         "nodetype": "binning",
                         "input": "p",
                         "edges": [
-                            15.0,
+                            50.0,
                             100.0,
                             150.0,
                             200.0,
@@ -390,7 +390,7 @@
                                     },
                                     {
                                         "key": "syst",
-                                        "value": 0.00028854643037318217
+                                        "value": 0.0
                                     },
                                     {
                                         "key": "tagIso",
@@ -402,11 +402,11 @@
                                     },
                                     {
                                         "key": "systup",
-                                        "value": 0.9989776561237231
+                                        "value": 0.9989676003920136
                                     },
                                     {
                                         "key": "systdown",
-                                        "value": 0.9906878406602764
+                                        "value": 0.9906978963919859
                                     }
                                 ]
                             },
@@ -424,7 +424,7 @@
                                     },
                                     {
                                         "key": "syst",
-                                        "value": 7.919525232585878e-05
+                                        "value": 0.0
                                     },
                                     {
                                         "key": "tagIso",
@@ -436,11 +436,11 @@
                                     },
                                     {
                                         "key": "systup",
-                                        "value": 0.9904796219870464
+                                        "value": 0.9904768321785145
                                     },
                                     {
                                         "key": "systdown",
-                                        "value": 0.9882286893690275
+                                        "value": 0.9882314791775595
                                     }
                                 ]
                             },
@@ -458,7 +458,7 @@
                                     },
                                     {
                                         "key": "syst",
-                                        "value": 0.00010583290538668244
+                                        "value": 0.0
                                     },
                                     {
                                         "key": "tagIso",
@@ -470,11 +470,11 @@
                                     },
                                     {
                                         "key": "systup",
-                                        "value": 0.9847926661903523
+                                        "value": 0.9847865313299083
                                     },
                                     {
                                         "key": "systdown",
-                                        "value": 0.982960800497906
+                                        "value": 0.98296693535835
                                     }
                                 ]
                             },
@@ -492,7 +492,7 @@
                                     },
                                     {
                                         "key": "syst",
-                                        "value": 0.00025173548756135533
+                                        "value": 0.0
                                     },
                                     {
                                         "key": "tagIso",
@@ -504,11 +504,11 @@
                                     },
                                     {
                                         "key": "systup",
-                                        "value": 0.9818963616444432
+                                        "value": 0.9818698874342513
                                     },
                                     {
                                         "key": "systdown",
-                                        "value": 0.9794762086336957
+                                        "value": 0.9795026828438875
                                     }
                                 ]
                             },
@@ -526,7 +526,7 @@
                                     },
                                     {
                                         "key": "syst",
-                                        "value": 0.0003168998379465687
+                                        "value": 0.0
                                     },
                                     {
                                         "key": "tagIso",
@@ -538,11 +538,11 @@
                                     },
                                     {
                                         "key": "systup",
-                                        "value": 0.9785028851501875
+                                        "value": 0.97846526000274
                                     },
                                     {
                                         "key": "systdown",
-                                        "value": 0.9757961539897776
+                                        "value": 0.975833779137225
                                     }
                                 ]
                             },
@@ -560,7 +560,7 @@
                                     },
                                     {
                                         "key": "syst",
-                                        "value": 0.0004256206448627258
+                                        "value": 0.0
                                     },
                                     {
                                         "key": "tagIso",
@@ -572,11 +572,11 @@
                                     },
                                     {
                                         "key": "systup",
-                                        "value": 0.9746258589475912
+                                        "value": 0.9745824058935639
                                     },
                                     {
                                         "key": "systdown",
-                                        "value": 0.9704134714564226
+                                        "value": 0.97045692451045
                                     }
                                 ]
                             },
@@ -594,7 +594,7 @@
                                     },
                                     {
                                         "key": "syst",
-                                        "value": 0.001815000435178682
+                                        "value": 0.0
                                     },
                                     {
                                         "key": "tagIso",
@@ -606,11 +606,1249 @@
                                     },
                                     {
                                         "key": "systup",
-                                        "value": 0.8613748500937793
+                                        "value": 0.8613147187493093
                                     },
                                     {
                                         "key": "systdown",
-                                        "value": 0.8065308683508711
+                                        "value": 0.8065909996953411
+                                    }
+                                ]
+                            }
+                        ],
+                        "flow": "error"
+                    }
+                ],
+                "flow": "error"
+            }
+        },
+        {
+            "name": "NUM_GlobalMuons_DEN_TrackerMuonProbes_MCeff",
+            "description": "NUM_GlobalMuons_DEN_TrackerMuonProbes_MCeff",
+            "version": 1,
+            "inputs": [
+                {
+                    "name": "abseta",
+                    "type": "real",
+                    "description": "Probe abseta"
+                },
+                {
+                    "name": "p",
+                    "type": "real",
+                    "description": "Probe p"
+                },
+                {
+                    "name": "scale_factors",
+                    "type": "string",
+                    "description": "Choose nominal scale factor or one of the uncertainties"
+                }
+            ],
+            "output": {
+                "name": "weight",
+                "type": "real",
+                "description": "Output scale factor (nominal) or uncertainty"
+            },
+            "data": {
+                "nodetype": "binning",
+                "input": "abseta",
+                "edges": [
+                    0.0,
+                    1.6,
+                    2.4
+                ],
+                "content": [
+                    {
+                        "nodetype": "binning",
+                        "input": "p",
+                        "edges": [
+                            50.0,
+                            100.0,
+                            150.0,
+                            200.0,
+                            300.0,
+                            400.0,
+                            600.0,
+                            1500.0,
+                            Infinity
+                        ],
+                        "content": [
+                            {
+                                "nodetype": "category",
+                                "input": "scale_factors",
+                                "content": [
+                                    {
+                                        "key": "massRange",
+                                        "value": 2.548557720416511e-08
+                                    },
+                                    {
+                                        "key": "stat",
+                                        "value": 0.0005109896046117113
+                                    },
+                                    {
+                                        "key": "syst",
+                                        "value": 0.0
+                                    },
+                                    {
+                                        "key": "tagIso",
+                                        "value": 9.766571322428197e-05
+                                    },
+                                    {
+                                        "key": "nominal",
+                                        "value": 0.9869109896046118
+                                    },
+                                    {
+                                        "key": "systup",
+                                        "value": 0.9874219792092235
+                                    },
+                                    {
+                                        "key": "systdown",
+                                        "value": 0.9864
+                                    }
+                                ]
+                            },
+                            {
+                                "nodetype": "category",
+                                "input": "scale_factors",
+                                "content": [
+                                    {
+                                        "key": "massRange",
+                                        "value": 6.87717904845897e-08
+                                    },
+                                    {
+                                        "key": "stat",
+                                        "value": 0.0005088797160034408
+                                    },
+                                    {
+                                        "key": "syst",
+                                        "value": 0.0
+                                    },
+                                    {
+                                        "key": "tagIso",
+                                        "value": 7.654518572985936e-05
+                                    },
+                                    {
+                                        "key": "nominal",
+                                        "value": 0.9897088797160034
+                                    },
+                                    {
+                                        "key": "systup",
+                                        "value": 0.9902177594320068
+                                    },
+                                    {
+                                        "key": "systdown",
+                                        "value": 0.9892
+                                    }
+                                ]
+                            },
+                            {
+                                "nodetype": "category",
+                                "input": "scale_factors",
+                                "content": [
+                                    {
+                                        "key": "massRange",
+                                        "value": 0.0
+                                    },
+                                    {
+                                        "key": "stat",
+                                        "value": 0.0006110764323484785
+                                    },
+                                    {
+                                        "key": "syst",
+                                        "value": 0.0
+                                    },
+                                    {
+                                        "key": "tagIso",
+                                        "value": 6.73487279918561e-05
+                                    },
+                                    {
+                                        "key": "nominal",
+                                        "value": 0.9900110764323484
+                                    },
+                                    {
+                                        "key": "systup",
+                                        "value": 0.9906221528646969
+                                    },
+                                    {
+                                        "key": "systdown",
+                                        "value": 0.9894
+                                    }
+                                ]
+                            },
+                            {
+                                "nodetype": "category",
+                                "input": "scale_factors",
+                                "content": [
+                                    {
+                                        "key": "massRange",
+                                        "value": 1.5877687609133773e-07
+                                    },
+                                    {
+                                        "key": "stat",
+                                        "value": 0.00040887675862855133
+                                    },
+                                    {
+                                        "key": "syst",
+                                        "value": 0.0
+                                    },
+                                    {
+                                        "key": "tagIso",
+                                        "value": 4.537123350317751e-05
+                                    },
+                                    {
+                                        "key": "nominal",
+                                        "value": 0.9896088767586285
+                                    },
+                                    {
+                                        "key": "systup",
+                                        "value": 0.9900177535172571
+                                    },
+                                    {
+                                        "key": "systdown",
+                                        "value": 0.9892
+                                    }
+                                ]
+                            },
+                            {
+                                "nodetype": "category",
+                                "input": "scale_factors",
+                                "content": [
+                                    {
+                                        "key": "massRange",
+                                        "value": 6.70735939123368e-07
+                                    },
+                                    {
+                                        "key": "stat",
+                                        "value": 0.0005164219878230902
+                                    },
+                                    {
+                                        "key": "syst",
+                                        "value": 0.0
+                                    },
+                                    {
+                                        "key": "tagIso",
+                                        "value": 0.0002866626884842627
+                                    },
+                                    {
+                                        "key": "nominal",
+                                        "value": 0.9887835780121769
+                                    },
+                                    {
+                                        "key": "systup",
+                                        "value": 0.9893
+                                    },
+                                    {
+                                        "key": "systdown",
+                                        "value": 0.9882671560243538
+                                    }
+                                ]
+                            },
+                            {
+                                "nodetype": "category",
+                                "input": "scale_factors",
+                                "content": [
+                                    {
+                                        "key": "massRange",
+                                        "value": 5.963676692144482e-06
+                                    },
+                                    {
+                                        "key": "stat",
+                                        "value": 0.0004215579023003624
+                                    },
+                                    {
+                                        "key": "syst",
+                                        "value": 0.0
+                                    },
+                                    {
+                                        "key": "tagIso",
+                                        "value": 0.0001394048753668442
+                                    },
+                                    {
+                                        "key": "nominal",
+                                        "value": 0.9870784420976997
+                                    },
+                                    {
+                                        "key": "systup",
+                                        "value": 0.9875
+                                    },
+                                    {
+                                        "key": "systdown",
+                                        "value": 0.9866568841953993
+                                    }
+                                ]
+                            },
+                            {
+                                "nodetype": "category",
+                                "input": "scale_factors",
+                                "content": [
+                                    {
+                                        "key": "massRange",
+                                        "value": 1.1138244173425349e-05
+                                    },
+                                    {
+                                        "key": "stat",
+                                        "value": 0.0002704788302346772
+                                    },
+                                    {
+                                        "key": "syst",
+                                        "value": 0.0
+                                    },
+                                    {
+                                        "key": "tagIso",
+                                        "value": 0.0002421321187423553
+                                    },
+                                    {
+                                        "key": "nominal",
+                                        "value": 0.9839295211697653
+                                    },
+                                    {
+                                        "key": "systup",
+                                        "value": 0.9842
+                                    },
+                                    {
+                                        "key": "systdown",
+                                        "value": 0.9836590423395306
+                                    }
+                                ]
+                            },
+                            {
+                                "nodetype": "category",
+                                "input": "scale_factors",
+                                "content": [
+                                    {
+                                        "key": "massRange",
+                                        "value": 0.0
+                                    },
+                                    {
+                                        "key": "stat",
+                                        "value": 0.00020162100574605546
+                                    },
+                                    {
+                                        "key": "syst",
+                                        "value": 0.0
+                                    },
+                                    {
+                                        "key": "tagIso",
+                                        "value": 0.010491847599779947
+                                    },
+                                    {
+                                        "key": "nominal",
+                                        "value": 0.9808016210057461
+                                    },
+                                    {
+                                        "key": "systup",
+                                        "value": 0.9810032420114921
+                                    },
+                                    {
+                                        "key": "systdown",
+                                        "value": 0.9806
+                                    }
+                                ]
+                            }
+                        ],
+                        "flow": "error"
+                    },
+                    {
+                        "nodetype": "binning",
+                        "input": "p",
+                        "edges": [
+                            50.0,
+                            100.0,
+                            150.0,
+                            200.0,
+                            300.0,
+                            400.0,
+                            600.0,
+                            1500.0,
+                            Infinity
+                        ],
+                        "content": [
+                            {
+                                "nodetype": "category",
+                                "input": "scale_factors",
+                                "content": [
+                                    {
+                                        "key": "massRange",
+                                        "value": 0.0
+                                    },
+                                    {
+                                        "key": "stat",
+                                        "value": 0.0
+                                    },
+                                    {
+                                        "key": "syst",
+                                        "value": 0.0
+                                    },
+                                    {
+                                        "key": "tagIso",
+                                        "value": 0.0
+                                    },
+                                    {
+                                        "key": "nominal",
+                                        "value": 1.0
+                                    },
+                                    {
+                                        "key": "systup",
+                                        "value": 1.0
+                                    },
+                                    {
+                                        "key": "systdown",
+                                        "value": 1.0
+                                    }
+                                ]
+                            },
+                            {
+                                "nodetype": "category",
+                                "input": "scale_factors",
+                                "content": [
+                                    {
+                                        "key": "massRange",
+                                        "value": 0.0
+                                    },
+                                    {
+                                        "key": "stat",
+                                        "value": 0.004057397446212141
+                                    },
+                                    {
+                                        "key": "syst",
+                                        "value": 0.0
+                                    },
+                                    {
+                                        "key": "tagIso",
+                                        "value": 0.00028854643037318217
+                                    },
+                                    {
+                                        "key": "nominal",
+                                        "value": 0.9957573974462122
+                                    },
+                                    {
+                                        "key": "systup",
+                                        "value": 0.9998147948924243
+                                    },
+                                    {
+                                        "key": "systdown",
+                                        "value": 0.9917
+                                    }
+                                ]
+                            },
+                            {
+                                "nodetype": "category",
+                                "input": "scale_factors",
+                                "content": [
+                                    {
+                                        "key": "massRange",
+                                        "value": 0.0
+                                    },
+                                    {
+                                        "key": "stat",
+                                        "value": 0.0010404752667515504
+                                    },
+                                    {
+                                        "key": "syst",
+                                        "value": 0.0
+                                    },
+                                    {
+                                        "key": "tagIso",
+                                        "value": 7.919525232585878e-05
+                                    },
+                                    {
+                                        "key": "nominal",
+                                        "value": 0.9960404752667515
+                                    },
+                                    {
+                                        "key": "systup",
+                                        "value": 0.9970809505335031
+                                    },
+                                    {
+                                        "key": "systdown",
+                                        "value": 0.995
+                                    }
+                                ]
+                            },
+                            {
+                                "nodetype": "category",
+                                "input": "scale_factors",
+                                "content": [
+                                    {
+                                        "key": "massRange",
+                                        "value": 0.0
+                                    },
+                                    {
+                                        "key": "stat",
+                                        "value": 0.0008428634642855259
+                                    },
+                                    {
+                                        "key": "syst",
+                                        "value": 0.0
+                                    },
+                                    {
+                                        "key": "tagIso",
+                                        "value": 0.00010583290538668244
+                                    },
+                                    {
+                                        "key": "nominal",
+                                        "value": 0.9923428634642856
+                                    },
+                                    {
+                                        "key": "systup",
+                                        "value": 0.9931857269285711
+                                    },
+                                    {
+                                        "key": "systdown",
+                                        "value": 0.9915
+                                    }
+                                ]
+                            },
+                            {
+                                "nodetype": "category",
+                                "input": "scale_factors",
+                                "content": [
+                                    {
+                                        "key": "massRange",
+                                        "value": 0.0
+                                    },
+                                    {
+                                        "key": "stat",
+                                        "value": 0.000941190413325077
+                                    },
+                                    {
+                                        "key": "syst",
+                                        "value": 0.0
+                                    },
+                                    {
+                                        "key": "tagIso",
+                                        "value": 0.00025173548756135533
+                                    },
+                                    {
+                                        "key": "nominal",
+                                        "value": 0.9899411904133251
+                                    },
+                                    {
+                                        "key": "systup",
+                                        "value": 0.9908823808266501
+                                    },
+                                    {
+                                        "key": "systdown",
+                                        "value": 0.989
+                                    }
+                                ]
+                            },
+                            {
+                                "nodetype": "category",
+                                "input": "scale_factors",
+                                "content": [
+                                    {
+                                        "key": "massRange",
+                                        "value": 9.773650220257224e-07
+                                    },
+                                    {
+                                        "key": "stat",
+                                        "value": 0.0008999252105708067
+                                    },
+                                    {
+                                        "key": "syst",
+                                        "value": 0.0
+                                    },
+                                    {
+                                        "key": "tagIso",
+                                        "value": 0.00031689833077530594
+                                    },
+                                    {
+                                        "key": "nominal",
+                                        "value": 0.9870999252105708
+                                    },
+                                    {
+                                        "key": "systup",
+                                        "value": 0.9879998504211416
+                                    },
+                                    {
+                                        "key": "systdown",
+                                        "value": 0.9862
+                                    }
+                                ]
+                            },
+                            {
+                                "nodetype": "category",
+                                "input": "scale_factors",
+                                "content": [
+                                    {
+                                        "key": "massRange",
+                                        "value": 3.606966817559787e-06
+                                    },
+                                    {
+                                        "key": "stat",
+                                        "value": 0.0006379804464233807
+                                    },
+                                    {
+                                        "key": "syst",
+                                        "value": 0.0
+                                    },
+                                    {
+                                        "key": "tagIso",
+                                        "value": 0.0004256053607789023
+                                    },
+                                    {
+                                        "key": "nominal",
+                                        "value": 0.9794379804464234
+                                    },
+                                    {
+                                        "key": "systup",
+                                        "value": 0.9800759608928468
+                                    },
+                                    {
+                                        "key": "systdown",
+                                        "value": 0.9788
+                                    }
+                                ]
+                            },
+                            {
+                                "nodetype": "category",
+                                "input": "scale_factors",
+                                "content": [
+                                    {
+                                        "key": "massRange",
+                                        "value": 0.0
+                                    },
+                                    {
+                                        "key": "stat",
+                                        "value": 0.0007769794718910372
+                                    },
+                                    {
+                                        "key": "syst",
+                                        "value": 0.0
+                                    },
+                                    {
+                                        "key": "tagIso",
+                                        "value": 0.001815000435178682
+                                    },
+                                    {
+                                        "key": "nominal",
+                                        "value": 0.967023020528109
+                                    },
+                                    {
+                                        "key": "systup",
+                                        "value": 0.9678
+                                    },
+                                    {
+                                        "key": "systdown",
+                                        "value": 0.9662460410562179
+                                    }
+                                ]
+                            }
+                        ],
+                        "flow": "error"
+                    }
+                ],
+                "flow": "error"
+            }
+        },
+        {
+            "name": "NUM_GlobalMuons_DEN_TrackerMuonProbes_DATAeff",
+            "description": "NUM_GlobalMuons_DEN_TrackerMuonProbes_DATAeff",
+            "version": 1,
+            "inputs": [
+                {
+                    "name": "abseta",
+                    "type": "real",
+                    "description": "Probe abseta"
+                },
+                {
+                    "name": "p",
+                    "type": "real",
+                    "description": "Probe p"
+                },
+                {
+                    "name": "scale_factors",
+                    "type": "string",
+                    "description": "Choose nominal scale factor or one of the uncertainties"
+                }
+            ],
+            "output": {
+                "name": "weight",
+                "type": "real",
+                "description": "Output scale factor (nominal) or uncertainty"
+            },
+            "data": {
+                "nodetype": "binning",
+                "input": "abseta",
+                "edges": [
+                    0.0,
+                    1.6,
+                    2.4
+                ],
+                "content": [
+                    {
+                        "nodetype": "binning",
+                        "input": "p",
+                        "edges": [
+                            50.0,
+                            100.0,
+                            150.0,
+                            200.0,
+                            300.0,
+                            400.0,
+                            600.0,
+                            1500.0,
+                            Infinity
+                        ],
+                        "content": [
+                            {
+                                "nodetype": "category",
+                                "input": "scale_factors",
+                                "content": [
+                                    {
+                                        "key": "massRange",
+                                        "value": 2.548557720416511e-08
+                                    },
+                                    {
+                                        "key": "stat",
+                                        "value": 0.00016029368373715602
+                                    },
+                                    {
+                                        "key": "syst",
+                                        "value": 0.0
+                                    },
+                                    {
+                                        "key": "tagIso",
+                                        "value": 9.766571322428197e-05
+                                    },
+                                    {
+                                        "key": "nominal",
+                                        "value": 0.9824397063162629
+                                    },
+                                    {
+                                        "key": "systup",
+                                        "value": 0.9826
+                                    },
+                                    {
+                                        "key": "systdown",
+                                        "value": 0.9822794126325257
+                                    }
+                                ]
+                            },
+                            {
+                                "nodetype": "category",
+                                "input": "scale_factors",
+                                "content": [
+                                    {
+                                        "key": "massRange",
+                                        "value": 6.87717904845897e-08
+                                    },
+                                    {
+                                        "key": "stat",
+                                        "value": 0.00016503851106552947
+                                    },
+                                    {
+                                        "key": "syst",
+                                        "value": 0.0
+                                    },
+                                    {
+                                        "key": "tagIso",
+                                        "value": 7.654518572985936e-05
+                                    },
+                                    {
+                                        "key": "nominal",
+                                        "value": 0.9872349614889345
+                                    },
+                                    {
+                                        "key": "systup",
+                                        "value": 0.9874
+                                    },
+                                    {
+                                        "key": "systdown",
+                                        "value": 0.987069922977869
+                                    }
+                                ]
+                            },
+                            {
+                                "nodetype": "category",
+                                "input": "scale_factors",
+                                "content": [
+                                    {
+                                        "key": "massRange",
+                                        "value": 0.0
+                                    },
+                                    {
+                                        "key": "stat",
+                                        "value": 0.00030657911277742755
+                                    },
+                                    {
+                                        "key": "syst",
+                                        "value": 0.0
+                                    },
+                                    {
+                                        "key": "tagIso",
+                                        "value": 6.73487279918561e-05
+                                    },
+                                    {
+                                        "key": "nominal",
+                                        "value": 0.9886934208872226
+                                    },
+                                    {
+                                        "key": "systup",
+                                        "value": 0.989
+                                    },
+                                    {
+                                        "key": "systdown",
+                                        "value": 0.9883868417744451
+                                    }
+                                ]
+                            },
+                            {
+                                "nodetype": "category",
+                                "input": "scale_factors",
+                                "content": [
+                                    {
+                                        "key": "massRange",
+                                        "value": 1.5877687609133773e-07
+                                    },
+                                    {
+                                        "key": "stat",
+                                        "value": 0.0004201714110805277
+                                    },
+                                    {
+                                        "key": "syst",
+                                        "value": 0.0
+                                    },
+                                    {
+                                        "key": "tagIso",
+                                        "value": 4.537123350317751e-05
+                                    },
+                                    {
+                                        "key": "nominal",
+                                        "value": 0.9876798285889195
+                                    },
+                                    {
+                                        "key": "systup",
+                                        "value": 0.9881
+                                    },
+                                    {
+                                        "key": "systdown",
+                                        "value": 0.9872596571778389
+                                    }
+                                ]
+                            },
+                            {
+                                "nodetype": "category",
+                                "input": "scale_factors",
+                                "content": [
+                                    {
+                                        "key": "massRange",
+                                        "value": 6.70735939123368e-07
+                                    },
+                                    {
+                                        "key": "stat",
+                                        "value": 0.0008675805724024377
+                                    },
+                                    {
+                                        "key": "syst",
+                                        "value": 0.0
+                                    },
+                                    {
+                                        "key": "tagIso",
+                                        "value": 0.0002866626884842627
+                                    },
+                                    {
+                                        "key": "nominal",
+                                        "value": 0.9867675805724024
+                                    },
+                                    {
+                                        "key": "systup",
+                                        "value": 0.9876351611448049
+                                    },
+                                    {
+                                        "key": "systdown",
+                                        "value": 0.9859
+                                    }
+                                ]
+                            },
+                            {
+                                "nodetype": "category",
+                                "input": "scale_factors",
+                                "content": [
+                                    {
+                                        "key": "massRange",
+                                        "value": 5.963676692144482e-06
+                                    },
+                                    {
+                                        "key": "stat",
+                                        "value": 0.0013080194949046664
+                                    },
+                                    {
+                                        "key": "syst",
+                                        "value": 0.0
+                                    },
+                                    {
+                                        "key": "tagIso",
+                                        "value": 0.0001394048753668442
+                                    },
+                                    {
+                                        "key": "nominal",
+                                        "value": 0.9867080194949047
+                                    },
+                                    {
+                                        "key": "systup",
+                                        "value": 0.9880160389898094
+                                    },
+                                    {
+                                        "key": "systdown",
+                                        "value": 0.9854
+                                    }
+                                ]
+                            },
+                            {
+                                "nodetype": "category",
+                                "input": "scale_factors",
+                                "content": [
+                                    {
+                                        "key": "massRange",
+                                        "value": 1.1138244173425349e-05
+                                    },
+                                    {
+                                        "key": "stat",
+                                        "value": 0.00372119205298016
+                                    },
+                                    {
+                                        "key": "syst",
+                                        "value": 0.0
+                                    },
+                                    {
+                                        "key": "tagIso",
+                                        "value": 0.0002421321187423553
+                                    },
+                                    {
+                                        "key": "nominal",
+                                        "value": 0.9768211920529801
+                                    },
+                                    {
+                                        "key": "systup",
+                                        "value": 0.9805423841059603
+                                    },
+                                    {
+                                        "key": "systdown",
+                                        "value": 0.9731
+                                    }
+                                ]
+                            },
+                            {
+                                "nodetype": "category",
+                                "input": "scale_factors",
+                                "content": [
+                                    {
+                                        "key": "massRange",
+                                        "value": 0.0
+                                    },
+                                    {
+                                        "key": "stat",
+                                        "value": 0.1488666666666667
+                                    },
+                                    {
+                                        "key": "syst",
+                                        "value": 0.0
+                                    },
+                                    {
+                                        "key": "tagIso",
+                                        "value": 0.010491847599779947
+                                    },
+                                    {
+                                        "key": "nominal",
+                                        "value": 0.8666666666666667
+                                    },
+                                    {
+                                        "key": "systup",
+                                        "value": 1.0155333333333334
+                                    },
+                                    {
+                                        "key": "systdown",
+                                        "value": 0.7178
+                                    }
+                                ]
+                            }
+                        ],
+                        "flow": "error"
+                    },
+                    {
+                        "nodetype": "binning",
+                        "input": "p",
+                        "edges": [
+                            50.0,
+                            100.0,
+                            150.0,
+                            200.0,
+                            300.0,
+                            400.0,
+                            600.0,
+                            1500.0,
+                            Infinity
+                        ],
+                        "content": [
+                            {
+                                "nodetype": "category",
+                                "input": "scale_factors",
+                                "content": [
+                                    {
+                                        "key": "massRange",
+                                        "value": 0.0
+                                    },
+                                    {
+                                        "key": "stat",
+                                        "value": 0.84
+                                    },
+                                    {
+                                        "key": "syst",
+                                        "value": 0.0
+                                    },
+                                    {
+                                        "key": "tagIso",
+                                        "value": 0.0
+                                    },
+                                    {
+                                        "key": "nominal",
+                                        "value": 1.0
+                                    },
+                                    {
+                                        "key": "systup",
+                                        "value": 1.8399999999999999
+                                    },
+                                    {
+                                        "key": "systdown",
+                                        "value": 0.16000000000000003
+                                    }
+                                ]
+                            },
+                            {
+                                "nodetype": "category",
+                                "input": "scale_factors",
+                                "content": [
+                                    {
+                                        "key": "massRange",
+                                        "value": 0.0
+                                    },
+                                    {
+                                        "key": "stat",
+                                        "value": 0.0008120684330801264
+                                    },
+                                    {
+                                        "key": "syst",
+                                        "value": 0.0
+                                    },
+                                    {
+                                        "key": "tagIso",
+                                        "value": 0.00028854643037318217
+                                    },
+                                    {
+                                        "key": "nominal",
+                                        "value": 0.9906120684330801
+                                    },
+                                    {
+                                        "key": "systup",
+                                        "value": 0.9914241368661603
+                                    },
+                                    {
+                                        "key": "systdown",
+                                        "value": 0.9898
+                                    }
+                                ]
+                            },
+                            {
+                                "nodetype": "category",
+                                "input": "scale_factors",
+                                "content": [
+                                    {
+                                        "key": "massRange",
+                                        "value": 0.0
+                                    },
+                                    {
+                                        "key": "stat",
+                                        "value": 0.0004367834286876926
+                                    },
+                                    {
+                                        "key": "syst",
+                                        "value": 0.0
+                                    },
+                                    {
+                                        "key": "tagIso",
+                                        "value": 7.919525232585878e-05
+                                    },
+                                    {
+                                        "key": "nominal",
+                                        "value": 0.9854367834286877
+                                    },
+                                    {
+                                        "key": "systup",
+                                        "value": 0.9858735668573754
+                                    },
+                                    {
+                                        "key": "systdown",
+                                        "value": 0.985
+                                    }
+                                ]
+                            },
+                            {
+                                "nodetype": "category",
+                                "input": "scale_factors",
+                                "content": [
+                                    {
+                                        "key": "massRange",
+                                        "value": 0.0
+                                    },
+                                    {
+                                        "key": "stat",
+                                        "value": 0.0003569451373994781
+                                    },
+                                    {
+                                        "key": "syst",
+                                        "value": 0.0
+                                    },
+                                    {
+                                        "key": "tagIso",
+                                        "value": 0.00010583290538668244
+                                    },
+                                    {
+                                        "key": "nominal",
+                                        "value": 0.9763430548626005
+                                    },
+                                    {
+                                        "key": "systup",
+                                        "value": 0.9767
+                                    },
+                                    {
+                                        "key": "systdown",
+                                        "value": 0.9759861097252011
+                                    }
+                                ]
+                            },
+                            {
+                                "nodetype": "category",
+                                "input": "scale_factors",
+                                "content": [
+                                    {
+                                        "key": "massRange",
+                                        "value": 0.0
+                                    },
+                                    {
+                                        "key": "stat",
+                                        "value": 0.0007217485325919926
+                                    },
+                                    {
+                                        "key": "syst",
+                                        "value": 0.0
+                                    },
+                                    {
+                                        "key": "tagIso",
+                                        "value": 0.00025173548756135533
+                                    },
+                                    {
+                                        "key": "nominal",
+                                        "value": 0.970821748532592
+                                    },
+                                    {
+                                        "key": "systup",
+                                        "value": 0.971543497065184
+                                    },
+                                    {
+                                        "key": "systdown",
+                                        "value": 0.9701
+                                    }
+                                ]
+                            },
+                            {
+                                "nodetype": "category",
+                                "input": "scale_factors",
+                                "content": [
+                                    {
+                                        "key": "massRange",
+                                        "value": 9.773650220257224e-07
+                                    },
+                                    {
+                                        "key": "stat",
+                                        "value": 0.0009557823129251464
+                                    },
+                                    {
+                                        "key": "syst",
+                                        "value": 0.0
+                                    },
+                                    {
+                                        "key": "tagIso",
+                                        "value": 0.00031689833077530594
+                                    },
+                                    {
+                                        "key": "nominal",
+                                        "value": 0.9645442176870749
+                                    },
+                                    {
+                                        "key": "systup",
+                                        "value": 0.9655
+                                    },
+                                    {
+                                        "key": "systdown",
+                                        "value": 0.9635884353741497
+                                    }
+                                ]
+                            },
+                            {
+                                "nodetype": "category",
+                                "input": "scale_factors",
+                                "content": [
+                                    {
+                                        "key": "massRange",
+                                        "value": 3.606966817559787e-06
+                                    },
+                                    {
+                                        "key": "stat",
+                                        "value": 0.0019226968298854397
+                                    },
+                                    {
+                                        "key": "syst",
+                                        "value": 0.0
+                                    },
+                                    {
+                                        "key": "tagIso",
+                                        "value": 0.0004256053607789023
+                                    },
+                                    {
+                                        "key": "nominal",
+                                        "value": 0.9525226968298854
+                                    },
+                                    {
+                                        "key": "systup",
+                                        "value": 0.9544453936597709
+                                    },
+                                    {
+                                        "key": "systdown",
+                                        "value": 0.9506
+                                    }
+                                ]
+                            },
+                            {
+                                "nodetype": "category",
+                                "input": "scale_factors",
+                                "content": [
+                                    {
+                                        "key": "massRange",
+                                        "value": 0.0
+                                    },
+                                    {
+                                        "key": "stat",
+                                        "value": 0.02645161290322573
+                                    },
+                                    {
+                                        "key": "syst",
+                                        "value": 0.0
+                                    },
+                                    {
+                                        "key": "tagIso",
+                                        "value": 0.001815000435178682
+                                    },
+                                    {
+                                        "key": "nominal",
+                                        "value": 0.8064516129032258
+                                    },
+                                    {
+                                        "key": "systup",
+                                        "value": 0.8329032258064515
+                                    },
+                                    {
+                                        "key": "systdown",
+                                        "value": 0.78
                                     }
                                 ]
                             }

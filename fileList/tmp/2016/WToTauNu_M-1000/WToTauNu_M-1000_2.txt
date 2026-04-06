@@ -1,4 +1,0 @@
-	dcap://cluster142.knu.ac.kr//pnfs/knu.ac.kr/data/cms/store/user/sungwon/DY_Run2_UL_NanoAOD/2016_postVFP/WToTauNu_M-1000/WToTauNu_M-1000_TuneCP5_13TeV_pythia8-tauola/WToTauNu_M-1000/241017_153655/0000/tree_21.root
-	dcap://cluster142.knu.ac.kr//pnfs/knu.ac.kr/data/cms/store/user/sungwon/DY_Run2_UL_NanoAOD/2016_postVFP/WToTauNu_M-1000/WToTauNu_M-1000_TuneCP5_13TeV_pythia8-tauola/WToTauNu_M-1000/241017_153655/0000/tree_22.root
-	dcap://cluster142.knu.ac.kr//pnfs/knu.ac.kr/data/cms/store/user/sungwon/DY_Run2_UL_NanoAOD/2016_postVFP/WToTauNu_M-1000/WToTauNu_M-1000_TuneCP5_13TeV_pythia8-tauola/WToTauNu_M-1000/241017_153655/0000/tree_23.root
-	dcap://cluster142.knu.ac.kr//pnfs/knu.ac.kr/data/cms/store/user/sungwon/DY_Run2_UL_NanoAOD/2016_postVFP/WToTauNu_M-1000/WToTauNu_M-1000_TuneCP5_13TeV_pythia8-tauola/WToTauNu_M-1000/241017_153655/0000/tree_24.root

@@ -1,0 +1,88 @@
+## chargedDY condor YAML configuration (2018)
+##
+## Run directory assumption:
+## - The executable is typically run from `chargedDY/install/`
+## - Paths below are therefore written relative to `chargedDY/install/`.
+##
+run:
+  era: "2018"
+  test_run: false
+
+switches:
+  do_pu: true
+  do_l1prefire: true
+  do_muon_mc_smearing: true
+  do_reco_sf: true
+  do_id_sf: true
+  do_iso_sf: true
+  do_trig_sf: true
+  do_rocco: false
+  do_jet_pu_id_sf: false
+  do_btagging_eff_sf: true
+
+object_selection:
+  muon:
+    tight:
+      vec: "smeared"
+      pt_min: 53.0
+      abs_eta_max: 2.4
+      id: "glbHighPt"
+      iso_var: "tkRelIso"
+      iso_max: 0.1
+      invert_iso: false
+      require_highPurity: true
+    loose:
+      vec: "smeared"
+      pt_min: 10.0
+      abs_eta_max: 2.4
+      id: "loose"
+      require_highPurity: false
+      iso_var: "none"
+      iso_max: 999.0
+      
+  electron:
+    loose:
+      pt_min: 10.0
+      abs_eta_max: 2.5
+      ecal_gap_veto: true
+      id: "loose"
+
+  jet:
+    btag_cut: 0.2783 # DeepJet Medium: https://btv-wiki.docs.cern.ch/ScaleFactors/Run2UL2018/#ak4-b-tagging
+    jet_id: 6 # Tight ID + Tight lepton veto ID
+    pu_id: 0 # no cut
+    pt_min: 30.0
+    abs_eta_max: 2.5
+
+event_selection:
+  met_pt_min: 0.0
+  met_pt_max: 9999.0
+  PFmet_significance_min: -9999.0
+  PFmet_significance_max: 9999.0
+  delta_phi_min: -9999.0
+  delta_phi_max: 9999.0
+  w_mt_type: "PUPPI" # PUPPI, PFMET, ResoDeepMET, RespDeepMET
+  w_mt_min: 200.0
+  w_mt_max: 9999.0
+  b_veto:
+    enabled: true
+    version: 2
+
+inputs:
+  rocco_file: "../RoccoR/RoccoR2018UL.txt"
+  kfactor_file: "../kFactor/evj_pTV_K_NNLO.root"
+  pileup_data_file: "../pileup/PileupHistogram-goldenJSON-13tev-2018-69200ub-99bins.root"
+  pileup_mc_file: "../pileup/pileup_2018_UL_MC_99bins.root"
+
+corrections:
+  muon_sf:
+        reco: { file: "../muonSF/ScaleFactors_Muon_highPt_RECO_2018_schemaV2.json", table: "NUM_GlobalMuons_DEN_TrackerMuonProbes" }
+        id:   { file: "../muonSF/ScaleFactors_Muon_highPt_IDISO_2018_schemaV2.json", table: "NUM_HighPtID_DEN_GlobalMuonProbes" }
+        iso:  { file: "../muonSF/ScaleFactors_Muon_highPt_IDISO_2018_schemaV2.json", table: "NUM_probe_LooseRelTkIso_DEN_HighPtProbes" }
+        trig: { file: "../muonSF/ScaleFactors_Muon_highPt_HLT_2018_schemaV2.json", table: "NUM_HLT_DEN_HighPtLooseRelIsoProbes" }
+  jet_sf:
+        jet_pu_id: { file: "../jetSF/2018_jmar.json", table: "PUJetID_eff" }
+        btagging_eff_sf: { file: "../BTagSF/2018_btagging.json.gz", table: "deepJet_mujets", table_light: "deepJet_incl" }
+        btagging_eff_b: "../BTagEff/DY_2018_h_BTagEff_B.txt"
+        btagging_eff_c: "../BTagEff/DY_2018_h_BTagEff_C.txt"
+        btagging_eff_light: "../BTagEff/DY_2018_h_BTagEff_L.txt"

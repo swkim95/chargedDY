@@ -14,11 +14,10 @@ import argparse
 # ---------- log/
 # ---------- err/
 # ---------- out/
-# List of config_name: Org, PU, L1, Rocco, ID, Iso, All TODO: This is outdated, remove this part later
-# List of config_name: Org, PU, L1, MCSmearing, Reco, ID, Iso, All(+Trig)
+# Config files are the primary knobs for runtime settings.
 # List of era: 2016APV, 2016, 2017, 2018
 
-def generate_python_scripts(process_name, base_output_directory, config_name, isMC, era, doPU, doL1, doSmearing, doRecoSF, doIDSF, doIso, doTrig):
+def generate_python_scripts(process_name, base_output_directory, config_name, isMC, era, config_path):
 
         # Determine the full output directory path
         full_output_directory = os.path.join(base_output_directory, process_name)
@@ -37,14 +36,14 @@ def generate_python_scripts(process_name, base_output_directory, config_name, is
 
 source /cvmfs/sft.cern.ch/lcg/views/LCG_107/x86_64-el9-gcc14-opt/setup.sh
 
-cd /u/user/swkim/CMS/chargedDY_NanoAOD/highPt/chargedDY/install
+cd /u/user/swkim/CMS/chargedDY_NanoAOD/highPt/test_codeUpdate_20260101/chargedDY/install
 
 export INSTALL_DIR_PATH=$PWD
 
 export PATH=$PATH:$INSTALL_DIR_PATH/lib
 export LD_LIBRARY_PATH=$LD_LIBRARY_PATH:$INSTALL_DIR_PATH/lib
 
-./DYanalysis ${1} {era} {process_name} 0 {doPU} {doL1} {doSmearing} {doRecoSF} {doIDSF} {doIso} {doTrig} {full_output_directory}/{process_name}_${{2}}.root
+./DYanalysis {config_path} ${{1}} {process_name} 0 {full_output_directory}/{process_name}_${{2}}.root
 '''
 
         if isMC:
@@ -52,33 +51,32 @@ export LD_LIBRARY_PATH=$LD_LIBRARY_PATH:$INSTALL_DIR_PATH/lib
         
 source /cvmfs/sft.cern.ch/lcg/views/LCG_107/x86_64-el9-gcc14-opt/setup.sh
 
-cd /u/user/swkim/CMS/chargedDY_NanoAOD/highPt/chargedDY/install    
+cd /u/user/swkim/CMS/chargedDY_NanoAOD/highPt/test_codeUpdate_20260101/chargedDY/install    
 
 export INSTALL_DIR_PATH=$PWD
 
 export PATH=$PATH:$INSTALL_DIR_PATH/lib
 export LD_LIBRARY_PATH=$LD_LIBRARY_PATH:$INSTALL_DIR_PATH/lib
 
-./DYanalysis ${1} {era} {process_name} 1 {doPU} {doL1} {doSmearing} {doRecoSF} {doIDSF} {doIso} {doTrig} {full_output_directory}/{process_name}_${{2}}.root
+./DYanalysis {config_path} ${{1}} {process_name} 1 {full_output_directory}/{process_name}_${{2}}.root
 '''
-
+# +JobType="long"
         sub_script_content = f'''universe = vanilla
 executable = exe_{process_name}.sh
 
 arguments = $(InputFileList) $(Process)
-request_memory = 1024 MB
+request_memory = 512 MB
+
 
 should_transfer_files = YES
 when_to_transfer_output = ON_EXIT
-
-+JobType="long"
 
 output = ./log_condor/out/o_$(Process).out
 error  = ./log_condor/err/e_$(Process).err
 log    = ./log_condor/log/l_$(Process).log
 
 JobBatchName = {process_name}_{era}_{config_name}
-queue InputFileList from /u/user/swkim/CMS/chargedDY_NanoAOD/highPt/chargedDY/fileList/{era}/{process_name}.txt
+queue InputFileList from /u/user/swkim/CMS/chargedDY_NanoAOD/highPt/test_codeUpdate_20260101/chargedDY/fileList/{era}/{process_name}.txt
 
 '''
 
@@ -90,7 +88,7 @@ queue InputFileList from /u/user/swkim/CMS/chargedDY_NanoAOD/highPt/chargedDY/fi
 # Requirements = (Machine =!= "cluster291.knu.ac.kr") && (TARGET.Arch == "X86_64") && (TARGET.OpSys == "LINUX") && (TARGET.HasFileTransfer)
 
 # arguments = $(InputFileList) $(Process)
-# request_memory = 1024 MB
+# request_memory = 512 MB
 
 # should_transfer_files = YES
 # when_to_transfer_output = ON_EXIT
@@ -127,42 +125,137 @@ if __name__ == "__main__":
     # Define the eras (we always iterate over these four)
     eras = ["2016APV", "2016", "2017", "2018"]
     
-    # Define the directory configurations
-    # doPU, doL1, doRocco, doIDSF, doIso, doTrig # TODO: Update this part later
-    # configurations = {
-    #     # "Org": (0, 0, 0, 0, 0, 0),
-    #     # "PU": (1, 0, 0, 0, 0, 0),
-    #     # "L1": (1, 1, 0, 0, 0, 0),
-    #     # "Rocco": (1, 1, 1, 0, 0, 0),
-    #     # "ID": (1, 1, 1, 1, 0, 0),
-    #     # "Iso": (1, 1, 1, 1, 1, 0),
-    #     # "NoSmearing": (1, 1, 0, 1, 1, 1),
-    #     # "All": (1, 1, 1, 1, 1, 1)
-    # }
-    # doPU, doL1, doSmearing, doRecoSF,doIDSF, doIso, doTrig # NOTE: This is current config
     configurations = {
-        # "Org": (0, 0, 0, 0, 0, 0, 0),
-        # "PU": (1, 0, 0, 0, 0, 0, 0),
-        # "L1": (1, 1, 0, 0, 0, 0, 0),
-        # "Smearing": (1, 1, 1, 0, 0, 0, 0),
-        # "Reco": (1, 1, 1, 1, 0, 0, 0),
-        # "ID": (1, 1, 1, 1, 1, 0, 0),
-        # "Iso": (1, 1, 1, 1, 1, 1, 0),
-        "All": (1, 1, 1, 1, 1, 1, 1),
-        # "NoSmearing": (1, 1, 0, 1, 1, 1, 1),
+        # "noCorrection": {
+        #     "2016APV": "../config/noCorrection_2016APV.yaml",
+        #     "2016": "../config/noCorrection_2016.yaml",
+        #     "2017": "../config/noCorrection_2017.yaml",
+        #     "2018": "../config/noCorrection_2018.yaml",
+        # },
+        # "PU": {
+        #     "2016APV": "../config/PU_2016APV.yaml",
+        #     "2016": "../config/PU_2016.yaml",
+        #     "2017": "../config/PU_2017.yaml",
+        #     "2018": "../config/PU_2018.yaml",
+        # },
+        # "L1": {
+        #     "2016APV": "../config/L1_2016APV.yaml",
+        #     "2016": "../config/L1_2016.yaml",
+        #     "2017": "../config/L1_2017.yaml",
+        #     "2018": "../config/L1_2018.yaml",
+        # },
+        # "Smear": {
+        #     "2016APV": "../config/Smear_2016APV.yaml",
+        #     "2016": "../config/Smear_2016.yaml",
+        #     "2017": "../config/Smear_2017.yaml",
+        #     "2018": "../config/Smear_2018.yaml",
+        # },
+        # "Reco": {
+        #     "2016APV": "../config/Reco_2016APV.yaml",
+        #     "2016": "../config/Reco_2016.yaml",
+        #     "2017": "../config/Reco_2017.yaml",
+        #     "2018": "../config/Reco_2018.yaml",
+        # },
+        # "ID": {
+        #     "2016APV": "../config/ID_2016APV.yaml",
+        #     "2016": "../config/ID_2016.yaml",
+        #     "2017": "../config/ID_2017.yaml",
+        #     "2018": "../config/ID_2018.yaml",
+        # },
+        # "Iso": {
+        #     "2016APV": "../config/Iso_2016APV.yaml",
+        #     "2016": "../config/Iso_2016.yaml",
+        #     "2017": "../config/Iso_2017.yaml",
+        #     "2018": "../config/Iso_2018.yaml",
+        # },
+        # "Trig": { -> Same as noBveto!!!
+        #     "2016APV": "../config/Trig_2016APV.yaml",
+        #     "2016": "../config/Trig_2016.yaml",
+        #     "2017": "../config/Trig_2017.yaml",
+        #     "2018": "../config/Trig_2018.yaml",
+        # },
+        # "noBveto": {
+        #     "2016APV": "../config/noBveto_2016APV.yaml",
+        #     "2016": "../config/noBveto_2016.yaml",
+        #     "2017": "../config/noBveto_2017.yaml",
+        #     "2018": "../config/noBveto_2018.yaml",
+        # },
+        # "withBveto": {
+        #     "2016APV": "../config/withBveto_2016APV.yaml",
+        #     "2016": "../config/withBveto_2016.yaml",
+        #     "2017": "../config/withBveto_2017.yaml",
+        #     "2018": "../config/withBveto_2018.yaml",
+        # },
+        # "withBveto_BtagSF": {
+        #     "2016APV": "../config/withBveto_BtagSF_2016APV.yaml",
+        #     "2016": "../config/withBveto_BtagSF_2016.yaml",
+        #     "2017": "../config/withBveto_BtagSF_2017.yaml",
+        #     "2018": "../config/withBveto_BtagSF_2018.yaml",
+        # },
+        # "withJetPUIDCut": {
+        #     "2016APV": "../config/withJetPUIDCut_2016APV.yaml",
+        #     "2016": "../config/withJetPUIDCut_2016.yaml",
+        #     "2017": "../config/withJetPUIDCut_2017.yaml",
+        #     "2018": "../config/withJetPUIDCut_2018.yaml",
+        # },
+        # "withJetPUIDCut_PUIDSF": {
+        #     "2016APV": "../config/withJetPUIDCut_PUIDSF_2016APV.yaml",
+        #     "2016": "../config/withJetPUIDCut_PUIDSF_2016.yaml",
+        #     "2017": "../config/withJetPUIDCut_PUIDSF_2017.yaml",
+        #     "2018": "../config/withJetPUIDCut_PUIDSF_2018.yaml",
+        # },
+        # "tightTrkIso_allCorr": { # with tight Trk Iso + b veto + all correction
+        #     "2016APV": "../config/tightTrkIso_allCorr_2016APV.yaml",
+        #     "2016": "../config/tightTrkIso_allCorr_2016.yaml",
+        #     "2017": "../config/tightTrkIso_allCorr_2017.yaml",
+        #     "2018": "../config/tightTrkIso_allCorr_2018.yaml",
+        # },
+        "tightTrkIso_allCorr_METCut": { # with tight Trk Iso + b veto + all correction
+            "2016APV": "../config/tightTrkIso_allCorr_METCut_2016APV.yaml",
+            "2016": "../config/tightTrkIso_allCorr_METCut_2016.yaml",
+            "2017": "../config/tightTrkIso_allCorr_METCut_2017.yaml",
+            "2018": "../config/tightTrkIso_allCorr_METCut_2018.yaml",
+        },
+        "fakeRate_loose": { # with tight Trk Iso + b veto + all correction
+            "2016APV": "../config/fakeRate_loose_2016APV.yaml",
+            "2016": "../config/fakeRate_loose_2016.yaml",
+            "2017": "../config/fakeRate_loose_2017.yaml",
+            "2018": "../config/fakeRate_loose_2018.yaml",
+        },
+        "fakeRate_tight": { # with tight Trk Iso + b veto + all correction
+            "2016APV": "../config/tightTrkIso_allCorr_2016APV.yaml",
+            "2016": "../config/tightTrkIso_allCorr_2016.yaml",
+            "2017": "../config/tightTrkIso_allCorr_2017.yaml",
+            "2018": "../config/tightTrkIso_allCorr_2018.yaml",
+        },
+        "realRate_loose": { # with tight Trk Iso + b veto + all correction
+            "2016APV": "../config/realRate_loose_2016APV.yaml",
+            "2016": "../config/realRate_loose_2016.yaml",
+            "2017": "../config/realRate_loose_2017.yaml",
+            "2018": "../config/realRate_loose_2018.yaml",
+        },
+        "realRate_tight": { # with tight Trk Iso + b veto + all correction
+            "2016APV": "../config/realRate_tight_2016APV.yaml",
+            "2016": "../config/realRate_tight_2016.yaml",
+            "2017": "../config/realRate_tight_2017.yaml",
+            "2018": "../config/realRate_tight_2018.yaml",
+        },
     }
     
-    # for config_name, (doPU, doL1, doRocco, doIDSF, doIso, doTrig) in configurations.items():
-    for config_name, (doPU, doL1, doSmearing, doRecoSF, doIDSF, doIso, doTrig) in configurations.items():
+    for config_name, era_configs in configurations.items():
         config_output_directory = os.path.join(args.base_output_directory, config_name)
         os.makedirs(config_output_directory, exist_ok=True)
         
         for era in eras:
+            if era not in era_configs:
+                print(f"No config path for era {era}. Skipping.")
+                continue
+            config_path = era_configs[era]
             era_output_directory = os.path.join(config_output_directory, era)
             os.makedirs(era_output_directory, exist_ok=True)
             
             # Construct list file path for this era.
-            list_file = os.path.join("/u/user/swkim/CMS/chargedDY_NanoAOD/highPt/chargedDY/fileList", f"list_{era}.txt")
+            list_file = os.path.join("/u/user/swkim/CMS/chargedDY_NanoAOD/highPt/test_codeUpdate_20260101/chargedDY/fileList", f"list_{era}.txt")
             if not os.path.exists(list_file):
                 print(f"List file {list_file} does not exist. Skipping era {era}.")
                 continue
@@ -172,5 +265,4 @@ if __name__ == "__main__":
             for process in processes:
                 # Auto-detect isMC flag if desired.
                 isMC = 0 if "SingleMuon" in process else 1
-                # generate_python_scripts(process, era_output_directory, config_name, isMC, era, doPU, doL1, doRocco, doIDSF, doIso, doTrig)
-                generate_python_scripts(process, era_output_directory, config_name, isMC, era, doPU, doL1, doSmearing, doRecoSF, doIDSF, doIso, doTrig)
+                generate_python_scripts(process, era_output_directory, config_name, isMC, era, config_path)

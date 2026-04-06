@@ -1,0 +1,74 @@
+## chargedDY condor YAML configuration (2016APV)
+##
+## Run directory assumption:
+## - The executable is typically run from `chargedDY/install/`
+## - Paths below are therefore written relative to `chargedDY/install/`.
+##
+run:
+  era: "2016APV"
+  test_run: false
+
+switches:
+  do_pu: true
+  do_l1prefire: false
+  do_muon_mc_smearing: false
+  do_reco_sf: false
+  do_id_sf: false
+  do_iso_sf: false
+  do_trig_sf: false
+  do_rocco: false
+
+object_selection:
+  muon:
+    tight:
+      vec: "smeared"
+      pt_min: 53.0
+      abs_eta_max: 2.4
+      id: "glbHighPt"
+      iso_var: "tkRelIso"
+      iso_max: 0.1
+      require_highPurity: true
+    loose:
+      vec: "smeared"
+      pt_min: 10.0
+      abs_eta_max: 2.4
+      id: "loose"
+      require_highPurity: false
+      iso_var: "none"
+      iso_max: 999.0
+      
+  electron:
+    loose:
+      pt_min: 10.0
+      abs_eta_max: 2.5
+      ecal_gap_veto: true
+      id: "loose"
+
+  jet:
+    btag_cut:
+      "2016APV": 0.2489
+      "2016": 0.2598
+      "2017": 0.3040
+      "2018": 0.2783
+
+event_selection:
+  met_pt_min: 0.0
+  w_mt_min: 200.0
+  b_veto:
+    enabled: false
+    version: 2
+
+inputs:
+  rocco_file: "../RoccoR/RoccoR2016aUL.txt"
+  kfactor_file: "../kFactor/evj_pTV_K_NNLO.root"
+  pileup_data_file: "../pileup/PileupHistogram-goldenJSON-13tev-2016-69200ub-99bins.root"
+  pileup_mc_file: "../pileup/pileup_2016_UL_MC_99bins.root"
+
+corrections:
+  muon_sf:
+    by_era:
+      "2016APV":
+        reco: { file: "../muonSF/ScaleFactors_Muon_highPt_RECO_2016_preVFP_schemaV2.json", table: "NUM_GlobalMuons_DEN_TrackerMuonProbes" }
+        id:   { file: "../muonSF/ScaleFactors_Muon_highPt_IDISO_2016_preVFP_schemaV2.json", table: "NUM_HighPtID_DEN_GlobalMuonProbes" }
+        iso:  { file: "../muonSF/ScaleFactors_Muon_highPt_IDISO_2016_preVFP_schemaV2.json", table: "NUM_probe_LooseRelTkIso_DEN_HighPtProbes" }
+        trig: { file: "../muonSF/ScaleFactors_Muon_highPt_HLT_2016_preVFP_schemaV2.json", table: "NUM_HLT_DEN_HighPtLooseRelIsoProbes" }

@@ -1,0 +1,103 @@
+## chargedDY YAML configuration template
+##
+## Run directory assumption:
+## - The executable is typically run from `chargedDY/install/`
+## - Paths below are therefore written relative to `chargedDY/install/` by default.
+##
+run:
+  era: "2018"          # one of: 2016APV, 2016, 2017, 2018
+  test_run: false
+
+switches:
+  do_pu: true
+  do_l1prefire: true
+  do_muon_mc_smearing: true
+  do_reco_sf: true
+  do_id_sf: true
+  do_iso_sf: true
+  do_trig_sf: true
+  do_rocco: false
+
+object_selection:
+  muon:
+    # vec: which 4-vector to use for object selection
+    # - "smeared": MuonSmearedVec
+    # - "org":     MuonOrgVec
+    # - "rocco":   MuonRoccoVec
+    tight:
+      vec: "smeared"
+      pt_min: 53.0
+      abs_eta_max: 2.4
+      id: "glbHighPt"          # or "tight" for bTightId-based selection
+      iso_var: "tkRelIso"      # or "pfAbsIso03_all", "pfRelIso03_all", ...
+      iso_max: 0.1
+      require_highPurity: true
+    loose:
+      vec: "smeared"
+      pt_min: 10.0
+      abs_eta_max: 2.4
+      id: "loose"
+      require_highPurity: false
+      iso_var: "none"
+      iso_max: 999.0
+
+  electron:
+    # Loose electron selection only
+    # - eta is computed using supercluster eta: ele.Eta() + deltaEtaSC
+    loose:
+      pt_min: 10.0
+      abs_eta_max: 2.5
+      ecal_gap_veto: true      # remove 1.444 < |etaSC| < 1.566
+      id: "loose"              # one of: "loose", "medium", "tight", "none"
+
+  jet:
+    # Jet b-tagging (DeepJet / btagDeepFlavB) working point cut
+    btag_cut:
+      "2016APV": 0.2489
+      "2016": 0.2598
+      "2017": 0.3040
+      "2018": 0.2783
+
+event_selection:
+  # All values are used in DYanalyzer::Analyze()
+  met_pt_min: 0.0
+  pTOverMET_min: -99999.0
+  pTOverMET_max: 99999.0
+  w_mt_min: 200.0
+  b_veto:
+    enabled: false
+    # 1: veto only if leading jet is b-jet
+    # 2: veto if any b-jet exists
+    version: 2
+
+inputs:
+  # Optional. If omitted, Main.cc falls back to the current era-based defaults.
+  rocco_file: "../RoccoR/RoccoR2018UL.txt"
+  kfactor_file: "../kFactor/evj_pTV_K_NNLO.root"
+  pileup_data_file: "../pileup/PileupHistogram-goldenJSON-13tev-2018-69200ub-99bins.root"
+  pileup_mc_file: "../pileup/pileup_2018_UL_MC_99bins.root"
+
+corrections:
+  muon_sf:
+    by_era:
+      "2016APV":
+        reco: { file: "../muonSF/ScaleFactors_Muon_highPt_RECO_2016_preVFP_schemaV2.json", table: "NUM_GlobalMuons_DEN_TrackerMuonProbes" }
+        id:   { file: "../muonSF/ScaleFactors_Muon_highPt_IDISO_2016_preVFP_schemaV2.json", table: "NUM_HighPtID_DEN_GlobalMuonProbes" }
+        iso:  { file: "../muonSF/ScaleFactors_Muon_highPt_IDISO_2016_preVFP_schemaV2.json", table: "NUM_probe_LooseRelTkIso_DEN_HighPtProbes" }
+        trig: { file: "../muonSF/ScaleFactors_Muon_highPt_HLT_2016_preVFP_schemaV2.json", table: "NUM_HLT_DEN_HighPtLooseRelIsoProbes" }
+      "2016":
+        reco: { file: "../muonSF/ScaleFactors_Muon_highPt_RECO_2016_schemaV2.json", table: "NUM_GlobalMuons_DEN_TrackerMuonProbes" }
+        id:   { file: "../muonSF/ScaleFactors_Muon_highPt_IDISO_2016_schemaV2.json", table: "NUM_HighPtID_DEN_GlobalMuonProbes" }
+        iso:  { file: "../muonSF/ScaleFactors_Muon_highPt_IDISO_2016_schemaV2.json", table: "NUM_probe_LooseRelTkIso_DEN_HighPtProbes" }
+        trig: { file: "../muonSF/ScaleFactors_Muon_highPt_HLT_2016_schemaV2.json", table: "NUM_HLT_DEN_HighPtLooseRelIsoProbes" }
+      "2017":
+        reco: { file: "../muonSF/ScaleFactors_Muon_highPt_RECO_2017_schemaV2.json", table: "NUM_GlobalMuons_DEN_TrackerMuonProbes" }
+        id:   { file: "../muonSF/ScaleFactors_Muon_highPt_IDISO_2017_schemaV2.json", table: "NUM_HighPtID_DEN_GlobalMuonProbes" }
+        iso:  { file: "../muonSF/ScaleFactors_Muon_highPt_IDISO_2017_schemaV2.json", table: "NUM_probe_LooseRelTkIso_DEN_HighPtProbes" }
+        trig: { file: "../muonSF/ScaleFactors_Muon_highPt_HLT_2017_schemaV2.json", table: "NUM_HLT_DEN_HighPtLooseRelIsoProbes" }
+      "2018":
+        reco: { file: "../muonSF/ScaleFactors_Muon_highPt_RECO_2018_schemaV2.json", table: "NUM_GlobalMuons_DEN_TrackerMuonProbes" }
+        id:   { file: "../muonSF/ScaleFactors_Muon_highPt_IDISO_2018_schemaV2.json", table: "NUM_HighPtID_DEN_GlobalMuonProbes" }
+        iso:  { file: "../muonSF/ScaleFactors_Muon_highPt_IDISO_2018_schemaV2.json", table: "NUM_probe_LooseRelTkIso_DEN_HighPtProbes" }
+        trig: { file: "../muonSF/ScaleFactors_Muon_highPt_HLT_2018_schemaV2.json", table: "NUM_HLT_DEN_HighPtLooseRelIsoProbes" }
+

@@ -6,6 +6,7 @@ This repository contains a C++/ROOT analysis package for **charged DY / high-pT*
 - `chargedDY/src/`: implementations (`*.cc`) + the executable entrypoint (`Main.cc`)
 
 The build is CMake-based and expects CERN LCG ROOT + `correctionlib`.
+It also supports YAML-based runtime configuration via `yaml-cpp` (available in LCG_107).
 
 ---
 
@@ -19,12 +20,14 @@ The build is CMake-based and expects CERN LCG ROOT + `correctionlib`.
     - `PU.h`: pileup weights
     - `EfficiencySF.h`: (ROOT-histogram-based) efficiency SF helper (some parts are being migrated to `correctionlib`)
     - `RoccoR.h`: Rochester correction implementation
+    - `Config.h`: YAML configuration loader + resolved era inputs (used by `Main.cc`, `DYanalyzer`, and object helpers)
   - `src/`: implementations; **`Main.cc` is the only TU that builds the executable**
   - `CMakeLists.txt`: builds one static library per `src/*.cc` except `Main.cc`, then links `DYanalysis`
   - `setEnv.sh`: sources LCG view (ALMA9) and sets `LD_LIBRARY_PATH` for `install/lib`
   - `buildNinstall.sh`: (re)configures `build/` and installs into `chargedDY/install/`
   - `fileList/`: text lists of NanoAOD ROOT files (one file path per line)
   - `muonSF/`, `pileup/`, `kFactor/`, `RoccoR/`: external inputs (JSON/ROOT/txt)
+  - `config/`: YAML configs (recommended runtime configuration)
   - `condor/`: batch submission scripts (not documented here; local-dev focused guide)
 
 **Generated / build outputs** (don’t hand-edit):
@@ -52,6 +55,14 @@ The repo expects LCG on CVMFS (ALMA9 path is currently enabled):
 
 - `chargedDY/setEnv.sh` sources: `LCG_107/x86_64-el9-gcc14-opt`
 
+### Configuration (recommended)
+
+The recommended way to configure and run is via a YAML config file parsed with `yaml-cpp`.
+
+- Config files live in: `chargedDY/config/`
+  - Example: `chargedDY/config/run_test_2018.yaml`
+  - Template: `chargedDY/config/template.yaml`
+
 ### Build & install
 
 From `chargedDY/`:
@@ -74,13 +85,122 @@ You may write outputs anywhere, but keep input relative paths working from `char
 
 ### Run (single job)
 
-The executable is invoked with **12 arguments** after argv[0], in the order defined in `chargedDY/src/Main.cc`:
+#### Run mode A: YAML config (recommended)
+
+From `chargedDY/install/`:
+
+- `./DYanalysis <config.yaml> <fileList> <processName> <isMC> <output.root>`
+
+Example:
+
+- `./DYanalysis ../config/run_test_2018.yaml ../fileList/2018/WJetsToLNu/WJetsToLNu_0.txt WJetsToLNu 1 ../test/Test.root`
+
+This mode currently configures:
+- **Muon object selection** (tight/loose): thresholds + which 4-vector to use (`smeared/org/rocco`)
+- **Electron object selection** (loose): thresholds + supercluster \(|\eta|\) + ECAL gap veto + cut-based ID
+- **Jet b-tagging**: DeepJet (`Jet_btagDeepFlavB`) working point cut selected by era
+- **Correction switches**: PU / L1 prefiring / muon MC smearing / muon SF toggles
+- **Muon SF inputs** (correctionlib JSON + table names), optionally per era
+- **Rochester file** and **k-factor ROOT file**
+- **Event selection** (inside `DYanalyzer::Analyze()`): MET cut / W transverse mass cut / b-veto (enable + logic version)
+
+For debugging, the code prints:
+- A YAML config summary at startup (see `Config::Print()` in `chargedDY/src/Config.cc`)
+- The **effective muon object selection config** inside the event loop (first event only; see `Muons::Init()` in `chargedDY/src/Muon.cc`)
+
+#### Run mode B: legacy argv (still supported)
+
+The executable can still be invoked with **12 arguments** after argv[0], in the order defined in `chargedDY/src/Main.cc`:
 
 - `./DYanalysis <fileList> <era> <processName> <isMC> <doPU> <doL1PreFiring> <doMuonMCSmearing> <doRecoSF> <doIDSF> <doIsoSF> <doTrigSF> <output.root>`
 
 See `chargedDY/run_test.sh` for a concrete example invocation.
 
 ---
+
+## Current configuration design (important)
+
+### One-time YAML load (no per-event file I/O)
+
+- `Config::Init()` reads the YAML file **once** and stores the parsed `YAML::Node` tree internally.
+- During the event loop, object selection reads `YAML::Node` **in memory** (cheap), not file reads.
+
+### Ownership + flow
+
+- **`Main.cc`** constructs a single `Config`, calls `Init()`, prints a summary, and passes it to the analyzer.
+- **`DYanalyzer`** receives `const Config*` in its constructor in YAML mode, caches all required era-wide values (era, switches, SF files/tables, Rocco, kfactor, and event-selection thresholds), and passes the same pointer to per-event object helpers.
+- **Object helpers (example: `Muons`)**:
+  - receive `const Config*`
+  - on the first `Init()` call only: read the relevant YAML nodes from `config->Root()`, validate required keys once, and print the effective config once
+  - per event: run selection using the cached `YAML::Node` values
+
+### Key rule: keep YAML access conventional
+
+- Avoid dot-path string lookup utilities for YAML.
+- Prefer direct access patterns like:
+  - `const YAML::Node tight = config->Root()["object_selection"]["muon"]["tight"];`
+  - `tight["pt_min"].as<double>()`
+
+---
+
+## How to add a new configurable class / feature (the “soul”)
+
+This repo is evolving toward: **YAML config → analyzer owns config pointer → object helpers pull their own config in `Init()`**.
+
+### When creating a new object helper class
+
+- **Header (`include/NewObj.h`)**
+  - follow the existing pattern: `NewObjHolder` + `NewObjs`
+  - `NewObjs` should accept `Data*` and optionally `const Config*`:
+    - `NewObjs(Data* data, const Config* cfg = nullptr)`
+- **Source (`src/NewObj.cc`)**
+  - `Reset()` clears per-event vectors and flags (**no config work** here)
+  - `Init()`:
+    - on the first call only, load config nodes from `cfg->Root()`, validate required keys, and print the effective config once
+    - every event, build holders from `Data` branches
+  - `DoObjSel()` uses the cached config and applies it per object
+
+### When adding a new YAML key
+
+- Add the key under a clear block:
+  - `object_selection/<object>/<working_point>/...`
+  - `event_selection/...`
+  - `switches/...`
+  - `inputs/...`
+  - `corrections/...`
+- Only the component that needs the key should read it.
+- If the key is **required in YAML mode**, validate it once in that component’s `Init()` and fail fast with a clear `std::runtime_error`.
+
+### Default behavior rules
+
+- **YAML mode (`argc==6`)**: required keys should be explicitly present in YAML (fail fast if missing).
+- **Legacy argv mode (`argc==13`)**: object helpers should construct explicit in-memory defaults matching existing behavior.
+
+---
+
+## Current YAML keys added recently (high-signal)
+
+### Electron selection
+
+- `object_selection.electron.loose`:
+  - `pt_min` (double)
+  - `abs_eta_max` (double) computed with supercluster eta: `ele.Eta() + deltaEtaSC`
+  - `ecal_gap_veto` (bool) to remove \(1.444 < |\eta_{SC}| < 1.566\)
+  - `id` (string): `none|loose|medium|tight` (NanoAOD `Electron_cutBased`)
+
+### Jet b-tagging (DeepJet)
+
+- `object_selection.jet.btag_cut.<era>`:
+  - Map key by era string (`2016APV/2016/2017/2018`)
+  - Selected at runtime using `Config::Era()`
+
+### Event selection (in `DYanalyzer::Analyze()`)
+
+- `event_selection`:
+  - `met_pt_min` (double): PUPPI MET \(p_T\) minimum
+  - `w_mt_min` (double): W transverse mass minimum
+  - `b_veto.enabled` (bool): apply b-veto or not
+  - `b_veto.version` (int): `1` (veto if leading jet is b-jet) or `2` (veto if any b-jet exists)
 
 ## How the core code works (so you change it safely)
 

@@ -17,7 +17,8 @@ void Data::Init() {
     }
 
     // For 2016B_APV_ver2, 3 files missing HLT_TkMu50, use Mu50 instead
-    if (sInputFileList.find("SingleMuon_Run2016B_APV_ver2_7.txt") != std::string::npos) {
+    // 2016B ver2 tree_52, tree_5, tree_64 missing HLT_TkMu50
+    if (sInputFileList.find("SingleMuon_Run2016B_APV_ver2_4.txt") != std::string::npos) {
         bNoTkMu50 = true;
     }
 
@@ -136,6 +137,8 @@ void Data::LoadBranches() {
     Muon_pfRelIso03_chg = new TTreeReaderArray<Float_t>(*fReader, "Muon_pfRelIso03_chg");
     Muon_pfRelIso04_all = new TTreeReaderArray<Float_t>(*fReader, "Muon_pfRelIso04_all");
     Muon_tunepRelPt = new TTreeReaderArray<Float_t>(*fReader, "Muon_tunepRelPt");
+    Muon_ip3d = new TTreeReaderArray<Float_t>(*fReader, "Muon_ip3d"); // 3D impact parameter wrt first PV, in cm
+    Muon_sip3d = new TTreeReaderArray<Float_t>(*fReader, "Muon_sip3d"); // 3D impact parameter significance wrt first PV
 
     // Electron
     nElectron = new TTreeReaderValue<UInt_t>(*fReader, "nElectron");
@@ -150,6 +153,7 @@ void Data::LoadBranches() {
     MET_phi = new TTreeReaderValue<Float_t>(*fReader, "MET_phi");
     MET_pt = new TTreeReaderValue<Float_t>(*fReader, "MET_pt");
     MET_sumEt = new TTreeReaderValue<Float_t>(*fReader, "MET_sumEt");
+    MET_significance = new TTreeReaderValue<Float_t>(*fReader, "MET_significance");
 
     // PUPPI MET
     PuppiMET_phi = new TTreeReaderValue<Float_t>(*fReader, "PuppiMET_phi");
@@ -169,6 +173,8 @@ void Data::LoadBranches() {
     Jet_phi = new TTreeReaderArray<Float_t>(*fReader, "Jet_phi");
     Jet_mass = new TTreeReaderArray<Float_t>(*fReader, "Jet_mass");
     Jet_btagDeepFlavB = new TTreeReaderArray<Float_t>(*fReader, "Jet_btagDeepFlavB");
+    Jet_puId = new TTreeReaderArray<Int_t>(*fReader, "Jet_puId");
+    Jet_jetId = new TTreeReaderArray<Int_t>(*fReader, "Jet_jetId");
 
     // NPV
     NPV = new TTreeReaderValue<Int_t>(*fReader, "PV_npvs");
@@ -190,10 +196,28 @@ void Data::LoadBranches() {
         GenMET_phi               = new TTreeReaderArray<Float_t>(*fReader, "GenMET_phi");
         GenMET_pt                = new TTreeReaderArray<Float_t>(*fReader, "GenMET_pt");
         Muon_genPartFlav         = new TTreeReaderArray<UChar_t>(*fReader, "Muon_genPartFlav");
+        Muon_genPartIdx          = new TTreeReaderArray<Int_t>(*fReader, "Muon_genPartIdx");
+        Jet_genJetIdx            = new TTreeReaderArray<Int_t>(*fReader, "Jet_genJetIdx");
+        Jet_hadronFlavour        = new TTreeReaderArray<Int_t>(*fReader, "Jet_hadronFlavour");
+        Jet_partonFlavour        = new TTreeReaderArray<Int_t>(*fReader, "Jet_partonFlavour");
     }
     // LHE_HT will be loaded only for inclusive W and boosted W
     if (bIsMC && (sProcessName.find("WJetsToLNu") != std::string::npos) ) {
         LHE_HT = new TTreeReaderValue<Float_t>(*fReader, "LHE_HT");
+        nLHEPart = new TTreeReaderValue<UInt_t>(*fReader, "nLHEPart");
+        LHEPart_eta = new TTreeReaderArray<Float_t>(*fReader, "LHEPart_eta");
+        LHEPart_mass = new TTreeReaderArray<Float_t>(*fReader, "LHEPart_mass");
+        LHEPart_pdgId = new TTreeReaderArray<Int_t>(*fReader, "LHEPart_pdgId");
+        LHEPart_phi = new TTreeReaderArray<Float_t>(*fReader, "LHEPart_phi");
+        LHEPart_pt = new TTreeReaderArray<Float_t>(*fReader, "LHEPart_pt");
+    }
+    if (bIsMC && (sProcessName.find("DYJetsToMuMu") != std::string::npos) ) {
+        nLHEPart = new TTreeReaderValue<UInt_t>(*fReader, "nLHEPart");
+        LHEPart_eta = new TTreeReaderArray<Float_t>(*fReader, "LHEPart_eta");
+        LHEPart_mass = new TTreeReaderArray<Float_t>(*fReader, "LHEPart_mass");
+        LHEPart_pdgId = new TTreeReaderArray<Int_t>(*fReader, "LHEPart_pdgId");
+        LHEPart_phi = new TTreeReaderArray<Float_t>(*fReader, "LHEPart_phi");
+        LHEPart_pt = new TTreeReaderArray<Float_t>(*fReader, "LHEPart_pt");
     }
 }
 
@@ -208,6 +232,12 @@ void Data::Clear() {
     delete Pileup_nTrueInt;
     delete NPV;
     delete LHE_HT;
+    delete nLHEPart;
+    delete LHEPart_eta;
+    delete LHEPart_mass;
+    delete LHEPart_pdgId;
+    delete LHEPart_phi;
+    delete LHEPart_pt;
     delete nGenPart;
     delete GenPart_eta;
     delete GenPart_phi;
@@ -257,7 +287,23 @@ void Data::Clear() {
     delete Muon_isTracker;
     delete Muon_isPFcand;
     delete Muon_pfRelIso04_all;
+    delete Muon_tunepRelPt;
     delete Muon_genPartFlav;
+    delete Muon_genPartIdx;
+    delete Muon_ip3d;
+    delete Muon_sip3d;
+    delete nElectron;
+    delete Electron_pt;
+    delete Electron_eta;
+    delete Electron_phi;
+    delete Electron_mass;
+    delete Electron_charge;
+    delete Electron_cutBased;
+    delete Electron_deltaEtaSC;
+    delete MET_phi;
+    delete MET_pt;
+    delete MET_sumEt;
+    delete MET_significance;
     delete PuppiMET_phi;
     delete PuppiMET_pt;
     delete PuppiMET_sumEt;
@@ -271,6 +317,11 @@ void Data::Clear() {
     delete Jet_phi;
     delete Jet_mass;
     delete Jet_btagDeepFlavB;
+    delete Jet_puId;
+    delete Jet_jetId;
+    delete Jet_genJetIdx;
+    delete Jet_hadronFlavour;
+    delete Jet_partonFlavour;
 }
 
 Data::~Data() {

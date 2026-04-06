@@ -4,26 +4,58 @@
 ///////////////// ElectronHolder functions //////////////////
 //////////////////////////////////////////////////////////////
 
-Bool_t ElectronHolder::DoLooseObjSel() {
-    // TODO: Need to update the cut values flexibly
-    // Loose obj sel components : 
-    // 1. electron pT
-    // 2. electron eta
-    // 3. electron ID
-    // Ele : 0 ~ 1.444, 1.566 ~ 2.5
-    // Loose pT : over 10 GeV
-    // Loose ID : 2, 3, 4
-    double pT = ElectronOrgVec.Pt();
-    double absEta = std::abs(ElectronOrgVec.Eta() + fElectronDeltaEtaSC);
-    if (    (pT > 10.0)
-        &&  (absEta < 2.5)
-        &&  (absEta < 1.444 || absEta > 1.566)
-        &&  (bLooseId) ) {
-        return true;
+namespace {
+void RequireKey(const YAML::Node& node, const std::string& key, const std::string& context) {
+    if (!node || !node[key]) {
+        throw std::runtime_error("[Runtime Error] " + context + " - missing required key '" + key + "'");
     }
-    else {
-        return false;
+}
+} // namespace
+
+Bool_t ElectronHolder::DoLooseObjSel(const YAML::Node& selNode) {
+    // Loose electron object selection (configurable via YAML)
+    // Required YAML keys:
+    // - pt_min (double)
+    // - abs_eta_max (double)
+    // - ecal_gap_veto (bool): remove 1.444 < |etaSC| < 1.566 if true
+    // - id (string): "loose", "medium", "tight", or "none"
+
+    RequireKey(selNode, "pt_min", "ElectronHolder::DoLooseObjSel() loose selection");
+    RequireKey(selNode, "abs_eta_max", "ElectronHolder::DoLooseObjSel() loose selection");
+    RequireKey(selNode, "ecal_gap_veto", "ElectronHolder::DoLooseObjSel() loose selection");
+    RequireKey(selNode, "id", "ElectronHolder::DoLooseObjSel() loose selection");
+
+    const double ptMin = selNode["pt_min"].as<double>();
+    const double absEtaMax = selNode["abs_eta_max"].as<double>();
+    const bool ecalGapVeto = selNode["ecal_gap_veto"].as<bool>();
+    const std::string id = selNode["id"].as<std::string>();
+
+    const double pT = ElectronOrgVec.Pt();
+    // deltaEtaSC + ele.Eta() == eta of the SC
+    const double absEtaSC = std::abs(ElectronOrgVec.Eta() + fElectronDeltaEtaSC);
+
+    bool pass = true;
+    pass &= (pT > ptMin);
+    pass &= (absEtaSC < absEtaMax);
+    if (ecalGapVeto) {
+        pass &= (absEtaSC < 1.444 || absEtaSC > 1.566);
     }
+
+    // ID requirement
+    if (id == "none") {
+        // no-op
+    } else if (id == "loose") {
+        pass &= bLooseId;
+    } else if (id == "medium") {
+        pass &= bMediumId;
+    } else if (id == "tight") {
+        pass &= bTightId;
+    } else {
+        // Unknown string: fail closed
+        pass = false;
+    }
+
+    return pass ? true : false;
 }
 
 //////////////////////////////////////////////////////////////
@@ -34,6 +66,36 @@ void Electrons::Init() {
     if (bIsInit) {
         std::cerr << "[Warning] Electrons::Init() - Electrons are already initialized" << std::endl;
         return;
+    }
+
+    // Initialize (and print) the effective electron selection config once.
+    if (!bDidConfigInit) {
+        if (cCfg) {
+            const YAML::Node& root = cCfg->Root();
+            nLooseSel = root["object_selection"]["electron"]["loose"];
+            RequireKey(nLooseSel, "pt_min", "Electrons::Init() loose selection");
+            RequireKey(nLooseSel, "abs_eta_max", "Electrons::Init() loose selection");
+            RequireKey(nLooseSel, "ecal_gap_veto", "Electrons::Init() loose selection");
+            RequireKey(nLooseSel, "id", "Electrons::Init() loose selection");
+        } else {
+            // Legacy argv mode defaults (match previous hard-coded behavior)
+            nLooseSel = YAML::Node();
+            nLooseSel["pt_min"] = 10.0;
+            nLooseSel["abs_eta_max"] = 2.5;
+            nLooseSel["ecal_gap_veto"] = true;
+            nLooseSel["id"] = "loose";
+        }
+        bDidConfigInit = true;
+
+        std::cout << "-----------------------------------------------------------" << std::endl;
+        std::cout << "[Info] Electrons::Init() - Electron object selection config (effective)" << std::endl;
+        std::cout << "[Info] Electrons::Init() - loose:"
+                  << " pt_min=" << nLooseSel["pt_min"].as<double>()
+                  << " abs_eta_max=" << nLooseSel["abs_eta_max"].as<double>()
+                  << " ecal_gap_veto=" << nLooseSel["ecal_gap_veto"].as<bool>()
+                  << " id=" << nLooseSel["id"].as<std::string>()
+                  << std::endl;
+        std::cout << "-----------------------------------------------------------" << std::endl;
     }
 
     vElectronVec.clear();
@@ -72,7 +134,7 @@ void Electrons::DoObjSel() {
             std::cerr << "[ERROR] Electrons::DoObjSel() - Cut based ID is not set for electron " << electron.GetIndex() << std::endl;
             continue;
         }
-        if (electron.DoLooseObjSel()) {
+        if (electron.DoLooseObjSel(nLooseSel)) {
             electron.SetObjSel(true);
         }
         else {

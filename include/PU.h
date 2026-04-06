@@ -4,6 +4,8 @@
 #include "TFile.h"
 #include "TH1.h"
 
+class Config;
+
 #include <string>
 #include <vector>
 #include <iostream>
@@ -18,11 +20,12 @@ class PU {
         TH1D* hPUWeights = nullptr;
 
         std::string sEra;
+        const Config* cCfg = nullptr;
 
         Bool_t bIsInit = false;
 
     public :
-        PU(const std::string& era): sEra(era)
+        PU(const std::string& era, const Config* cfg = nullptr): sEra(era), cCfg(cfg)
         {};
         virtual ~PU();
 

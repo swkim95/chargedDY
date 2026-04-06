@@ -254,6 +254,26 @@ std::vector<GenPtcHolder> GenPtcs::GetGenMuons() {
     return vGenMuons;
 }
 
+std::vector<GenPtcHolder> GenPtcs::GetGenFinalStateMuons() {
+    std::vector<GenPtcHolder> vGenFinalStateMuons;
+    for (auto& genPtc : vGenPtcVec) {
+        if (std::abs(genPtc.GetGenPtcPDGID()) == 13 && genPtc.GetGenPtcStatus() == 1) {
+            vGenFinalStateMuons.push_back(genPtc);
+        }
+    }
+    return vGenFinalStateMuons;
+}
+
+std::vector<GenPtcHolder> GenPtcs::GetGenHardProcessMuons() {
+    std::vector<GenPtcHolder> vGenHardProcessMuons;
+    for (auto& genPtc : vGenPtcVec) {
+        if (std::abs(genPtc.GetGenPtcPDGID()) == 13 && genPtc.IsPrompt() && genPtc.IsFromHardProcess() && genPtc.IsHardProcess()) {
+            vGenHardProcessMuons.push_back(genPtc);
+        }
+    }
+    return vGenHardProcessMuons;
+}
+
 std::vector<GenPtcHolder> GenPtcs::GetGenElectrons() {
     std::vector<GenPtcHolder> vGenElectrons;
     for (auto& genPtc : vGenPtcVec) {
@@ -282,6 +302,18 @@ std::vector<GenPtcHolder> GenPtcs::GetGenNeutrinos() {
         }
     }
     return vGenNeutrinos;
+}
+
+std::vector<GenPtcHolder> GenPtcs::GetGenFinalStateNeutrinos() {
+    std::vector<GenPtcHolder> vGenFinalStateNeutrinos;
+    for (auto& genPtc : vGenPtcVec) {
+        if (std::abs(genPtc.GetGenPtcPDGID()) == 12 || std::abs(genPtc.GetGenPtcPDGID()) == 14 || std::abs(genPtc.GetGenPtcPDGID()) == 16) {
+            if (genPtc.GetGenPtcStatus() == 1) {
+                vGenFinalStateNeutrinos.push_back(genPtc);
+            }
+        }
+    }
+    return vGenFinalStateNeutrinos;
 }
 
 void GenPtcs::PrintGenPtcChain() {

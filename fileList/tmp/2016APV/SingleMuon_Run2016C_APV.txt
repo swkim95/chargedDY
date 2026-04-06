@@ -1,3 +1,2 @@
 /u/user/swkim/CMS/chargedDY_NanoAOD/highPt/chargedDY/fileList/2016APV/SingleMuon_Run2016C_APV/SingleMuon_Run2016C_APV_0.txt
 /u/user/swkim/CMS/chargedDY_NanoAOD/highPt/chargedDY/fileList/2016APV/SingleMuon_Run2016C_APV/SingleMuon_Run2016C_APV_1.txt
-/u/user/swkim/CMS/chargedDY_NanoAOD/highPt/chargedDY/fileList/2016APV/SingleMuon_Run2016C_APV/SingleMuon_Run2016C_APV_2.txt

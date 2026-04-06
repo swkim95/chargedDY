@@ -1,4 +1,5 @@
 #include "PU.h"
+#include "Config.h"
 
 PU::~PU() {
     Clear();
@@ -19,12 +20,25 @@ void PU::Init() {
         return;
     };
 
-    // 2016APV and 2016 use same PU scenario
+    // 2016APV and 2016 use same PU scenario for defaults
     if (sEra.find("2016") != std::string::npos)
         sEra = "2016";
 
-    fDataPUFile = TFile::Open( ("../pileup/PileupHistogram-goldenJSON-13tev-" + sEra + "-69200ub-99bins.root").c_str() );
-    fMCPUFile = TFile::Open( ("../pileup/pileup_" + sEra + "_UL_MC_99bins.root").c_str() );
+    std::string dataPUFile;
+    std::string mcPUFile;
+    if (cCfg) {
+        dataPUFile = cCfg->PileupDataFile();
+        mcPUFile = cCfg->PileupMCFile();
+    }
+    if (dataPUFile.empty()) {
+        dataPUFile = "../pileup/PileupHistogram-goldenJSON-13tev-" + sEra + "-69200ub-99bins.root";
+    }
+    if (mcPUFile.empty()) {
+        mcPUFile = "../pileup/pileup_" + sEra + "_UL_MC_99bins.root";
+    }
+
+    fDataPUFile = TFile::Open(dataPUFile.c_str());
+    fMCPUFile = TFile::Open(mcPUFile.c_str());
 
     hDataPUHist = (TH1D*)fDataPUFile->Get("pileup");
     hMCPUHist = (TH1D*)fMCPUFile->Get("pileup");

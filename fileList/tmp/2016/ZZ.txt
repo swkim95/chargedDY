@@ -1,2 +1,1 @@
 /u/user/swkim/CMS/chargedDY_NanoAOD/highPt/chargedDY/fileList/2016/ZZ/ZZ_0.txt
-/u/user/swkim/CMS/chargedDY_NanoAOD/highPt/chargedDY/fileList/2016/ZZ/ZZ_1.txt

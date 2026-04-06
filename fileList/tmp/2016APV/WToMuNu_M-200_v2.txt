@@ -1,3 +1,2 @@
 /u/user/swkim/CMS/chargedDY_NanoAOD/highPt/chargedDY/fileList/2016APV/WToMuNu_M-200_v2/WToMuNu_M-200_v2_0.txt
 /u/user/swkim/CMS/chargedDY_NanoAOD/highPt/chargedDY/fileList/2016APV/WToMuNu_M-200_v2/WToMuNu_M-200_v2_1.txt
-/u/user/swkim/CMS/chargedDY_NanoAOD/highPt/chargedDY/fileList/2016APV/WToMuNu_M-200_v2/WToMuNu_M-200_v2_2.txt

@@ -1,2 +1,2 @@
-/u/user/swkim/CMS/chargedDY_NanoAOD/highPt/chargedDY/fileList/2017/WZ/WZ_0.txt
-/u/user/swkim/CMS/chargedDY_NanoAOD/highPt/chargedDY/fileList/2017/WZ/WZ_1.txt
+/u/user/swkim/CMS/chargedDY_NanoAOD/highPt/test_codeUpdate_20260101/chargedDY/fileList/2017/WZ/WZ_0.txt
+/u/user/swkim/CMS/chargedDY_NanoAOD/highPt/test_codeUpdate_20260101/chargedDY/fileList/2017/WZ/WZ_1.txt

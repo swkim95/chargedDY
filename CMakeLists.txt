@@ -4,6 +4,7 @@ project(DYanalysis VERSION 1.0 LANGUAGES CXX)
 # Find ROOT and its necessary components.
 find_package(ROOT REQUIRED COMPONENTS Core Tree RIO Hist)
 find_package(correctionlib REQUIRED)
+find_package(yaml-cpp REQUIRED)
 
 
 # Include directories: ROOT's include paths and your project's headers.
@@ -36,6 +37,9 @@ foreach(src_file IN LISTS SRC_FILES)
         get_filename_component(lib_name ${src_file} NAME_WE)
         add_library(${lib_name} STATIC ${src_file})
         target_link_libraries(${lib_name} PUBLIC ${ROOT_LIBRARIES})
+        if(lib_name STREQUAL "Config")
+            target_link_libraries(${lib_name} PUBLIC yaml-cpp)
+        endif()
         # Append the library to the list to link it to the final executable.
         list(APPEND LIB_LIST ${lib_name})
     endif()
@@ -45,7 +49,7 @@ endforeach()
 add_executable(DYanalysis ${MAIN_SRC})
     
 # Link the executable with all libraries and ROOT.
-target_link_libraries(DYanalysis PRIVATE ${LIB_LIST} ${ROOT_LIBRARIES} correctionlib)
+target_link_libraries(DYanalysis PRIVATE ${LIB_LIST} ${ROOT_LIBRARIES} correctionlib yaml-cpp)
 
 # Set the C++ standard to C++20.
 set_target_properties(DYanalysis PROPERTIES

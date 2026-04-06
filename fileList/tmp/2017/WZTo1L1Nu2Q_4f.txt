@@ -1,3 +1,2 @@
 /u/user/swkim/CMS/chargedDY_NanoAOD/highPt/chargedDY/fileList/2017/WZTo1L1Nu2Q_4f/WZTo1L1Nu2Q_4f_0.txt
 /u/user/swkim/CMS/chargedDY_NanoAOD/highPt/chargedDY/fileList/2017/WZTo1L1Nu2Q_4f/WZTo1L1Nu2Q_4f_1.txt
-/u/user/swkim/CMS/chargedDY_NanoAOD/highPt/chargedDY/fileList/2017/WZTo1L1Nu2Q_4f/WZTo1L1Nu2Q_4f_2.txt

@@ -9,6 +9,7 @@ void MET::Init() {
     fMET_pt = **(cData->MET_pt);
     fMET_phi = **(cData->MET_phi);
     fMET_sumEt = **(cData->MET_sumEt);
+    fMET_significance = **(cData->MET_significance);
 
     fPuppiMET_pt = **(cData->PuppiMET_pt);
     fPuppiMET_phi = **(cData->PuppiMET_phi);
