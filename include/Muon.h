@@ -73,6 +73,11 @@ class MuonHolder {
         Bool_t bTightObjSel = false; // Obj sel components : how to configure them?
         Bool_t bLooseObjSel = false; // Obj sel components : how to configure them?
 
+        // Matrix method
+        Bool_t bIsLooseMuon_fakeRate = false;
+        Bool_t bIsLnTMuon_fakeRate = false;
+        Bool_t bIsTightMuon_fakeRate = false;
+
         // Gen part flavor
         UChar_t iGenPartFlav = 255; // 255 = null for UChar_t
         Int_t iGenPartIdx = -1;
@@ -137,6 +142,9 @@ class MuonHolder {
         }
         void SetObjSel(Bool_t tightObjSel, Bool_t looseObjSel) {
             bTightObjSel = tightObjSel; bLooseObjSel = looseObjSel;
+        }
+        void SetMuonFakeRate(Bool_t looseMuon_fakeRate, Bool_t lnTMuon_fakeRate, Bool_t tightMuon_fakeRate) {
+            bIsLooseMuon_fakeRate = looseMuon_fakeRate; bIsLnTMuon_fakeRate = lnTMuon_fakeRate; bIsTightMuon_fakeRate = tightMuon_fakeRate;
         }
         // FIXME: replace this later
         void SetGenPartFlav(UChar_t genPartFlav) { iGenPartFlav = genPartFlav; }
@@ -209,6 +217,10 @@ class MuonHolder {
         // Object selection
         Bool_t PassTightObjSel() { return bTightObjSel; }
         Bool_t PassLooseObjSel() { return bLooseObjSel; }
+        // Matrix method
+        Bool_t IsFakeRateLooseMuon() { return bIsLooseMuon_fakeRate; }
+        Bool_t IsFakeRateLnTMuon() { return bIsLnTMuon_fakeRate; }
+        Bool_t IsFakeRateTightMuon() { return bIsTightMuon_fakeRate; }
 };
 // TODO: For safety, add a function to sort the muons by pT -> also, need to check if the order changes after applying any corrections
 // Class of all muons in an event
@@ -243,6 +255,7 @@ class Muons {
         std::vector<MuonHolder>& GetMuons();
         std::vector<MuonHolder> GetTightMuons();
         std::vector<MuonHolder> GetLooseMuons();
+        std::vector<MuonHolder> GetFakeRateMuons();
 
         UInt_t GetNMuons() { return **(cData->nMuon); }
 };

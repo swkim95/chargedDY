@@ -41,34 +41,39 @@ Bool_t MuonHolder::DoTightObjSel(const YAML::Node& selNode) {
 
     TLorentzVector vec = *vecPtr;
 
-    bool pass = true;
-    pass &= (vec.Pt() > ptMin);
-    pass &= (std::abs(vec.Eta()) < absEtaMax);
+    bool pass_pT = false; 
+    bool pass_eta = false;
+    bool pass_id = false;
+    bool pass_iso = false;
+    bool pass_highPurity = false;
+
+    pass_pT = (vec.Pt() > ptMin);
+    pass_eta = (std::abs(vec.Eta()) < absEtaMax);
     // ID selection
     if (!id.empty()) {
         if (id == "none") {
             // no-op
         } else if (id == "loose") {
-            pass &= bLooseId;
+            pass_id = bLooseId;
         } else if (id == "medium") {
-            pass &= bMediumId;
+            pass_id = bMediumId;
         } else if (id == "tight") {
-            pass &= bTightId;
+            pass_id = bTightId;
         } else if (id == "trkHighPt") {
-            pass &= bTrkHighPtId;
+            pass_id = bTrkHighPtId;
         } else if (id == "glbHighPt") {
-            pass &= bGlbHighPtId;
+            pass_id = bGlbHighPtId;
         } else {
             // Unknown string: fail closed to avoid silently changing selection.
-            pass = false;
+            pass_id = false;
         }
     }
-    if (requireHighPurity) pass &= bIsHighPurity;
+    if (requireHighPurity) pass_highPurity = bIsHighPurity;
 
     // Isolation selection
     if (!isoVar.empty()) {
         if (isoVar == "none") {
-            // no-op
+            pass_iso = true;
         } else {
             double isoVal = 0.0;
             if (isoVar == "tkRelIso") isoVal = fTkRelIso;
@@ -79,16 +84,23 @@ Bool_t MuonHolder::DoTightObjSel(const YAML::Node& selNode) {
             else if (isoVar == "pfAbsIso03_chg") isoVal = fPFAbsIso03_chg;
             else if (isoVar == "pfAbsIso04_all") isoVal = fPFAbsIso04_all;
             else if (isoVar == "tkAbsIso") isoVal = fTkAbsIso;
-            else pass = false;
+            else pass_iso = false; // Unknown iso variable
 
-            if (isoMax < 900.0) {
-                if (invertIso) pass &= (isoVal > isoMax); // For background estimation using ABCD method
-                else pass &= (isoVal < isoMax); // For event selection
-            }
+            if (invertIso) pass_iso = (isoVal > isoMax); // For background estimation using ABCD method
+            else pass_iso = (isoVal < isoMax); // For event selection
         }
     }
 
-    if (pass) {
+    // FIXME: This should be configured in other functions, not here
+    // FIXME: For now, leave it here for while
+    // For matrix method, we need to know if the muon is loose, loose-not-tight, or tight
+    if (pass_pT && pass_eta && pass_id && pass_highPurity) {
+        bIsLooseMuon_fakeRate = true; // Passing pT, eta, id, and high-purity -> Loose muon
+        if (pass_iso) bIsTightMuon_fakeRate = true; // Also passing iso cut -> Tight muon
+        else bIsLnTMuon_fakeRate = true; // Failing iso only -> Loose-not-tight muon
+    }
+
+    if (pass_pT && pass_eta && pass_id && pass_iso && pass_highPurity) {
         return true;
     }
     else {
@@ -159,7 +171,7 @@ Bool_t MuonHolder::DoLooseObjSel(const YAML::Node& selNode) {
             else if (isoVar == "tkAbsIso") isoVal = fTkAbsIso;
             else pass = false;
 
-            if (isoMax < 900.0) pass &= (isoVal < isoMax);
+            pass &= (isoVal < isoMax);
         }
     }
 
@@ -376,6 +388,22 @@ std::vector<MuonHolder> Muons::GetLooseMuons() {
         }
     }
     return looseMuons;
+}
+
+std::vector<MuonHolder> Muons::GetFakeRateMuons() {
+    // Check if object selection is done
+    if (!bDidObjSel) {
+        std::cerr << "[ERROR] Muons::GetFakeRateMuons() - Object selection is not done" << std::endl;
+        return std::vector<MuonHolder> {};
+    }
+
+    std::vector<MuonHolder> selectedMuons;
+    for (auto& muon : vMuonVec) {
+        if (muon.IsFakeRateLooseMuon()) {
+            selectedMuons.push_back(muon);
+        }
+    }
+    return selectedMuons;
 }
 
 //////////////////////////////////////////////////////////////

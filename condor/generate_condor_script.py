@@ -67,6 +67,7 @@ executable = exe_{process_name}.sh
 arguments = $(InputFileList) $(Process)
 request_memory = 512 MB
 
++JobType="heavy"
 
 should_transfer_files = YES
 when_to_transfer_output = ON_EXIT
@@ -210,36 +211,42 @@ if __name__ == "__main__":
         #     "2017": "../config/tightTrkIso_allCorr_2017.yaml",
         #     "2018": "../config/tightTrkIso_allCorr_2018.yaml",
         # },
-        "tightTrkIso_allCorr_METCut": { # with tight Trk Iso + b veto + all correction
-            "2016APV": "../config/tightTrkIso_allCorr_METCut_2016APV.yaml",
-            "2016": "../config/tightTrkIso_allCorr_METCut_2016.yaml",
-            "2017": "../config/tightTrkIso_allCorr_METCut_2017.yaml",
-            "2018": "../config/tightTrkIso_allCorr_METCut_2018.yaml",
-        },
-        "fakeRate_loose": { # with tight Trk Iso + b veto + all correction
+        # "tightTrkIso_allCorr_METCut": { # with tight Trk Iso + b veto + all correction
+        #     "2016APV": "../config/tightTrkIso_allCorr_METCut_2016APV.yaml",
+        #     "2016": "../config/tightTrkIso_allCorr_METCut_2016.yaml",
+        #     "2017": "../config/tightTrkIso_allCorr_METCut_2017.yaml",
+        #     "2018": "../config/tightTrkIso_allCorr_METCut_2018.yaml",
+        # },
+        # "tightTrkIso_allCorr_METCut_matrixMethod": { # with tight Trk Iso + b veto + all correction
+        #     "2016APV": "../config/tightTrkIso_allCorr_METCut_matrixMethod_2016APV.yaml",
+        #     "2016": "../config/tightTrkIso_allCorr_METCut_matrixMethod_2016.yaml",
+        #     "2017": "../config/tightTrkIso_allCorr_METCut_matrixMethod_2017.yaml",
+        #     "2018": "../config/tightTrkIso_allCorr_METCut_matrixMethod_2018.yaml",
+        # },
+        "fakeRate_loose": { # fake region, with loose muon selection (only require ID)
             "2016APV": "../config/fakeRate_loose_2016APV.yaml",
             "2016": "../config/fakeRate_loose_2016.yaml",
             "2017": "../config/fakeRate_loose_2017.yaml",
             "2018": "../config/fakeRate_loose_2018.yaml",
         },
-        "fakeRate_tight": { # with tight Trk Iso + b veto + all correction
-            "2016APV": "../config/tightTrkIso_allCorr_2016APV.yaml",
-            "2016": "../config/tightTrkIso_allCorr_2016.yaml",
-            "2017": "../config/tightTrkIso_allCorr_2017.yaml",
-            "2018": "../config/tightTrkIso_allCorr_2018.yaml",
+        "fakeRate_tight": { # fake region, with tight muon selection (require ID + Iso)
+            "2016APV": "../config/fakeRate_tight_2016APV.yaml",
+            "2016": "../config/fakeRate_tight_2016.yaml",
+            "2017": "../config/fakeRate_tight_2017.yaml",
+            "2018": "../config/fakeRate_tight_2018.yaml",
         },
-        "realRate_loose": { # with tight Trk Iso + b veto + all correction
-            "2016APV": "../config/realRate_loose_2016APV.yaml",
-            "2016": "../config/realRate_loose_2016.yaml",
-            "2017": "../config/realRate_loose_2017.yaml",
-            "2018": "../config/realRate_loose_2018.yaml",
-        },
-        "realRate_tight": { # with tight Trk Iso + b veto + all correction
-            "2016APV": "../config/realRate_tight_2016APV.yaml",
-            "2016": "../config/realRate_tight_2016.yaml",
-            "2017": "../config/realRate_tight_2017.yaml",
-            "2018": "../config/realRate_tight_2018.yaml",
-        },
+        # "realRate_loose": { # real region, with loose muon selection (only require ID)
+        #     "2016APV": "../config/realRate_loose_2016APV.yaml",
+        #     "2016": "../config/realRate_loose_2016.yaml",
+        #     "2017": "../config/realRate_loose_2017.yaml",
+        #     "2018": "../config/realRate_loose_2018.yaml",
+        # },
+        # "realRate_tight": { # real region, with tight muon selection (require ID + Iso)
+        #     "2016APV": "../config/realRate_tight_2016APV.yaml",
+        #     "2016": "../config/realRate_tight_2016.yaml",
+        #     "2017": "../config/realRate_tight_2017.yaml",
+        #     "2018": "../config/realRate_tight_2018.yaml",
+        # },
     }
     
     for config_name, era_configs in configurations.items():

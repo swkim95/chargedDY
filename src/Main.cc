@@ -34,7 +34,8 @@ int main(int argc, char* argv[]) {
 
         DYanalyzer analyzer(sInputFileList, sProcessName, &config, bIsMC);
         analyzer.Init();
-        analyzer.Analyze();
+        if (config.DoMatrixMethod()) analyzer.MatrixMethod(); // Estimate QCD bkg using matrix method
+        else analyzer.Analyze(); // Run analysis
 
         TFile* f_output = TFile::Open(sOutputFileName.c_str(), "RECREATE");
         f_output->cd();

@@ -13,6 +13,7 @@
 #include "MET.h"
 #include "Jet.h"
 #include "HistTriplet.h"
+#include "MatrixMethod.h"
 
 // For correction
 #include "correction.h"
@@ -128,6 +129,12 @@ class DYanalyzer {
         Bool_t bDoRealRate = false;
         Bool_t bDoFakeRate = false;
 
+        // For matrix method
+        std::string sFakeRateFile;
+        std::string sRealRateFile;
+        std::string sFakeRateHistName;
+        std::string sRealRateHistName;
+
         // Check process name and determine whether to perform Gen-lv patching
         Bool_t bIsInclusiveW = false;
         Bool_t bIsBoostedW = false;
@@ -226,6 +233,11 @@ class DYanalyzer {
             bDoBTaggingSF = cCfg->DoBtaggingEffSF();
             bDoRealRate = cCfg->DoRealRate();
             bDoFakeRate = cCfg->DoFakeRate();
+
+            sFakeRateFile = cCfg->FakeRateFile();
+            sRealRateFile = cCfg->RealRateFile();
+            sFakeRateHistName = cCfg->FakeRateHistName();
+            sRealRateHistName = cCfg->RealRateHistName();
         }
         virtual ~DYanalyzer();
 
@@ -237,6 +249,8 @@ class DYanalyzer {
         void DeclareHistograms();
         // Run event loop
         void Analyze();
+        // Estimate QCD background using matrix method
+        void MatrixMethod();
         // Print initialization information
         void PrintInitInfo();
         // Check process name and determine whether to perform Gen-lv patching

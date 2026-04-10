@@ -1,3 +1,0 @@
-/u/user/swkim/CMS/chargedDY_NanoAOD/highPt/chargedDY/fileList/2016APV/WJetsToLNu/WJetsToLNu_0.txt
-/u/user/swkim/CMS/chargedDY_NanoAOD/highPt/chargedDY/fileList/2016APV/WJetsToLNu/WJetsToLNu_1.txt
-/u/user/swkim/CMS/chargedDY_NanoAOD/highPt/chargedDY/fileList/2016APV/WJetsToLNu/WJetsToLNu_2.txt

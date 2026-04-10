@@ -70,7 +70,7 @@ event_selection:
   w_mt_max: 99999.0
   b_veto:
     enabled: true
-    version: 2
+    version: 2 # 2 = veto evt with NbJet > 0, 1 = veto evt with leading jet = b jet
 
 inputs:
   rocco_file: "../RoccoR/RoccoR2016bUL.txt"

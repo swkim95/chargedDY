@@ -42,6 +42,12 @@ class Config {
     bool DoBtaggingEffSF() const { return bDoBtaggingEffSF; }
     bool DoRealRate() const { return bDoRealRate; }
     bool DoFakeRate() const { return bDoFakeRate; }
+    bool DoMatrixMethod() const { return bDoMatrixMethod; }
+
+    const std::string& FakeRateFile() const { return sFakeRateFile; }
+    const std::string& FakeRateHistName() const { return sFakeRateHistName; }
+    const std::string& RealRateFile() const { return sRealRateFile; }
+    const std::string& RealRateHistName() const { return sRealRateHistName; }
 
     // Resolved era-dependent inputs (computed at Init time)
     const std::string& MuonSFRecoFile() const { return sMuonSFRecoFile; }
@@ -112,6 +118,12 @@ class Config {
     bool bDoBtaggingEffSF = false;
     bool bDoRealRate = false;
     bool bDoFakeRate = false;
+    bool bDoMatrixMethod = false;
+
+    std::string sFakeRateFile;
+    std::string sFakeRateHistName;
+    std::string sRealRateFile;
+    std::string sRealRateHistName;
 
     // Event selection cached values
     double dMETPtMin = 0.0;

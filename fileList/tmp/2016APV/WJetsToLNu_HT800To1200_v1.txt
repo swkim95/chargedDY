@@ -1,2 +1,0 @@
-/u/user/swkim/CMS/chargedDY_NanoAOD/highPt/chargedDY/fileList/2016APV/WJetsToLNu_HT800To1200_v1/WJetsToLNu_HT800To1200_v1_0.txt
-/u/user/swkim/CMS/chargedDY_NanoAOD/highPt/chargedDY/fileList/2016APV/WJetsToLNu_HT800To1200_v1/WJetsToLNu_HT800To1200_v1_1.txt

@@ -17,6 +17,14 @@ echo "Running WJetsToLNu test..."
 ./DYanalysis ../config/testConfig_2016.yaml ../test/2016_WJetsToLNu_HT2500ToInf_ext2-v3_0.txt WJetsToLNu_HT-2500ToInf_ext2 1 ../test/Test_W.root
 ./DYanalysis ../config/testConfig_2018.yaml ../test/2018_WJetsToLNu_HT2500ToInf_ext2-v3_0.txt WJetsToLNu_HT-2500ToInf_ext2 1 ../test/Test_W.root
 
+# Test for fake rate
+./DYanalysis ../config/fakeRate_loose_2018.yaml ../test/2018_WJetsToLNu_0.txt WJetsToLNu 1 ../test/Test_W_fRLoose.root
+./DYanalysis ../config/fakeRate_loose_2018.yaml ../test/2018_WToMuNu_M-1000_0.txt WToMuNu_M-1000 1 ../test/Test_W_M-1000_fRLoose.root
+./DYanalysis ../config/fakeRate_tight_2018.yaml ../test/2018_WJetsToLNu_0.txt WJetsToLNu 1 ../test/Test_W_fRTight.root
+./DYanalysis ../config/fakeRate_tight_2018.yaml ../test/2018_WToMuNu_M-1000_0.txt WToMuNu_M-1000 1 ../test/Test_W_M-1000_fRTight.root
+
+# Test fake rate estimation with real data
+./DYanalysis ../config/tightTrkIso_allCorr_METCut_matrixMethod_2018.yaml ../test/SingleMuon_Run2018B_0.txt SingleMuon_Run2018B 0 ../test/Test_Data_FakeRate_2018.root
 
 
 echo "Running DYJetsToLL_M-50 test..."

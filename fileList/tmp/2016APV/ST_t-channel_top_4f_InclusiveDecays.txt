@@ -1,3 +1,0 @@
-/u/user/swkim/CMS/chargedDY_NanoAOD/highPt/chargedDY/fileList/2016APV/ST_t-channel_top_4f_InclusiveDecays/ST_t-channel_top_4f_InclusiveDecays_0.txt
-/u/user/swkim/CMS/chargedDY_NanoAOD/highPt/chargedDY/fileList/2016APV/ST_t-channel_top_4f_InclusiveDecays/ST_t-channel_top_4f_InclusiveDecays_1.txt
-/u/user/swkim/CMS/chargedDY_NanoAOD/highPt/chargedDY/fileList/2016APV/ST_t-channel_top_4f_InclusiveDecays/ST_t-channel_top_4f_InclusiveDecays_2.txt
