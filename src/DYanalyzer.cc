@@ -862,15 +862,59 @@ void DYanalyzer::Analyze() {
         dSumOfGenEvtWeight_filter += eventWeight;
 
         // 3. Require only single tight muon
-        if( muons->GetTightMuons().size() != 1 ) continue;
+        Bool_t passTightMuonRequirement = false;
+        if (bDoFakeRate || bDoRealRate) {
+            // If measuring fake rate, require single T or LnT muon per event
+            // -> Need to update
+            // For fake rate tight or real rate tight measurement, require single T muon
+            // For fake rate loose or real rate loose measurement, require single T or LnT muon
+            // bRequireTightMuonForMM -> true if is_fake_or_real_rate_tight is true
+            if (bRequireTightMuonForMM) {
+                // Require single (1, 1, 0) muon
+                // No additional (1, 1, 0) or (0, 1, 0) muon
+                // Check if fake rate muon's number (which should be 1) and if it passes tight obj sel
+                // Below is identical with "if ( muons->GetTightMuons().size() == 1 && muons->GetFakeRateMuons().size() == 1)"
+                if (muons->GetFakeRateMuons().size() == 1 && muons->GetFakeRateMuons()[0].PassTightObjSel())
+                    passTightMuonRequirement = true;
+            }
+            else {
+                if (muons->GetFakeRateMuons().size() == 1)
+                    passTightMuonRequirement = true;
+            }
+        }
+        else {
+            // For nominal evt selection, require single T muon per event
+            // Check fake rate muon's number (which should be 1) and if it passes tight obj sel
+            if (muons->GetFakeRateMuons().size() == 1 && muons->GetFakeRateMuons()[0].PassTightObjSel())
+                passTightMuonRequirement = true;
+        }
+        if (!passTightMuonRequirement) continue;
         dSumOfGenEvtWeight_tightMuon += eventWeight;
 
         // 4. Additional loose lepton veto
         // 4-1. Additional loose muon veto
-        if( muons->GetLooseMuons().size() > 0 ) continue;
+        // Should be careful when vetoing due to fake rate method
+        if ( muons->GetLooseMuons().size() > 0 ) continue;
+        // -> This means there exists one loose muon which is not a fake-rate loose muon but a true loose muon (only passing loose ID and pT > 10, eta < 2.4 cuts)
         // 4-2. Additional electron veto
         if (electrons->GetLooseElectrons().size() > 0) continue;
         dSumOfGenEvtWeight_looseVeto += eventWeight;
+
+        // // FOR DEBUGGING, check muon selection
+        // {
+        //     for (int i = 0; i < muons->GetMuons().size(); i++) {
+        //         std::cout << "--------------------------------------------------------" << std::endl;
+        //         std::cout << "[DEBUG] Evt num: " << iEvt << std::endl;
+        //         std::cout << "[DEBUG] Muon idx: " << i << std::endl;
+        //         std::cout << "[DEBUG] bDoFakeRate: " << bDoFakeRate << ", bDoRealRate: " << bDoRealRate << ", bRequireTightMuonForMM: " << bRequireTightMuonForMM << std::endl;
+        //         std::cout << "[DEBUG] Muon (T, L_fake, L_obj): " << muons->GetMuons()[i].PassTightObjSel() << ", " << muons->GetMuons()[i].IsFakeRateLooseMuon() << ", " << muons->GetMuons()[i].PassLooseObjSel() << std::endl;
+        //         std::cout << "[DEBUG] Muon (LnT, T): " << muons->GetMuons()[i].IsFakeRateLnTMuon() << ", " << muons->GetMuons()[i].IsFakeRateTightMuon() << std::endl;
+        //         std::cout << "[DEBUG] Muon muons->GetTightMuons().size(): " << muons->GetTightMuons().size() << std::endl;
+        //         std::cout << "[DEBUG] Muon muons->GetLooseMuons().size(): " << muons->GetLooseMuons().size() << std::endl;
+        //         std::cout << "[DEBUG] Muon muons->GetFakeRateMuons().size(): " << muons->GetFakeRateMuons().size() << std::endl;
+        //         std::cout << "--------------------------------------------------------" << std::endl;
+        //     }
+        // }
 
         // 5. MET cut (default is 0GeV, no cut on MET) -> Remove as MET seems to have error
         // MET cut (testing for Fake rate method)
@@ -908,7 +952,11 @@ void DYanalyzer::Analyze() {
 
         // 7. Calculate W MT: Fill 2 different histograms (no W transverse mass cut, W transverse mass > 200 GeV)
         // Using PUPPI MET for this cut
-        MuonHolder& leadingMuon = muons->GetTightMuons()[0];
+        // Leading muon = Tight muon if 1. Nominal event selection (not fake rate or real rate), 2. Is fake or real rate measurement, with tight muon requirement
+        // Else, leading muon = matrix method Loose muon
+        // DEBUG
+
+        MuonHolder& leadingMuon = ((bDoFakeRate || bDoRealRate) && !bRequireTightMuonForMM) ? muons->GetFakeRateMuons()[0] : muons->GetTightMuons()[0];
         // TLorentzVector leadingMuonVec = leadingMuon.GetRoccoSF() == -1. ? leadingMuon.GetMuonOrgVec() : leadingMuon.GetMuonRoccoVec();
         TLorentzVector leadingMuonVec = leadingMuon.GetSmearedMuonVec();
         Int_t leadingMuonGenMatchIdx = leadingMuon.GetGenPartIdx();
@@ -987,7 +1035,7 @@ void DYanalyzer::Analyze() {
             hNJet_for_fakeRate->Fill(nJets, eventWeight);
 
             // 1. Require dPhi(mu, MET) < pi/6 -> skip for now
-            // if (deltaPhi > (M_PI / 6.)) continue;
+            if (std::abs(deltaPhi) > (M_PI / 6.)) continue;
 
             hMuon_pT_fakeRate_BeforeDxy->Fill(leadingMuonVec.Pt(), eventWeight);
             hMuon_absEta_fakeRate_BeforeDxy->Fill(std::abs(leadingMuonVec.Eta()), eventWeight);
@@ -1057,6 +1105,17 @@ void DYanalyzer::Analyze() {
             }
         }
 
+        // {
+        //     for (int i = 0; i < muons->GetMuons().size(); i++) {
+        //         std::cout << "--------------------------------------------------------" << std::endl;
+        //         std::cout << "[DEBUG] Evt num: " << iEvt << std::endl;
+        //         std::cout << "[DEBUG] Muon idx: " << i << std::endl;
+        //         std::cout << "[DEBUG] bDoFakeRate: " << bDoFakeRate << ", bDoRealRate: " << bDoRealRate << ", bRequireTightMuonForMM: " << bRequireTightMuonForMM << std::endl;
+        //         std::cout << "[DEBUG] Muon (T, L_fake, L_obj): " << muons->GetMuons()[i].PassTightObjSel() << ", " << muons->GetMuons()[i].IsFakeRateLooseMuon() << ", " << muons->GetMuons()[i].PassLooseObjSel() << std::endl;
+        //         std::cout << "[DEBUG] Muon (LnT, T): " << muons->GetMuons()[i].IsFakeRateLnTMuon() << ", " << muons->GetMuons()[i].IsFakeRateTightMuon() << std::endl;
+        //         std::cout << "--------------------------------------------------------" << std::endl;
+        //     }
+        // }
         ////////////////////////////////////////////////////////////
         //////// Fill histograms after event selection /////////////
         ////////////////////////////////////////////////////////////
@@ -1676,12 +1735,19 @@ void DYanalyzer::MatrixMethod() {
         dSumOfGenEvtWeight_filter += eventWeight;
 
         // 3. Require only single muon (passing fake rate loose selection)
+        // GetFakeRateMuons() -> Return muons with (1, 1, 0) or (0, 1, 0)
+        // Require the size of this to be 1 -> Single (1, 1, 0) or (0, 1, 0) muon per event
+        // Now we need to veto additional muon with (0, 0, 1)
         if( muons->GetFakeRateMuons().size() != 1 ) continue;
         dSumOfGenEvtWeight_tightMuon += eventWeight;
 
         // 4. Additional loose lepton veto
         // 4-1. Additional loose muon veto
-        if( muons->GetLooseMuons().size() > 0 ) continue;
+        // Should be careful when vetoing due to fake rate method
+        // Now we need to veto additional muon with (0, 0, 1)
+        if ( muons->GetLooseMuons().size() > 0 ) continue;
+        // -> This means there exists one loose muon which is not a fake-rate loose muon but a true loose muon (only passing loose ID and pT > 10, eta < 2.4 cuts)
+        // This prevents vetoing case 3 (Single LnT muon)
         // 4-2. Additional electron veto
         if (electrons->GetLooseElectrons().size() > 0) continue;
         dSumOfGenEvtWeight_looseVeto += eventWeight;
@@ -1794,6 +1860,656 @@ void DYanalyzer::MatrixMethod() {
         }
         // Set charge category for histograms
         HistQCat::SetCurrentCharge(static_cast<int>(leadingMuon.Charge()));
+
+        ////////////////////////////////////////////////////////////
+        //////// Fill histograms after event selection /////////////
+        ////////////////////////////////////////////////////////////
+
+        // 8. W mass > 200 GeV (final event selection part)
+        // W MT type is configurable via YAML key: event_selection.w_mt_type
+        Double_t W_MT_for_cut = W_MT; // default: PUPPI
+        if (w_mt_type == "PFMET") W_MT_for_cut = W_MT_PFMET_corr;
+        else if (w_mt_type == "ResoDeepMET") W_MT_for_cut = W_MT_ResoDeepMET;
+        else if (w_mt_type == "RespDeepMET") W_MT_for_cut = W_MT_RespDeepMET;
+        if (W_MT_for_cut < w_mt_min) continue;
+        if (W_MT_for_cut > w_mt_max) continue;
+        iEvtAfterEvtSel++;
+
+        dSumOfGenEvtWeight_WMT200 += eventWeight;
+        if (leadingMuon.Charge() > 0) dSumOfGenEvtWeight_WMT200_plus += eventWeight;
+        else if (leadingMuon.Charge() < 0) dSumOfGenEvtWeight_WMT200_minus += eventWeight;
+        if (W_MT < 500.) dSumOfGenEvtWeight_WMT200To500 += eventWeight;
+        else if (W_MT < 1000.) dSumOfGenEvtWeight_WMT500To1000 += eventWeight;
+        else if (W_MT < 2000.) dSumOfGenEvtWeight_WMT1000To2000 += eventWeight;
+        else dSumOfGenEvtWeight_WMT2000ToInf += eventWeight;
+
+        // HERE! ESSENCE OF MATRIX METHOD!
+        // For selected event with single LnT muon, we estimate the QCD bkg with event weight using GetMMWeight_LnT (which is essentially positive)
+        // For selected event with single Tight muon, we estimate the QCD bkg with event weight using GetMMWeight_T (which is essentially negative)
+        // Calculate event weight for matrix method
+        Double_t eventWeight_matrixMethod = 1.0;
+        if (leadingMuon.IsFakeRateLnTMuon()) {
+            eventWeight_matrixMethod = matrixMethod->GetMMWeight_LnT(leadingMuonVec.Pt(), std::abs(leadingMuonVec.Eta()));
+            dSumOfLnTMuonWeight += eventWeight_matrixMethod;
+        } else if (leadingMuon.IsFakeRateTightMuon()) {
+            eventWeight_matrixMethod = matrixMethod->GetMMWeight_T(leadingMuonVec.Pt(), std::abs(leadingMuonVec.Eta()));
+            dSumOfTightMuonWeight += eventWeight_matrixMethod;
+        }
+        eventWeight = eventWeight_matrixMethod; // Use this event weight to fill the histograms, and this histograms will be the distribution of QCD!
+        dSumOfMatrixMethodWeight += eventWeight_matrixMethod;
+
+        // Just for check!
+        if (leadingMuon.IsFakeRateLnTMuon()) {
+            hNumberOfMuonPerType->Fill(0, 1);
+            hMuon_pT_LnT_after_Wmass200->Fill(leadingMuonVec.Pt(), eventWeight);
+            hMuon_phi_LnT_after_Wmass200->Fill(leadingMuonVec.Phi(), eventWeight);
+            hMuon_eta_LnT_after_Wmass200->Fill(leadingMuonVec.Eta(), eventWeight);
+            hMET_phi_LnT_after_Wmass200->Fill(met->GetPuppiMET_phi(), eventWeight);
+            hMET_pT_LnT_after_Wmass200->Fill(met->GetPuppiMET_pt(), eventWeight);
+            hW_MT_LnT_after_Wmass200_OptBin->Fill(W_MT, eventWeight);
+        } else if (leadingMuon.IsFakeRateTightMuon()) {
+            hNumberOfMuonPerType->Fill(1, 1);
+            hMuon_pT_T_after_Wmass200->Fill(leadingMuonVec.Pt(), eventWeight);
+            hMuon_phi_T_after_Wmass200->Fill(leadingMuonVec.Phi(), eventWeight);
+            hMuon_eta_T_after_Wmass200->Fill(leadingMuonVec.Eta(), eventWeight);
+            hMET_phi_T_after_Wmass200->Fill(met->GetPuppiMET_phi(), eventWeight);
+            hMET_pT_T_after_Wmass200->Fill(met->GetPuppiMET_pt(), eventWeight);
+            hW_MT_T_after_Wmass200_OptBin->Fill(W_MT, eventWeight);
+        }
+
+        // 1D histo for ABCD
+        hHadronicRecoil_uX_after_Wmass200->Fill(ux, eventWeight);
+        hHadronicRecoil_uY_after_Wmass200->Fill(uy, eventWeight);
+        hHadronicRecoil_uT_after_Wmass200->Fill(u, eventWeight);
+        hHadronicRecoil_uParallel_after_Wmass200->Fill(u_par, eventWeight);
+        hHadronicRecoil_uPerpend_after_Wmass200->Fill(u_perp, eventWeight);
+        hHadronicRecoil_uToverMuonpT_after_Wmass200->Fill(uT_over_muonpT, eventWeight);
+        hHadronicRecoil_uToverMET_after_Wmass200->Fill(uT_over_MET, eventWeight);
+        hMinDeltaPhi_MET_Jet_after_Wmass200->Fill(min_deltaPhi_MET_Jet, eventWeight);
+        hDeltaPhi_MET_LeadingJet_after_Wmass200->Fill(deltaPhi_MET_Jet, eventWeight);
+        hDeltaPhi_uT_LeadingJet_after_Wmass200->Fill(deltaPhi_uT_Jet, eventWeight);
+        hMuonIp3D_after_Wmass200->Fill(leadingMuon.GetIp3d(), eventWeight);
+        hMuonSIp3D_after_Wmass200->Fill(leadingMuon.GetSip3d(), eventWeight);
+        hMupTOverJetpT_after_Wmass200->Fill(mupT_over_jetpT, eventWeight);
+        hRelpTMuJet_after_Wmass200->Fill(relative_pT_mu_Jet, eventWeight);
+
+        // Fill Object level histograms
+        // Since this is after event selection, there's only one tight muon
+
+        // Fill muon (tight muon only)
+        hMuon_pT_after_Wmass200->Fill(leadingMuonVec.Pt(), eventWeight);
+        hMuon_pT_after_Wmass200_40GeVBin->Fill(leadingMuonVec.Pt(), eventWeight);
+        hMuon_pT_after_Wmass200_80GeVBin->Fill(leadingMuonVec.Pt(), eventWeight);
+        hMuon_phi_after_Wmass200->Fill(leadingMuonVec.Phi(), eventWeight);
+        hMuon_eta_after_Wmass200->Fill(leadingMuonVec.Eta(), eventWeight);
+        hMuon_mass_after_Wmass200->Fill(leadingMuonVec.M(), eventWeight);
+        hMuon_nStations_after_Wmass200->Fill(leadingMuon.GetNStations(), eventWeight);
+        hMuon_nTrackerLayers_after_Wmass200->Fill(leadingMuon.GetTrackerLayers(), eventWeight);
+        hMuon_dxy_after_Wmass200->Fill(leadingMuon.GetDxy(), eventWeight);
+        hMuon_dz_after_Wmass200->Fill(leadingMuon.GetDz(), eventWeight);
+        hMuon_ptUncertainty_after_Wmass200->Fill((float)(leadingMuon.GetPtErr()/leadingMuonVec.Pt()), eventWeight);
+        hMuon_trkIso_after_Wmass200->Fill(leadingMuon.GetTkRelIso(), eventWeight);
+        hMuon_pfIso_after_Wmass200->Fill(leadingMuon.GetPfRelIso04_all(), eventWeight);
+        hMuon_TkAbsIso_after_Wmass200->Fill(leadingMuon.GetTkAbsIso(), eventWeight);
+        hMuon_PFAbsIso04_after_Wmass200->Fill(leadingMuon.GetPFAbsIso04_all(), eventWeight);
+
+        // Fill MET
+        hMET_phi_after_Wmass200->Fill(met->GetPuppiMET_phi(), eventWeight);
+        hMET_pT_after_Wmass200->Fill(met->GetPuppiMET_pt(), eventWeight);
+        hMET_pT_after_Wmass200_40GeVBin->Fill(met->GetPuppiMET_pt(), eventWeight);
+        hMET_pT_after_Wmass200_80GeVBin->Fill(met->GetPuppiMET_pt(), eventWeight);
+
+        hPFMET_phi_after_Wmass200->Fill(met->GetMET_phi(), eventWeight);
+        hPFMET_pT_after_Wmass200->Fill(met->GetMET_pt(), eventWeight);
+        hPFMET_pT_after_Wmass200_40GeVBin->Fill(met->GetMET_pt(), eventWeight);
+        hPFMET_pT_after_Wmass200_80GeVBin->Fill(met->GetMET_pt(), eventWeight);
+
+        hPFMET_corr_phi_after_Wmass200->Fill(dPFMET_corr_phi, eventWeight);
+        hPFMET_corr_pT_after_Wmass200->Fill(dPFMET_corr, eventWeight);
+        hPFMET_corr_pT_after_Wmass200_40GeVBin->Fill(dPFMET_corr, eventWeight);
+        hPFMET_corr_pT_after_Wmass200_80GeVBin->Fill(dPFMET_corr, eventWeight);
+        hPFMET_corr_Sig_after_Wmass200->Fill(met->GetMET_significance(), eventWeight);
+
+        hResoDeepMET_phi_after_Wmass200->Fill(met->GetResoDeepMET_phi(), eventWeight);
+        hResoDeepMET_pT_after_Wmass200->Fill(met->GetResoDeepMET_pt(), eventWeight);
+        hResoDeepMET_pT_after_Wmass200_40GeVBin->Fill(met->GetResoDeepMET_pt(), eventWeight);
+        hResoDeepMET_pT_after_Wmass200_80GeVBin->Fill(met->GetResoDeepMET_pt(), eventWeight);
+
+        hRespDeepMET_phi_after_Wmass200->Fill(met->GetRespDeepMET_phi(), eventWeight);
+        hRespDeepMET_pT_after_Wmass200->Fill(met->GetRespDeepMET_pt(), eventWeight);
+        hRespDeepMET_pT_after_Wmass200_40GeVBin->Fill(met->GetRespDeepMET_pt(), eventWeight);
+        hRespDeepMET_pT_after_Wmass200_80GeVBin->Fill(met->GetRespDeepMET_pt(), eventWeight);
+        
+        // Balance between muon and MET
+        hPt_Mu_over_MET_after_Wmass200->Fill(leadingMuonVec.Pt() / met->GetPuppiMET_pt(), eventWeight);
+        hPt_Mu_over_PFMET_after_Wmass200->Fill(leadingMuonVec.Pt() / met->GetMET_pt(), eventWeight);
+        hPt_Mu_over_PFMET_corr_after_Wmass200->Fill(leadingMuonVec.Pt() / dPFMET_corr, eventWeight);
+        hPt_Mu_over_ResoDeepMET_after_Wmass200->Fill(leadingMuonVec.Pt() / met->GetResoDeepMET_pt(), eventWeight);
+        hPt_Mu_over_RespDeepMET_after_Wmass200->Fill(leadingMuonVec.Pt() / met->GetRespDeepMET_pt(), eventWeight);
+
+        // Jet histograms
+        hNJet_after_Wmass200->Fill(selectedJets.size(), eventWeight);
+        hNBJet_after_Wmass200->Fill(selectedBJets.size(), eventWeight);
+        if (!selectedJets.empty()) {
+            for( auto& jet : selectedJets) {
+                hJet_pT_after_Wmass200->Fill(jet.GetJetVec().Pt(), eventWeight);
+                hJet_phi_after_Wmass200->Fill(jet.GetJetVec().Phi(), eventWeight);
+                hJet_eta_after_Wmass200->Fill(jet.GetJetVec().Eta(), eventWeight);
+                hJet_mass_after_Wmass200->Fill(jet.GetJetVec().M(), eventWeight);
+            }
+        }
+        if (!selectedBJets.empty()) {
+            for( auto& bjet : selectedBJets) {
+                hBJet_pT_after_Wmass200->Fill(bjet.GetJetVec().Pt(), eventWeight);
+                hBJet_phi_after_Wmass200->Fill(bjet.GetJetVec().Phi(), eventWeight);
+                hBJet_eta_after_Wmass200->Fill(bjet.GetJetVec().Eta(), eventWeight);
+                hBJet_mass_after_Wmass200->Fill(bjet.GetJetVec().M(), eventWeight);
+            }
+        }
+
+        // Fill reconstructed W MT
+        // Using PUPPI MET
+        hDeltaPhi_Mu_MET_after_Wmass200->Fill(deltaPhi, eventWeight);
+        hW_MT_after_Wmass200->Fill(W_MT, eventWeight);
+        hW_MT_after_Wmass200_40GeVBin->Fill(W_MT, eventWeight);
+        hW_MT_after_Wmass200_80GeVBin->Fill(W_MT, eventWeight);
+        hW_MT_after_Wmass200_OptBin->Fill(W_MT, eventWeight);
+        // Using PFMET
+        hDeltaPhi_Mu_PFMET_after_Wmass200->Fill(deltaPhi_PFMET, eventWeight);
+        hW_MT_PFMET_after_Wmass200->Fill(W_MT_PFMET, eventWeight);
+        hW_MT_PFMET_after_Wmass200_40GeVBin->Fill(W_MT_PFMET, eventWeight);
+        hW_MT_PFMET_after_Wmass200_80GeVBin->Fill(W_MT_PFMET, eventWeight);
+        // Using corrected PFMET
+        hDeltaPhi_Mu_PFMET_corr_after_Wmass200->Fill(deltaPhi_PFMET_corr, eventWeight);
+        hW_MT_PFMET_corr_after_Wmass200->Fill(W_MT_PFMET_corr, eventWeight);
+        hW_MT_PFMET_corr_after_Wmass200_40GeVBin->Fill(W_MT_PFMET_corr, eventWeight);
+        hW_MT_PFMET_corr_after_Wmass200_80GeVBin->Fill(W_MT_PFMET_corr, eventWeight);
+        hW_MT_PFMET_corr_after_Wmass200_OptBin->Fill(W_MT_PFMET_corr, eventWeight);
+        // Using ResoDeepMET
+        hDeltaPhi_Mu_ResoDeepMET_after_Wmass200->Fill(deltaPhi_ResoDeepMET, eventWeight);
+        hW_MT_ResoDeepMET_after_Wmass200->Fill(W_MT_ResoDeepMET, eventWeight);
+        hW_MT_ResoDeepMET_after_Wmass200_40GeVBin->Fill(W_MT_ResoDeepMET, eventWeight);
+        hW_MT_ResoDeepMET_after_Wmass200_80GeVBin->Fill(W_MT_ResoDeepMET, eventWeight);
+        // Using RespDeepMET
+        hDeltaPhi_Mu_RespDeepMET_after_Wmass200->Fill(deltaPhi_RespDeepMET, eventWeight);
+        hW_MT_RespDeepMET_after_Wmass200->Fill(W_MT_RespDeepMET, eventWeight);
+        hW_MT_RespDeepMET_after_Wmass200_40GeVBin->Fill(W_MT_RespDeepMET, eventWeight);
+        hW_MT_RespDeepMET_after_Wmass200_80GeVBin->Fill(W_MT_RespDeepMET, eventWeight);
+        
+        // Fill muon plots for forward region (2.0 < |eta| < 2.4)
+        if (std::abs(leadingMuonVec.Eta()) > 2.0) {
+            hMuon_pT_after_Wmass200_forward->Fill(leadingMuonVec.Pt(), eventWeight);
+            hMuon_pT_after_Wmass200_40GeVBin_forward->Fill(leadingMuonVec.Pt(), eventWeight);
+            hMuon_pT_after_Wmass200_80GeVBin_forward->Fill(leadingMuonVec.Pt(), eventWeight);
+            hMuon_phi_after_Wmass200_forward->Fill(leadingMuonVec.Phi(), eventWeight);
+            hMuon_eta_after_Wmass200_forward->Fill(leadingMuonVec.Eta(), eventWeight);
+            hMuon_mass_after_Wmass200_forward->Fill(leadingMuonVec.M(), eventWeight);
+            hMuon_nStations_after_Wmass200_forward->Fill(leadingMuon.GetNStations(), eventWeight);
+            hMuon_nTrackerLayers_after_Wmass200_forward->Fill(leadingMuon.GetTrackerLayers(), eventWeight);
+            hMuon_dxy_after_Wmass200_forward->Fill(leadingMuon.GetDxy(), eventWeight);
+            hMuon_dz_after_Wmass200_forward->Fill(leadingMuon.GetDz(), eventWeight);
+            hMuon_ptUncertainty_after_Wmass200_forward->Fill((float)(leadingMuon.GetPtErr()/leadingMuonVec.Pt()), eventWeight);
+            hMuon_trkIso_after_Wmass200_forward->Fill(leadingMuon.GetTkRelIso(), eventWeight);
+            hMuon_pfIso_after_Wmass200_forward->Fill(leadingMuon.GetPfRelIso04_all(), eventWeight);
+            hMuon_TkAbsIso_after_Wmass200_forward->Fill(leadingMuon.GetTkAbsIso(), eventWeight);
+            hMuon_PFAbsIso04_after_Wmass200_forward->Fill(leadingMuon.GetPFAbsIso04_all(), eventWeight);
+            if (bIsMC) hMuon_genPartFlav_after_Wmass200_forward->Fill(leadingMuon.GetGenPartFlav(), eventWeight);
+
+            hMET_after_Wmass200_forward->Fill(met->GetPuppiMET_pt(), eventWeight);
+            hMET_phi_after_Wmass200_forward->Fill(met->GetPuppiMET_phi(), eventWeight);
+            hPFMET_corr_Sig_after_Wmass200_forward->Fill(met->GetMET_significance(), eventWeight);
+            hW_MT_func_after_Wmass200_OptBin_forward->Fill(W_MT, eventWeight);
+
+            hPt_Mu_over_MET_after_Wmass200_forward->Fill(leadingMuonVec.Pt() / met->GetPuppiMET_pt(), eventWeight);
+            hDeltaPhi_Mu_MET_func_after_Wmass200_forward->Fill(deltaPhi, eventWeight);
+
+            hNJet_after_Wmass200_forward->Fill(selectedJets.size(), eventWeight);
+            hNBJet_after_Wmass200_forward->Fill(selectedBJets.size(), eventWeight);
+            if (!selectedJets.empty()) {
+                for( auto& jet : selectedJets) {
+                    hJet_pT_after_Wmass200_forward->Fill(jet.GetJetVec().Pt(), eventWeight);
+                    hJet_phi_after_Wmass200_forward->Fill(jet.GetJetVec().Phi(), eventWeight);
+                    hJet_eta_after_Wmass200_forward->Fill(jet.GetJetVec().Eta(), eventWeight);
+                    hJet_mass_after_Wmass200_forward->Fill(jet.GetJetVec().M(), eventWeight);
+                }
+            }
+            if (!selectedBJets.empty()) {
+                for( auto& bjet : selectedBJets) {
+                    hBJet_pT_after_Wmass200_forward->Fill(bjet.GetJetVec().Pt(), eventWeight);
+                    hBJet_phi_after_Wmass200_forward->Fill(bjet.GetJetVec().Phi(), eventWeight);
+                    hBJet_eta_after_Wmass200_forward->Fill(bjet.GetJetVec().Eta(), eventWeight);
+                    hBJet_mass_after_Wmass200_forward->Fill(bjet.GetJetVec().M(), eventWeight);
+                }
+            }
+        }
+    } // End of event loop
+
+    //////////////////////////////////////////////////////////
+    ///////// Fill histograms after event loop ///////////////
+    //////////////////////////////////////////////////////////
+    hGenEvtWeight->SetBinContent(1, dSumOfGenEvtWeight);
+    hGenEvtWeight_trigger->SetBinContent(1, dSumOfGenEvtWeight_trigger);
+    hGenEvtWeight_filter->SetBinContent(1, dSumOfGenEvtWeight_filter);
+    hGenEvtWeight_tightMuon->SetBinContent(1, dSumOfGenEvtWeight_tightMuon);
+    hGenEvtWeight_looseVeto->SetBinContent(1, dSumOfGenEvtWeight_looseVeto);
+    hGenEvtWeight_MET->SetBinContent(1, dSumOfGenEvtWeight_MET);
+    hGenEvtWeight_BVeto->SetBinContent(1, dSumOfGenEvtWeight_BVeto);
+    hGenEvtWeight_WMT200->SetBinContent(1, dSumOfGenEvtWeight_WMT200);
+    hGenEvtWeight_WMT200_plus->SetBinContent(1, dSumOfGenEvtWeight_WMT200_plus);
+    hGenEvtWeight_WMT200_minus->SetBinContent(1, dSumOfGenEvtWeight_WMT200_minus);
+    hGenEvtWeight_WMT200To500->SetBinContent(1, dSumOfGenEvtWeight_WMT200To500);
+    hGenEvtWeight_WMT500To1000->SetBinContent(1, dSumOfGenEvtWeight_WMT500To1000);
+    hGenEvtWeight_WMT1000To2000->SetBinContent(1, dSumOfGenEvtWeight_WMT1000To2000);
+    hGenEvtWeight_WMT2000ToInf->SetBinContent(1, dSumOfGenEvtWeight_WMT2000ToInf);
+
+    std::cout << "[Info] DYanalyzer::MatrixMethod() - End of event loop" << std::endl;
+    std::cout << "[Info] DYanalyzer::MatrixMethod() - Total number of iEvt: " << iEvt << std::endl;
+    std::cout << "[Info] DYanalyzer::MatrixMethod() - Total number of events after event selection: " << iEvtAfterEvtSel << std::endl;
+    std::cout << "[Info] DYanalyzer::MatrixMethod() - Total data N_event: " << std::fixed << std::setprecision(2) << dSumOfGenEvtWeight << std::endl;
+    std::cout << "[Info] DYanalyzer::MatrixMethod() - Total data N_event after trigger: " << std::fixed << std::setprecision(2) << dSumOfGenEvtWeight_trigger << std::endl;
+    std::cout << "[Info] DYanalyzer::MatrixMethod() - Total data N_event after filter: " << std::fixed << std::setprecision(2) << dSumOfGenEvtWeight_filter << std::endl;
+    std::cout << "[Info] DYanalyzer::MatrixMethod() - Total data N_event after tight muon: " << std::fixed << std::setprecision(2) << dSumOfGenEvtWeight_tightMuon << std::endl;
+    std::cout << "[Info] DYanalyzer::MatrixMethod() - Total data N_event after loose veto: " << std::fixed << std::setprecision(2) << dSumOfGenEvtWeight_looseVeto << std::endl;
+    std::cout << "[Info] DYanalyzer::MatrixMethod() - Total data N_event after MET selection: " << std::fixed << std::setprecision(2) << dSumOfGenEvtWeight_MET << std::endl;
+    std::cout << "[Info] DYanalyzer::MatrixMethod() - Total data N_event after b-veto: " << std::fixed << std::setprecision(2) << dSumOfGenEvtWeight_BVeto << std::endl;
+    std::cout << "[Info] DYanalyzer::MatrixMethod() - Total data N_event after W MT > 200 GeV: " << std::fixed << std::setprecision(2) << dSumOfGenEvtWeight_WMT200 << std::endl;
+    std::cout << "[Info] DYanalyzer::MatrixMethod() - Total data N_event after W MT > 200 GeV to 500 GeV: " << std::fixed << std::setprecision(2) << dSumOfGenEvtWeight_WMT200To500 << std::endl;
+    std::cout << "[Info] DYanalyzer::MatrixMethod() - Total data N_event after W MT > 500 GeV to 1000 GeV: " << std::fixed << std::setprecision(2) << dSumOfGenEvtWeight_WMT500To1000 << std::endl;
+    std::cout << "[Info] DYanalyzer::MatrixMethod() - Total data N_event after W MT > 1000 GeV to 2000 GeV: " << std::fixed << std::setprecision(2) << dSumOfGenEvtWeight_WMT1000To2000 << std::endl;
+    std::cout << "[Info] DYanalyzer::MatrixMethod() - Total data N_event after W MT > 2000 GeV: " << std::fixed << std::setprecision(2) << dSumOfGenEvtWeight_WMT2000ToInf << std::endl;
+    std::cout << "[Info] DYanalyzer::MatrixMethod() - Total sum of weight for matrix method, LnT muon: " << std::fixed << std::setprecision(2) << dSumOfLnTMuonWeight << std::endl;
+    std::cout << "[Info] DYanalyzer::MatrixMethod() - Total sum of weight for matrix method, Tight muon: " << std::fixed << std::setprecision(2) << dSumOfTightMuonWeight << std::endl;
+    std::cout << "[Info] DYanalyzer::MatrixMethod() - Total sum of weight for matrix method: " << std::fixed << std::setprecision(2) << dSumOfMatrixMethodWeight << std::endl;
+}
+
+void DYanalyzer::MatrixMethod_ClosureTest() {
+    // Check if DYanalyzer is initialized
+    if (!bIsInit) {
+        throw std::runtime_error("[Runtime Error] DYanalyzer::Analyze() - DYanalyzer is not initialized");
+    }
+
+    // THIS RUNS ONLY FOR DATA, no MC here!!
+
+    // Declare object classes
+    Muons* muons = new Muons(cData, GetConfig());
+    MuonSmearing* muonSmearing = new MuonSmearing(sEra);
+    muonSmearing->Reset();
+    muonSmearing->Init();
+    Electrons* electrons = new Electrons(cData, GetConfig());
+    MET* met = new MET(cData);
+    Jets* jets = new Jets(cData, GetConfig());
+    ::MatrixMethod* matrixMethod = new ::MatrixMethod(sEra, sFakeRateFile, sRealRateFile, sFakeRateHistName, sRealRateHistName);
+    matrixMethod->Init();
+
+    ////////////////////////////////////////////////////////////
+    ////////////////////// Event loop //////////////////////////
+    ////////////////////////////////////////////////////////////
+    std::cout << "[Info] DYanalyzer::MatrixMethod() - Start event loop" << std::endl;
+
+    // Event selection config (YAML mode if cCfg is set; otherwise fallback to current defaults)
+    const double met_pt_min = (GetConfig() ? GetConfig()->METPtMin() : 0.0);
+    const double met_pt_max = (GetConfig() ? GetConfig()->METPtMax() : 9999.0);
+    const double met_significance_min = (GetConfig() ? GetConfig()->METSignificanceMin() : -9999.0);
+    const double met_significance_max = (GetConfig() ? GetConfig()->METSignificanceMax() : 9999.0);
+    const double delta_phi_min = (GetConfig() ? GetConfig()->DeltaPhiMin() : -9999.0);
+    const double delta_phi_max = (GetConfig() ? GetConfig()->DeltaPhiMax() : 9999.0);
+    const double pTOverMET_min = (GetConfig() ? GetConfig()->PTOverMETMin() : -99999.0);
+    const double pTOverMET_max = (GetConfig() ? GetConfig()->PTOverMETMax() : 99999.0);
+    const double w_mt_min = (GetConfig() ? GetConfig()->WMTMin() : 200.0);
+    const double w_mt_max = (GetConfig() ? GetConfig()->WMTMax() : 9999.0);
+    const std::string w_mt_type = (GetConfig() ? GetConfig()->WMTType() : "PUPPI");
+    const bool do_bveto = (GetConfig() ? GetConfig()->DoBVeto() : true);
+    const int bveto_ver = (GetConfig() ? GetConfig()->BVetoVersion() : 2);
+
+    // ABCD method X-axis variable
+    const std::string abcd_variable = (GetConfig() ? GetConfig()->ABCDVariable() : "none");
+    const double abcd_variable_cut = (GetConfig() ? GetConfig()->ABCDVariableCut() : 0.0);
+
+    int iEvt = 0;
+    int iEvtAfterEvtSel = 0;
+    Double_t dSumOfLnTMuonWeight = 0.;
+    Double_t dSumOfTightMuonWeight = 0.;
+    Double_t dSumOfMatrixMethodWeight = 0.;
+    while (cData->ReadNextEntry()) {
+        // Print progress and set current event number
+        if (iEvt % 10000 == 0) PrintProgress(iEvt);
+        iEvt++;
+
+        // In test mode, stop after a small number of events.
+        if (GetConfig() && GetConfig()->TestRun() && iEvt > 300000) break;
+
+        // Default: before we identify a muon charge, fill inclusive only.
+        HistQCat::SetCurrentCharge(0);
+
+        // Reset and re-initialize per-event object classes
+        muons->Reset();
+        electrons->Reset();
+        met->Reset();
+        jets->Reset();
+        muons->Init();
+        electrons->Init();
+        met->Init();
+        jets->Init();
+
+        // Get corrected PFMET
+        std::pair<Double_t, Double_t> correctedPFMET = met->GetPFMETXYCorr(sProcessName, sEra, bIsMC, **(cData->NPV));
+        Double_t dPFMET_corr = correctedPFMET.first;
+        Double_t dPFMET_corr_phi = correctedPFMET.second;
+        
+        // Set event weight
+        // For data, event weight is 1.0
+        // For MC, event weight is GenWeight and for NNLO, event weight is 1.0 or -1.0
+        Double_t eventWeight = 1.0;
+        ///////////////////////////////////////////////////////////////////////////////////////////////////////////
+        //// Sum up event weight here (before all corrections regarding reco-lv and Data-MC difference effect) ////
+        ///////////////////////////////////////////////////////////////////////////////////////////////////////////
+        dSumOfGenEvtWeight += eventWeight;
+
+        ////////////////////////////////////////////////////////////
+        ////////////////////// Corrections /////////////////////////
+        ////////////////////////////////////////////////////////////
+        // No PU, L1 pre-firing correction needed
+        // For high pT muons, the recommendation is to apply smearing correction (not Rocco!)
+        // high pT muons = the muons I use (those triggered by high pT trigger)
+        // Do muon MC smearing, this is only for MC
+        if (bDoMuonMCSmearing && !bIsMC) { // For data, do not apply smearing
+            // Loop over muons
+            std::vector<MuonHolder>& muonCollection = muons->GetMuons();
+            for (MuonHolder& singleMuon : muonCollection) {
+                singleMuon.SetMuonSmearedVec(singleMuon.GetMuonOrgVec());
+                singleMuon.SetMuonSmearingFactor(1.0);
+            }
+        }
+        // FIXME: ADHOC solution for no smearing case, need to be updated later
+        // If this case is not handled, then all event weight will be -1
+        else if (!bDoMuonMCSmearing) {
+            // Loop over muons
+            std::vector<MuonHolder>& muonCollection = muons->GetMuons();
+            for (MuonHolder& singleMuon : muonCollection) {
+                singleMuon.SetMuonSmearedVec(singleMuon.GetMuonOrgVec());
+                singleMuon.SetMuonSmearingFactor(1.0);
+            }
+        }
+
+        // Do object selection here
+        muons->DoObjSel();
+        electrons->DoObjSel();
+        jets->DoObjSel(); // Start Jet object selection
+        // This should be done after jet object selection
+        jets->DoBJetTagging(); // Start BJet tagging
+        jets->CollectBJet(); // Collect BJets
+        std::vector<JetHolder> selectedJets = jets->GetJets();
+        std::vector<JetHolder> selectedBJets = jets->GetBJets();
+        UInt_t iNBJet = jets->GetNBJet(); // For b-veto
+        // Derive leading jet index from *selected* jets (post object-selection)
+        Int_t iLeadingJetIdx = -1;
+        {
+            Double_t maxPt = -1.;
+            for (auto& j : selectedJets) {
+                if (j.GetJetVec().Pt() > maxPt) {
+                    maxPt = j.GetJetVec().Pt();
+                    iLeadingJetIdx = j.GetIndex();
+                }
+            }
+        }
+        Int_t iLeadingBJetIdx = jets->GetLeadingBJetIdx();
+        Bool_t bIsLeadingJetBJet = (iLeadingJetIdx != -1) && (iLeadingJetIdx == iLeadingBJetIdx);
+
+        // Fill PU related histograms (NPU, NTrueInt only available for MC)
+        // This should be done before gen-lv patching and muon filtering
+        // (since PU has nothing to do with gen-lv patching and muon filtering)
+        hNPV->Fill(**(cData->NPV), eventWeight);
+
+        ////////////////////////////////////////////////////////////
+        //////////////// Event selection here //////////////////////
+        ////////////////////////////////////////////////////////////
+        // 1. HighPt Trigger
+        // 2016APV: Mu50 || TkMu50 (except for 3 files in 2016B_APV_ver2)
+        // For 3 files in 2016B_APV_ver2: Mu50
+        // 2016: Mu50 || TkMu50
+        // 2017: Mu50 || TkMu100 || OldMu100 (except for 2017B)
+        // 2017B: Mu50
+        // 2018: Mu50 || TkMu100 || OldMu100
+        Bool_t passedTrigger = false;
+        if (sEra == "2016APV" && !(cData->NoTkMu50())) {
+            passedTrigger = (**(cData->HLT_Mu50) || **(cData->HLT_TkMu50));
+        }
+        if (sEra == "2016APV" && (cData->NoTkMu50())) {
+            passedTrigger = **(cData->HLT_Mu50);
+        }
+        if (sEra == "2016") {
+            passedTrigger = (**(cData->HLT_Mu50) || **(cData->HLT_TkMu50));
+        }
+        if (sEra == "2017" && !(sProcessName == "SingleMuon_Run2017B")) {
+            passedTrigger = (**(cData->HLT_Mu50) || **(cData->HLT_TkMu100) || **(cData->HLT_OldMu100));
+        }
+        if (sEra == "2017" && sProcessName == "SingleMuon_Run2017B") {
+            passedTrigger = **(cData->HLT_Mu50);
+        }
+        if (sEra == "2018") {
+            passedTrigger = (**(cData->HLT_Mu50) || **(cData->HLT_TkMu100) || **(cData->HLT_OldMu100));
+        }
+        if (!passedTrigger) continue;
+        dSumOfGenEvtWeight_trigger += eventWeight;
+
+        // 2. Noise filter
+        // For 2016: Do not use Flag_ecalBadCalibFilter, Flag_BadChargedCandidateFilter
+        // For 2017, 2018: Do not use Flag_BadChargedCandidateFilter
+        Bool_t flag_goodVertices                       =  **(cData->Flag_goodVertices);
+        Bool_t flag_globalSuperTightHalo2016Filter     =  **(cData->Flag_globalSuperTightHalo2016Filter);
+        Bool_t flag_HBHENoiseFilter                    =  **(cData->Flag_HBHENoiseFilter);
+        Bool_t flag_HBHENoiseIsoFilter                 =  **(cData->Flag_HBHENoiseIsoFilter);
+        Bool_t flag_EcalDeadCellTriggerPrimitiveFilter =  **(cData->Flag_EcalDeadCellTriggerPrimitiveFilter);
+        Bool_t flag_BadPFMuonFilter                    =  **(cData->Flag_BadPFMuonFilter);
+        Bool_t flag_BadPFMuonDzFilter                  =  **(cData->Flag_BadPFMuonDzFilter);
+        Bool_t flag_hfNoisyHitsFilter                  =  **(cData->Flag_hfNoisyHitsFilter);
+        Bool_t flag_eeBadScFilter                      =  **(cData->Flag_eeBadScFilter);
+        bool passed_filter = (  flag_goodVertices                      &&
+                                flag_globalSuperTightHalo2016Filter    &&
+                                flag_HBHENoiseFilter                   &&
+                                flag_HBHENoiseIsoFilter                &&
+                                flag_EcalDeadCellTriggerPrimitiveFilter&&
+                                flag_BadPFMuonFilter                   &&
+                                flag_BadPFMuonDzFilter                 &&
+                                flag_hfNoisyHitsFilter                 &&
+                                flag_eeBadScFilter);
+        if (sEra.find("2016") != std::string::npos) {
+            passed_filter = passed_filter && **(cData->Flag_ecalBadCalibFilter);
+        }
+        if (!passed_filter) continue; // Skip event if noise filter failed
+        dSumOfGenEvtWeight_filter += eventWeight;
+
+        // 3. Require only single muon (passing fake rate loose selection)
+        // GetFakeRateMuons() -> Return muons with (1, 1, 0) or (0, 1, 0)
+        // Require the size of this to be 1 -> Single (1, 1, 0) or (0, 1, 0) muon per event
+        // Now we need to veto additional muon with (0, 0, 1)
+        if( muons->GetFakeRateMuons().size() != 1 ) continue;
+        dSumOfGenEvtWeight_tightMuon += eventWeight;
+
+        // 4. Additional loose lepton veto
+        // 4-1. Additional loose muon veto
+        // Should be careful when vetoing due to fake rate method
+        // Now we need to veto additional muon with (0, 0, 1)
+        if ( muons->GetLooseMuons().size() > 0 ) continue;
+        // -> This means there exists one loose muon which is not a fake-rate loose muon but a true loose muon (only passing loose ID and pT > 10, eta < 2.4 cuts)
+        // This prevents vetoing case 3 (Single LnT muon)
+        // 4-2. Additional electron veto
+        if (electrons->GetLooseElectrons().size() > 0) continue;
+        dSumOfGenEvtWeight_looseVeto += eventWeight;
+
+        // 5. MET cut (default is 0GeV, no cut on MET) -> Remove as MET seems to have error
+        // MET cut (testing for Fake rate method)
+        if (met->GetPuppiMET_pt() < met_pt_min) 
+        {
+            // std::cout << "MET cut failed: PuppiMET_pt: " << met->GetPuppiMET_pt() << std::endl;
+            continue;
+        }
+        if (met->GetPuppiMET_pt() > met_pt_max) {
+            // std::cout << "MET cut failed: PuppiMET_pt: " << met->GetPuppiMET_pt() << std::endl;
+            continue;
+        }
+        // if (met->GetMET_significance() < met_significance_min) {
+        //     std::cout << "MET cut failed: MET_significance: " << met->GetMET_significance() << std::endl;
+        //     continue;
+        // }
+        // if (met->GetMET_significance() > met_significance_max) {
+        //     std::cout << "MET cut failed: MET_significance: " << met->GetMET_significance() << std::endl;
+        //     continue;
+        // }
+        dSumOfGenEvtWeight_MET += eventWeight;
+
+        // 6. b-veto, if leading jet is a b-jet then veto the event
+        if (do_bveto) {
+            if (bveto_ver == 1) {
+                if ( (iNBJet > 0) && bIsLeadingJetBJet ) continue; // B veto version 1: veto if leading jet is a b-jet
+            } else if (bveto_ver == 2) {
+                if ( iNBJet > 0 ) continue; // B veto version 2: veto if any b-jet is present
+            } else {
+                // Fail-closed for unexpected values (should be validated by Config)
+                continue;
+            }
+        }
+        dSumOfGenEvtWeight_BVeto += eventWeight;
+
+        // 7. Calculate W MT: Fill 2 different histograms (no W transverse mass cut, W transverse mass > 200 GeV)
+        // Using PUPPI MET for this cut
+        MuonHolder& leadingMuon = muons->GetFakeRateMuons()[0];
+        // TLorentzVector leadingMuonVec = leadingMuon.GetRoccoSF() == -1. ? leadingMuon.GetMuonOrgVec() : leadingMuon.GetMuonRoccoVec();
+        TLorentzVector leadingMuonVec = leadingMuon.GetSmearedMuonVec();
+        Int_t leadingMuonGenMatchIdx = leadingMuon.GetGenPartIdx();
+        Double_t deltaPhi = DeltaPhi(met->GetPuppiMET_phi(), leadingMuonVec.Phi());
+        Double_t W_MT = CalcMT(leadingMuonVec.Pt(), met->GetPuppiMET_pt(), deltaPhi);
+
+        // Using PFMET
+        Double_t deltaPhi_PFMET = DeltaPhi(met->GetMET_phi(), leadingMuonVec.Phi());
+        Double_t W_MT_PFMET = CalcMT(leadingMuonVec.Pt(), met->GetMET_pt(), deltaPhi_PFMET);
+
+        // Using corrected PFMET
+        Double_t deltaPhi_PFMET_corr = DeltaPhi(dPFMET_corr_phi, leadingMuonVec.Phi());
+        Double_t W_MT_PFMET_corr = CalcMT(leadingMuonVec.Pt(), dPFMET_corr, deltaPhi_PFMET_corr);
+
+        // Using ResoDeepMET
+        Double_t deltaPhi_ResoDeepMET = DeltaPhi(met->GetResoDeepMET_phi(), leadingMuonVec.Phi());
+        Double_t W_MT_ResoDeepMET = CalcMT(leadingMuonVec.Pt(), met->GetResoDeepMET_pt(), deltaPhi_ResoDeepMET);
+
+        // Using RespDeepMET
+        Double_t deltaPhi_RespDeepMET = DeltaPhi(met->GetRespDeepMET_phi(), leadingMuonVec.Phi());
+        Double_t W_MT_RespDeepMET = CalcMT(leadingMuonVec.Pt(), met->GetRespDeepMET_pt(), deltaPhi_RespDeepMET);
+
+
+        // Delta phi cut -> Not used for event selection
+        // This is only for background estimation using ABCD method
+        if (deltaPhi < delta_phi_min) continue;
+        if (deltaPhi > delta_phi_max) continue;
+        // pT/MET cut -> Not used for event selection
+        // This is only for background estimation using ABCD method
+        Double_t pTOverMET = (leadingMuonVec.Pt() / met->GetPuppiMET_pt());
+        if (pTOverMET < pTOverMET_min) continue;
+        if (pTOverMET > pTOverMET_max) continue;
+
+        // Hadronic recoil vector components, for later use in ABCD method
+        Double_t ux = 0., uy = 0., u = 0., u_par = 0., u_perp = 0.;
+        
+        computeRecoil_muonAxis(leadingMuonVec, met->GetPuppiMET_pt(), met->GetPuppiMET_phi(), ux, uy, u, u_par, u_perp);
+        // Calculate min( DeltaPhi(MET, Jet) ), for later use in ABCD method
+        Double_t min_deltaPhi_MET_Jet = 1000.;
+        Double_t min_deltaR_mu_Jet = 1000.;
+        Double_t relative_pT_mu_Jet = 9999.;
+        Double_t mupT_over_jetpT = 9999.;
+        Double_t uT_over_muonpT = u / leadingMuonVec.Pt();
+        Double_t uT_over_MET = u / met->GetPuppiMET_pt();
+        Int_t closestJetIndex = -1;
+        for (Int_t i = 0; i < selectedJets.size(); i++) {
+            JetHolder& jet = selectedJets.at(i);
+            Double_t deltaPhi_Jet = DeltaPhi(jet.GetJetVec().Phi(), met->GetPuppiMET_phi());
+            if (deltaPhi_Jet < min_deltaPhi_MET_Jet) {
+                min_deltaPhi_MET_Jet = deltaPhi_Jet;
+            }
+
+            Double_t dR = leadingMuonVec.DeltaR(jet.GetJetVec());
+            if (dR < min_deltaR_mu_Jet) {
+                min_deltaR_mu_Jet = dR;
+                closestJetIndex = i;
+            }
+        }
+        if (closestJetIndex != -1) {
+            mupT_over_jetpT = leadingMuonVec.Pt() / selectedJets.at(closestJetIndex).GetJetVec().Pt();
+            relative_pT_mu_Jet = computePtRel(leadingMuonVec, selectedJets.at(closestJetIndex).GetJetVec());
+        }
+        Double_t deltaPhi_MET_Jet = 1000.;
+        Double_t deltaPhi_uT_Jet = 1000.;
+        if (!selectedJets.empty()) {
+            JetHolder& leadingJet = selectedJets.at(0);
+            deltaPhi_MET_Jet = DeltaPhi(leadingJet.GetJetVec().Phi(), met->GetPuppiMET_phi());
+            deltaPhi_uT_Jet = computeDeltaPhi_uT_jet(ux, uy, u, leadingJet.GetJetVec());
+        }
+        // Set charge category for histograms
+        HistQCat::SetCurrentCharge(static_cast<int>(leadingMuon.Charge()));
+
+        hMuon_pT_fakeRate_BeforeDxy->Fill(leadingMuonVec.Pt(), eventWeight);
+        hMuon_absEta_fakeRate_BeforeDxy->Fill(std::abs(leadingMuonVec.Eta()), eventWeight);
+        hMuon_absEta_vs_pT_fakeRate_BeforeDxy->Fill(std::abs(leadingMuonVec.Eta()), leadingMuonVec.Pt(), eventWeight);
+        // Fake region selection
+        Int_t nJets = selectedJets.size();
+        // 1. Require |dxy| > 0.01 cm
+        if (std::abs(leadingMuon.GetDxy()) < 0.01) continue;
+        hMuon_pT_fakeRate_BeforeMET->Fill(leadingMuonVec.Pt(), eventWeight);
+        hMuon_absEta_fakeRate_BeforeMET->Fill(std::abs(leadingMuonVec.Eta()), eventWeight);
+        hMuon_absEta_vs_pT_fakeRate_BeforeMET->Fill(std::abs(leadingMuonVec.Eta()), leadingMuonVec.Pt(), eventWeight);
+
+        // 3. Require MET < 65 GeV
+        if (met->GetPuppiMET_pt() > 65.) continue;
+
+        hMuon_pT_fakeRate_BeforeNJet->Fill(leadingMuonVec.Pt(), eventWeight);
+        hMuon_absEta_fakeRate_BeforeNJet->Fill(std::abs(leadingMuonVec.Eta()), eventWeight);
+        hMuon_absEta_vs_pT_fakeRate_BeforeNJet->Fill(std::abs(leadingMuonVec.Eta()), leadingMuonVec.Pt(), eventWeight);
+        // 4. Require at least 1 jet
+        if (nJets < 1) continue; // For fake rate, use events with NJet >= 1
+
+        hMuon_pT_fakeRate_BeforeJetPt->Fill(leadingMuonVec.Pt(), eventWeight);
+        hMuon_absEta_fakeRate_BeforeJetPt->Fill(std::abs(leadingMuonVec.Eta()), eventWeight);
+        hMuon_absEta_vs_pT_fakeRate_BeforeJetPt->Fill(std::abs(leadingMuonVec.Eta()), leadingMuonVec.Pt(), eventWeight);
+
+        // 5. Require di-jet topology -> Require dPhi(jet, mu) > 5pi/6, with jet pT > 40 GeV
+        Double_t dPhi_Jet_Mu = 0.;
+        Bool_t bIsDiJetTopology = false;
+        Bool_t bPassDiJetPtCut = false;
+        Bool_t bPassDiJetDPhiCut = false;
+        for (Int_t i = 0; i < selectedJets.size(); i++) {
+            JetHolder& jet = selectedJets.at(i);
+            dPhi_Jet_Mu = DeltaPhi(jet.GetJetVec().Phi(), leadingMuonVec.Phi());
+            // Fill for all jet candidates
+            hJet_pT_for_fakeRate_overall->Fill(jet.GetJetVec().Pt(), eventWeight);
+            hJet_phi_for_fakeRate_overall->Fill(jet.GetJetVec().Phi(), eventWeight);
+            hJet_eta_for_fakeRate_overall->Fill(jet.GetJetVec().Eta(), eventWeight);
+            hJet_mass_for_fakeRate_overall->Fill(jet.GetJetVec().M(), eventWeight);
+            hDeltaPhi_Jet_Mu_for_fakeRate_overall->Fill(std::abs(dPhi_Jet_Mu), eventWeight);
+
+            if (jet.GetJetVec().Pt() > 40.) bPassDiJetPtCut = true;
+            if (bPassDiJetPtCut && std::abs(dPhi_Jet_Mu) > (5.*M_PI/6.)) bPassDiJetDPhiCut = true;
+
+            if (bPassDiJetPtCut && bPassDiJetDPhiCut) {
+                bIsDiJetTopology = true;
+                hHas_DiJetTopology->Fill(1, eventWeight);
+                hJet_pT_for_fakeRate->Fill(jet.GetJetVec().Pt(), eventWeight);
+                hJet_phi_for_fakeRate->Fill(jet.GetJetVec().Phi(), eventWeight);
+                hJet_eta_for_fakeRate->Fill(jet.GetJetVec().Eta(), eventWeight);
+                hJet_mass_for_fakeRate->Fill(jet.GetJetVec().M(), eventWeight);
+                hDeltaPhi_Jet_Mu_for_fakeRate->Fill(std::abs(dPhi_Jet_Mu), eventWeight);
+                break;
+            }
+        }
+
+        if (bPassDiJetPtCut) {
+            hMuon_pT_fakeRate_BeforeJetDPhi->Fill(leadingMuonVec.Pt(), eventWeight);
+            hMuon_absEta_fakeRate_BeforeJetDPhi->Fill(std::abs(leadingMuonVec.Eta()), eventWeight);
+            hMuon_absEta_vs_pT_fakeRate_BeforeJetDPhi->Fill(std::abs(leadingMuonVec.Eta()), leadingMuonVec.Pt(), eventWeight);
+        }
+
+        if (!bIsDiJetTopology) {
+            hHas_DiJetTopology->Fill(0, eventWeight);
+            continue;
+        }
 
         ////////////////////////////////////////////////////////////
         //////// Fill histograms after event selection /////////////

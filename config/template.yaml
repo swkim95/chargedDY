@@ -17,6 +17,9 @@ switches:
   do_iso_sf: true
   do_trig_sf: true
   do_rocco: false
+  do_real_rate: false
+  do_fake_rate: false
+  is_fake_or_real_rate_tight: false
 
 object_selection:
   muon:

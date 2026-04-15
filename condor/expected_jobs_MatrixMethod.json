@@ -1,0 +1,27 @@
+{
+  "2016": {
+    "SingleMuon_Run2016F": 1,
+    "SingleMuon_Run2016G": 4,
+    "SingleMuon_Run2016H": 5
+  },
+  "2016APV": {
+    "SingleMuon_Run2016B_APV_ver2": 5,
+    "SingleMuon_Run2016C_APV": 2,
+    "SingleMuon_Run2016D_APV": 2,
+    "SingleMuon_Run2016E_APV": 3,
+    "SingleMuon_Run2016F_APV": 3
+  },
+  "2017": {
+    "SingleMuon_Run2017B": 3,
+    "SingleMuon_Run2017C": 5,
+    "SingleMuon_Run2017D": 2,
+    "SingleMuon_Run2017E": 5,
+    "SingleMuon_Run2017F": 7
+  },
+  "2018": {
+    "SingleMuon_Run2018A": 5,
+    "SingleMuon_Run2018B": 3,
+    "SingleMuon_Run2018C": 4,
+    "SingleMuon_Run2018D": 11
+  }
+}

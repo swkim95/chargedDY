@@ -21,6 +21,7 @@ switches:
   do_btagging_eff_sf: false
   do_real_rate: true
   do_fake_rate: false
+  is_fake_or_real_rate_tight: false
 
 object_selection:
   muon:
@@ -30,7 +31,7 @@ object_selection:
       abs_eta_max: 2.4
       id: "glbHighPt"
       iso_var: "tkRelIso"
-      iso_max: 99999.0 # Remove iso for loose fake-rate muons
+      iso_max: 0.05
       invert_iso: false
       require_highPurity: true
     loose:

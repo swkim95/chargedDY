@@ -61,6 +61,8 @@ export LD_LIBRARY_PATH=$LD_LIBRARY_PATH:$INSTALL_DIR_PATH/lib
 ./DYanalysis {config_path} ${{1}} {process_name} 1 {full_output_directory}/{process_name}_${{2}}.root
 '''
 # +JobType="long"
+# +JobType="heavy"
+
         sub_script_content = f'''universe = vanilla
 executable = exe_{process_name}.sh
 
@@ -223,18 +225,24 @@ if __name__ == "__main__":
         #     "2017": "../config/tightTrkIso_allCorr_METCut_matrixMethod_2017.yaml",
         #     "2018": "../config/tightTrkIso_allCorr_METCut_matrixMethod_2018.yaml",
         # },
-        "fakeRate_loose": { # fake region, with loose muon selection (only require ID)
-            "2016APV": "../config/fakeRate_loose_2016APV.yaml",
-            "2016": "../config/fakeRate_loose_2016.yaml",
-            "2017": "../config/fakeRate_loose_2017.yaml",
-            "2018": "../config/fakeRate_loose_2018.yaml",
+        "tightTrkIso_allCorr_METCut_matrixMethod_ClosureTest": { # with tight Trk Iso + b veto + all correction
+            "2016APV": "../config/tightTrkIso_allCorr_METCut_matrixMethod_ClosureTest_2016APV.yaml",
+            "2016": "../config/tightTrkIso_allCorr_METCut_matrixMethod_ClosureTest_2016.yaml",
+            "2017": "../config/tightTrkIso_allCorr_METCut_matrixMethod_ClosureTest_2017.yaml",
+            "2018": "../config/tightTrkIso_allCorr_METCut_matrixMethod_ClosureTest_2018.yaml",
         },
-        "fakeRate_tight": { # fake region, with tight muon selection (require ID + Iso)
-            "2016APV": "../config/fakeRate_tight_2016APV.yaml",
-            "2016": "../config/fakeRate_tight_2016.yaml",
-            "2017": "../config/fakeRate_tight_2017.yaml",
-            "2018": "../config/fakeRate_tight_2018.yaml",
-        },
+        # "fakeRate_loose": { # fake region, with loose muon selection (only require ID)
+        #     "2016APV": "../config/fakeRate_loose_2016APV.yaml",
+        #     "2016": "../config/fakeRate_loose_2016.yaml",
+        #     "2017": "../config/fakeRate_loose_2017.yaml",
+        #     "2018": "../config/fakeRate_loose_2018.yaml",
+        # },
+        # "fakeRate_tight": { # fake region, with tight muon selection (require ID + Iso)
+        #     "2016APV": "../config/fakeRate_tight_2016APV.yaml",
+        #     "2016": "../config/fakeRate_tight_2016.yaml",
+        #     "2017": "../config/fakeRate_tight_2017.yaml",
+        #     "2018": "../config/fakeRate_tight_2018.yaml",
+        # },
         # "realRate_loose": { # real region, with loose muon selection (only require ID)
         #     "2016APV": "../config/realRate_loose_2016APV.yaml",
         #     "2016": "../config/realRate_loose_2016.yaml",

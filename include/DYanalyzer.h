@@ -128,6 +128,7 @@ class DYanalyzer {
         // For real/fake rate estimation
         Bool_t bDoRealRate = false;
         Bool_t bDoFakeRate = false;
+        Bool_t bRequireTightMuonForMM = false;
 
         // For matrix method
         std::string sFakeRateFile;
@@ -233,6 +234,7 @@ class DYanalyzer {
             bDoBTaggingSF = cCfg->DoBtaggingEffSF();
             bDoRealRate = cCfg->DoRealRate();
             bDoFakeRate = cCfg->DoFakeRate();
+            bRequireTightMuonForMM = cCfg->IsFakeOrRealRateTight();
 
             sFakeRateFile = cCfg->FakeRateFile();
             sRealRateFile = cCfg->RealRateFile();
@@ -251,6 +253,8 @@ class DYanalyzer {
         void Analyze();
         // Estimate QCD background using matrix method
         void MatrixMethod();
+        // Matrix method closure test
+        void MatrixMethod_ClosureTest();
         // Print initialization information
         void PrintInitInfo();
         // Check process name and determine whether to perform Gen-lv patching

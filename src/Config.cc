@@ -45,7 +45,9 @@ void Config::Init(const std::string& path) {
     bDoBtaggingEffSF = sw["do_btagging_eff_sf"] ? sw["do_btagging_eff_sf"].as<bool>() : false;
     bDoRealRate = sw["do_real_rate"] ? sw["do_real_rate"].as<bool>() : false;
     bDoFakeRate = sw["do_fake_rate"] ? sw["do_fake_rate"].as<bool>() : false;
+    bIsFakeOrRealRateTight = sw["is_fake_or_real_rate_tight"] ? sw["is_fake_or_real_rate_tight"].as<bool>() : false;
     bDoMatrixMethod = sw["do_matrix_method"] ? sw["do_matrix_method"].as<bool>() : false;
+    bDoMatrixMethod_ClosureTest = sw["do_matrix_method_closure_test"] ? sw["do_matrix_method_closure_test"].as<bool>() : false;
 
     // Event selection (fail-fast in YAML mode)
     {
@@ -199,11 +201,12 @@ void Config::ResolveInputs_() {
             if (inputs["realRate_file"]) sRealRateFile = inputs["realRate_file"].as<std::string>();
             if (inputs["realRate_histName"]) sRealRateHistName = inputs["realRate_histName"].as<std::string>();
         }
-        if (bDoMatrixMethod) {
+        if (bDoMatrixMethod || bDoMatrixMethod_ClosureTest) {
+            const std::string who = bDoMatrixMethod ? "do_matrix_method" : "do_matrix_method_closure_test";
             if (sFakeRateFile.empty() || sFakeRateHistName.empty())
-                throw std::runtime_error("[Runtime Error] Config::ResolveInputs_() - do_matrix_method is true but inputs.fakeRate_file / fakeRate_histName is missing");
+                throw std::runtime_error("[Runtime Error] Config::ResolveInputs_() - " + who + " is true but inputs.fakeRate_file / fakeRate_histName is missing");
             if (sRealRateFile.empty() || sRealRateHistName.empty())
-                throw std::runtime_error("[Runtime Error] Config::ResolveInputs_() - do_matrix_method is true but inputs.realRate_file / realRate_histName is missing");
+                throw std::runtime_error("[Runtime Error] Config::ResolveInputs_() - " + who + " is true but inputs.realRate_file / realRate_histName is missing");
         }
     }
 
@@ -250,7 +253,9 @@ void Config::Print() const {
     std::cout << "[Info] Config - switches.do_trig_sf: " << bDoTrigSF << std::endl;
     std::cout << "[Info] Config - switches.do_real_rate: " << bDoRealRate << std::endl;
     std::cout << "[Info] Config - switches.do_fake_rate: " << bDoFakeRate << std::endl;
+    std::cout << "[Info] Config - switches.is_fake_or_real_rate_tight: " << bIsFakeOrRealRateTight << std::endl;
     std::cout << "[Info] Config - switches.do_matrix_method: " << bDoMatrixMethod << std::endl;
+    std::cout << "[Info] Config - switches.do_matrix_method_closure_test: " << bDoMatrixMethod_ClosureTest << std::endl;
 
     std::cout << "[Info] Config - event_selection.met_pt_min: " << dMETPtMin << std::endl;
     std::cout << "[Info] Config - event_selection.w_mt_min: " << dWMTMin << std::endl;
@@ -303,7 +308,7 @@ void Config::Print() const {
     std::cout << "  [B-tagging Eff b] file=" << sBtaggingEff_b_File << std::endl;
     std::cout << "  [B-tagging Eff c] file=" << sBtaggingEff_c_File << std::endl;
     std::cout << "  [B-tagging Eff light] file=" << sBtaggingEff_light_File << std::endl;
-    if (bDoMatrixMethod) {
+    if (bDoMatrixMethod || bDoMatrixMethod_ClosureTest) {
         std::cout << "  [FakeRate] file=" << sFakeRateFile << " hist=" << sFakeRateHistName << std::endl;
         std::cout << "  [RealRate] file=" << sRealRateFile << " hist=" << sRealRateHistName << std::endl;
     }

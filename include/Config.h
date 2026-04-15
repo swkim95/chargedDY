@@ -42,7 +42,9 @@ class Config {
     bool DoBtaggingEffSF() const { return bDoBtaggingEffSF; }
     bool DoRealRate() const { return bDoRealRate; }
     bool DoFakeRate() const { return bDoFakeRate; }
+    bool IsFakeOrRealRateTight() const { return bIsFakeOrRealRateTight; }
     bool DoMatrixMethod() const { return bDoMatrixMethod; }
+    bool DoMatrixMethod_ClosureTest() const { return bDoMatrixMethod_ClosureTest; }
 
     const std::string& FakeRateFile() const { return sFakeRateFile; }
     const std::string& FakeRateHistName() const { return sFakeRateHistName; }
@@ -118,7 +120,9 @@ class Config {
     bool bDoBtaggingEffSF = false;
     bool bDoRealRate = false;
     bool bDoFakeRate = false;
+    bool bIsFakeOrRealRateTight = false;
     bool bDoMatrixMethod = false;
+    bool bDoMatrixMethod_ClosureTest = false;
 
     std::string sFakeRateFile;
     std::string sFakeRateHistName;

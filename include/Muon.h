@@ -70,9 +70,17 @@ class MuonHolder {
         Bool_t bTrkHighPtId = false;
         Bool_t bGlbHighPtId = false;
         // True if passed obj selection
-        Bool_t bTightObjSel = false; // Obj sel components : how to configure them?
-        Bool_t bLooseObjSel = false; // Obj sel components : how to configure them?
-
+        // Possible option of (T, L_fake, L_obj) :
+        // (1, 0, 0) : Only pass tight obj sel -> This can't happen as tight obj sel muon is a subset of loose fake rate sel muon
+        // (1, 1, 0) : Pass tight obj sel and loose fake rate sel (doesn't matter if it passes loose obj sel, set it as 0)
+        // (0, 1, 0) : Fail tight obj sel but pass loose fake rate sel (doesn't matter if it passes loose obj sel, set it as 0)
+        // (0, 0, 1) : Only pass loose obj sel
+        // (0, 0, 0) : Fail all selections
+        // -> Only accept (1, 0, 0) for nominal event selection
+        // -> For measuring fake rate, and estimating fake bkg, allow all (1, 0, 0), (1, 1, 0) and (0, 1, 0)
+        Bool_t bTightObjSel = false; // true if passes tight obj sel,
+        Bool_t bLooseObjSel = false; // true if passes loose obj sel, false if passing tight obj sel (even if it passes loose obj sel, make two boolean orthogonal) 
+        Bool_t bLooseFakeRateSel = false; // true if passes loose fake rate selection, also true even if passing tight obj selection
         // Matrix method
         Bool_t bIsLooseMuon_fakeRate = false;
         Bool_t bIsLnTMuon_fakeRate = false;
@@ -142,6 +150,9 @@ class MuonHolder {
         }
         void SetObjSel(Bool_t tightObjSel, Bool_t looseObjSel) {
             bTightObjSel = tightObjSel; bLooseObjSel = looseObjSel;
+        }
+        void SetObjSel(Bool_t tightObjSel, Bool_t looseFakeRateSel, Bool_t looseObjSel) {
+            bTightObjSel = tightObjSel; bLooseFakeRateSel = looseFakeRateSel; bLooseObjSel = looseObjSel;
         }
         void SetMuonFakeRate(Bool_t looseMuon_fakeRate, Bool_t lnTMuon_fakeRate, Bool_t tightMuon_fakeRate) {
             bIsLooseMuon_fakeRate = looseMuon_fakeRate; bIsLnTMuon_fakeRate = lnTMuon_fakeRate; bIsTightMuon_fakeRate = tightMuon_fakeRate;
@@ -217,6 +228,7 @@ class MuonHolder {
         // Object selection
         Bool_t PassTightObjSel() { return bTightObjSel; }
         Bool_t PassLooseObjSel() { return bLooseObjSel; }
+        Bool_t PassLooseFakeRateSel() { return bLooseFakeRateSel; }
         // Matrix method
         Bool_t IsFakeRateLooseMuon() { return bIsLooseMuon_fakeRate; }
         Bool_t IsFakeRateLnTMuon() { return bIsLnTMuon_fakeRate; }

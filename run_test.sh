@@ -23,6 +23,20 @@ echo "Running WJetsToLNu test..."
 ./DYanalysis ../config/fakeRate_tight_2018.yaml ../test/2018_WJetsToLNu_0.txt WJetsToLNu 1 ../test/Test_W_fRTight.root
 ./DYanalysis ../config/fakeRate_tight_2018.yaml ../test/2018_WToMuNu_M-1000_0.txt WToMuNu_M-1000 1 ../test/Test_W_M-1000_fRTight.root
 
+
+./DYanalysis ../config/fakeRate_tight_2018.yaml ../test/2018_WJetsToLNu_0.txt WJetsToLNu 1 ../test/Test_W_fakeRateTight.root
+./DYanalysis ../config/fakeRate_loose_2018.yaml ../test/2018_WJetsToLNu_0.txt WJetsToLNu 1 ../test/Test_W_fakeRateLoose.root
+./DYanalysis ../config/realRate_tight_2018.yaml ../test/2018_WJetsToLNu_0.txt WJetsToLNu 1 ../test/Test_W_realRateTight.root
+./DYanalysis ../config/realRate_loose_2018.yaml ../test/2018_WJetsToLNu_0.txt WJetsToLNu 1 ../test/Test_W_realRateLoose.root
+
+
+./DYanalysis ../config/fakeRate_tight_2018.yaml ../test/2018_WToMuNu_M-1000_0.txt WToMuNu_M-1000 1 ../test/Test_W_M-1000_fakeRateTight.root
+./DYanalysis ../config/fakeRate_loose_2018.yaml ../test/2018_WToMuNu_M-1000_0.txt WToMuNu_M-1000 1 ../test/Test_W_M-1000_fakeRateLoose.root
+./DYanalysis ../config/realRate_tight_2018.yaml ../test/2018_WToMuNu_M-1000_0.txt WToMuNu_M-1000 1 ../test/Test_W_M-1000_realRateTight.root
+./DYanalysis ../config/realRate_loose_2018.yaml ../test/2018_WToMuNu_M-1000_0.txt WToMuNu_M-1000 1 ../test/Test_W_M-1000_realRateLoose.root
+
+
+
 # Test fake rate estimation with real data
 ./DYanalysis ../config/tightTrkIso_allCorr_METCut_matrixMethod_2018.yaml ../test/SingleMuon_Run2018B_0.txt SingleMuon_Run2018B 0 ../test/Test_Data_FakeRate_2018.root
 
@@ -36,10 +50,26 @@ echo "Running DYJetsToLL_M-50 test..."
 ./DYanalysis ../config/testConfig_2018.yaml ../test/DYJetsToMuMu_M-500to700_0.txt DYJetToMuMu_M-500to700 1 ../test/Test_DY_500to700.root
 ./DYanalysis ../config/testConfig_2018.yaml ../test/DYJetsToMuMu_M-1000to1500_0.txt DYJetToMuMu_M-1000to1500 1 ../test/Test_DY_1000to1500.root
 
+./DYanalysis ../config/fakeRate_tight_2018.yaml ../test/DYJetsToMuMu_M-200to400_0.txt DYJetToMuMu_M-200to400 1 ../test/Test_DY_200to400_fakeRateTight.root
+./DYanalysis ../config/fakeRate_loose_2018.yaml ../test/DYJetsToMuMu_M-200to400_0.txt DYJetToMuMu_M-200to400 1 ../test/Test_DY_200to400_fakeRateLoose.root
+
 
 echo "Running TTToSemiLeptonic test..."
 ./DYanalysis ../config/testConfig_2018.yaml ../test/TTToSemiLeptonic_2018_for_test.txt TTToSemiLeptonic 1 ../test/Test_TT.root
 # ./DYanalysis ../config/allCorrection_2018.yaml ../test/TTToSemiLeptonic_2018_for_test.txt TTToSemiLeptonic 1 ../test/Test_TT.root
 
+./DYanalysis ../config/fakeRate_tight_2018.yaml ../test/TTToSemiLeptonic_2018_for_test.txt TTToSemiLeptonic 1 ../test/Test_TT_fakeRateTight.root
+./DYanalysis ../config/fakeRate_loose_2018.yaml ../test/TTToSemiLeptonic_2018_for_test.txt TTToSemiLeptonic 1 ../test/Test_TT_fakeRateLoose.root
+
+
 echo "Running 2018 Data test..."
 ./DYanalysis ../config/testConfig_2018.yaml ../test/SingleMuon_Run2018B_0.txt SingleMuon_Run2018B 0 ../test/Test_Data.root
+
+./DYanalysis ../config/fakeRate_tight_2018_test.yaml ../test/SingleMuon_Run2018B_0.txt SingleMuon_Run2018B 0 ../test/Test_Data_fRTight.root
+./DYanalysis ../config/fakeRate_loose_2018_test.yaml ../test/SingleMuon_Run2018B_0.txt SingleMuon_Run2018B 0 ../test/Test_Data_fRLoose.root
+
+./DYanalysis ../config/tightTrkIso_allCorr_METCut_2018.yaml ../test/SingleMuon_Run2018B_0.txt SingleMuon_Run2018B 0 ../test/Test_Data_nominalSelection.root
+
+./DYanalysis ../config/tightTrkIso_allCorr_METCut_matrixMethod_ClosureTest_2018.yaml ../test/SingleMuon_Run2018B_0.txt SingleMuon_Run2018B 0 ../test/Test_Data_matrixMethodClosureTest.root
+
+./DYanalysis ../config/tightTrkIso_allCorr_METCut_matrixMethod_2018.yaml ../test/SingleMuon_Run2018B_0.txt SingleMuon_Run2018B 0 ../test/Test_Data_matrixMethod.root

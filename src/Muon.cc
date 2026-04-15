@@ -336,13 +336,35 @@ void Muons::DoObjSel() {
     for (auto& muon : vMuonVec) {
         // Set obj sel
         if (muon.DoTightObjSel(nTightSel)) { 
-            muon.SetObjSel(true, false); // Is tight muon
+            if (muon.IsFakeRateLooseMuon()) {
+                // (tight, loose_fake, loose_obj) = (1, 1, 0)
+                muon.SetObjSel(true, true, false);
+            }
+            else {
+                // (tight, loose_fake, loose_obj) = (1, 0, 0)
+                // This can't happen as tight obj sel muon = tight fake rate muon
+                // Thus passing tight obj sel = passing loose fake rate sel
+                // But just in case...
+                muon.SetObjSel(true, false, false);
+                std::cout << "---------------------------------------------------------------------------------------------" << std::endl;
+                std::cout << "[Warning] MuonHolder::DoObjSel() - Found muon passing tight obj sel but not passing LnT" << std::endl;
+                std::cout << "---------------------------------------------------------------------------------------------" << std::endl;
+            }   
+        }
+        else if (muon.IsFakeRateLooseMuon()) {
+            // Is not T muon
+            // (tight, loose_fake, loose_obj) = (0, 1, 0)
+            // This means the muon is LnT muon
+            muon.SetObjSel(false, true, false);
         }
         else if (muon.DoLooseObjSel(nLooseSel)) {
-            muon.SetObjSel(false, true); // Is loose muon
+            // Is not T or LnT muon
+            // (tight, loose_fake, loose_obj) = (0, 0, 1)
+            muon.SetObjSel(false, false, true); // Is loose muon
         }
         else {
-            muon.SetObjSel(false, false);
+            // (tight, loose_fake, loose_obj) = (0, 0, 0)
+            muon.SetObjSel(false, false, false);
         }
     }   
     bDidObjSel = true;
@@ -399,7 +421,8 @@ std::vector<MuonHolder> Muons::GetFakeRateMuons() {
 
     std::vector<MuonHolder> selectedMuons;
     for (auto& muon : vMuonVec) {
-        if (muon.IsFakeRateLooseMuon()) {
+        // if (muon.IsFakeRateLooseMuon()) {
+        if (muon.PassLooseFakeRateSel()) {
             selectedMuons.push_back(muon);
         }
     }
